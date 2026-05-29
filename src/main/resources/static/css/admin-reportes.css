@@ -1,0 +1,231 @@
+/* admin-reportes.css */
+.rep-scope .rep-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: .35rem;
+	padding: .2rem .55rem;
+	border-radius: 999px;
+	font-size: .75rem;
+	font-weight: 600;
+	border: 1px solid transparent;
+}
+
+.rep-scope .rep-badge--ok {
+	background: rgba(25, 135, 84, .12);
+	border-color: rgba(25, 135, 84, .35);
+}
+
+.rep-scope .rep-badge--err {
+	background: rgba(220, 53, 69, .12);
+	border-color: rgba(220, 53, 69, .35);
+}
+
+.rep-scope .rep-badge--pen {
+	background: rgba(255, 193, 7, .14);
+	border-color: rgba(255, 193, 7, .40);
+}
+
+.rep-scope .rep-badge--ing {
+	background: rgba(13, 110, 253, .12);
+	border-color: rgba(13, 110, 253, .35);
+}
+
+.rep-scope .rep-badge--none {
+	background: rgba(108, 117, 125, .12);
+	border-color: rgba(108, 117, 125, .35);
+}
+
+.rep-scope tr.rep-row--error {
+	outline: 1px solid rgba(220, 53, 69, .22);
+	outline-offset: -1px;
+}
+
+.rep-scope .admin-usersbar__row--filters {
+	gap: .5rem;
+	align-items: center;
+	flex-wrap: wrap;
+}
+
+.rep-scope .admin-usersbar__row--bulk {
+	padding-top: .35rem;
+	border-top: 1px dashed rgba(0, 0, 0, .12);
+}
+
+/* Toolbar compacto */
+.rep-scope .rep-toolbar {
+	display: flex;
+	gap: .5rem;
+	align-items: center;
+	flex-wrap: wrap;
+}
+
+.rep-scope .rep-toolbar__envio {
+	width: 170px;
+}
+
+.rep-scope .rep-toolbar__search {
+	flex: 1 1 320px;
+	min-width: 260px;
+}
+
+.rep-scope .rep-toolbar__right {
+	display: flex;
+	align-items: center;
+	gap: .5rem;
+	margin-left: auto;
+}
+
+.rep-scope .rep-toolbar__counter {
+	white-space: nowrap;
+}
+
+/* Bulkbar solo cuando hay selección */
+.rep-scope .rep-bulkbar {
+	margin-top: .5rem;
+	padding-top: .5rem;
+	border-top: 1px dashed rgba(0, 0, 0, .12);
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: .75rem;
+	flex-wrap: wrap;
+}
+
+/* Tabla más limpia */
+.rep-scope #tabla-reportes td {
+	vertical-align: middle;
+}
+
+.rep-scope .rep-persona {
+	display: flex;
+	flex-direction: column;
+	line-height: 1.1;
+}
+
+.rep-scope .rep-persona .rep-nombre {
+	font-weight: 600;
+}
+
+.rep-scope .rep-persona .rep-detalle {
+	font-size: .78rem;
+	color: rgba(0, 0, 0, .55);
+}
+
+/* Acciones más compactas */
+.rep-scope .rep-actions .btn {
+	padding: .25rem .5rem;
+}
+
+
+/* Tabla: menos ruido */
+.rep-scope #tabla-reportes th,
+.rep-scope #tabla-reportes td {
+	padding-top: .65rem;
+	padding-bottom: .65rem;
+}
+
+.rep-scope #tabla-reportes thead th {
+	font-size: .82rem;
+	color: rgba(0, 0, 0, .65);
+}
+
+/* Persona: mejor lectura */
+.rep-scope .rep-persona .rep-nombre {
+	font-weight: 600;
+	font-size: .95rem;
+}
+
+.rep-scope .rep-persona .rep-detalle {
+	font-size: .78rem;
+	opacity: .75;
+}
+
+/* Status compacto */
+.rep-scope .rep-status {
+	display: grid;
+	gap: .35rem;
+}
+
+.rep-scope .rep-status__row {
+	display: flex;
+	align-items: center;
+	gap: .4rem;
+}
+
+.rep-scope .rep-label {
+	width: 44px;
+	font-size: .75rem;
+	color: rgba(0, 0, 0, .55);
+}
+
+.rep-scope .rep-mini {
+	font-size: .72rem;
+	color: rgba(0, 0, 0, .45);
+}
+
+/* Acciones: 2 botones máximo visibles */
+.rep-scope .rep-actions {
+	display: inline-flex;
+	gap: .4rem;
+	justify-content: flex-end;
+	flex-wrap: nowrap;
+}
+
+.rep-scope .rep-actions .btn {
+	padding: .28rem .55rem;
+}
+
+/* Dropdown look */
+.rep-scope .dropdown-menu .dropdown-header {
+	font-size: .72rem;
+	color: rgba(0, 0, 0, .55);
+}
+
+
+.rep-scope .rep-toolbar {
+	background: rgba(255, 255, 255, .65);
+	border: 1px solid rgba(0, 0, 0, .06);
+	border-radius: .8rem;
+	padding: .6rem .7rem;
+}
+
+.rep-scope .rep-toolbar__envio {
+	width: 160px;
+}
+
+.rep-scope .rep-toolbar__search {
+	max-width: 420px;
+}
+
+
+.rep-scope .btn-rep-enviar {
+	min-width: 92px;
+	font-weight: 500;
+}
+
+.rep-scope .rep-actions {
+	display: inline-flex;
+	gap: .4rem;
+	align-items: center;
+	justify-content: flex-end;
+}
+
+.rep-scope .rep-actions .dropdown-toggle {
+	padding-left: .6rem;
+	padding-right: .6rem;
+}
+
+.rep-scope .rep-meta {
+	font-size: .78rem;
+	color: rgba(0, 0, 0, .60);
+	line-height: 1.15;
+}
+
+.rep-scope .rep-meta--warn {
+	color: rgba(255, 140, 0, .95);
+}
+
+.rep-scope .rep-meta--err {
+	color: rgba(220, 53, 69, .95);
+	font-weight: 600;
+}

@@ -1,0 +1,1030 @@
+<div th:fragment="lstAsistencias" id="asistenciasModule" class="asistencias-module">
+	
+	<link rel="stylesheet" th:href="@{/css/listado-asistencias.css}">
+	
+	<!-- ================= ENCABEZADO MÓDULO ================= -->
+	<div class="asis-page-header">
+		<div class="asis-title-block">
+			<h4>Gestión de asistencias</h4>
+			<p>Importa, consulta y actualiza asistencias por campaña, curso y alumno.</p>
+		</div>
+
+		<div class="asis-badge-module">
+			Módulo de capacitación
+		</div>
+	</div>
+
+	<!-- ================= IMPORTACIÓN CSV ================= -->
+	<section class="asis-card">
+		<div class="asis-card-header">
+			<div>
+				<h5 class="asis-card-title">
+					<i class="bi bi-file-earmark-arrow-up"></i>
+					Importar asistencias por CSV
+				</h5>
+				<span class="asis-card-subtitle">
+					Carga asistencias desde un archivo CSV exportado desde Excel.
+				</span>
+			</div>
+		</div>
+
+		<div class="asis-card-body">
+			<div class="asis-import-zone">
+				<div class="row g-3 align-items-end">
+					<div class="col-md-8">
+						<label class="form-label">Archivo CSV</label>
+						<input type="file" id="fileCsv" class="form-control" accept=".csv">
+					</div>
+
+					<div class="col-md-4 d-grid">
+						<button type="button" id="btnImportarCsv" class="btn btn-primary">
+							<i class="bi bi-upload me-1"></i>
+							Importar CSV
+						</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<hr>
+	
+	<!-- ================= MODAL ERRORES IMPORTACIÓN ================= -->
+	<div class="modal fade" id="modalErroresImportacion" tabindex="-1">
+		<div class="modal-dialog modal-xl">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h5 class="modal-title">Resumen de importación de asistencias</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+				</div>
+				<div class="modal-body">
+					<div id="resumenImportacionCsv" class="mb-3"></div>
+					<div class="table-responsive" style="max-height: 420px; overflow-y: auto;">
+						<table class="table table-sm table-bordered">
+							<thead class="table-light">
+								<tr>
+									<th>Fila</th><th>DNI</th><th>Campaña</th><th>Año</th><th>Curso</th>
+									<th>Grupo</th><th>Severidad</th><th>Código</th><th>Detalle</th>
+									<th>Campo</th><th>Valor recibido</th>
+								</tr>
+							</thead>
+							<tbody id="tbodyErroresImportacion"></tbody>
+						</table>
+					</div>
+					<small class="text-muted">Se muestran como máximo 200 registros. Para ver el detalle completo, descargue el archivo Excel.</small>
+				</div>
+				<div class="modal-footer">
+					<button type="button" class="btn btn-outline-success" id="btnDescargarErroresImportacion">
+						Descargar errores
+					</button>
+					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<hr>
+
+	<!-- ================= FILTROS ================= -->
+	<section class="asis-card">
+		<div class="asis-card-header">
+			<div>
+				<h5 class="asis-card-title">
+					<i class="bi bi-funnel"></i>
+					Filtros de búsqueda
+				</h5>
+				<span class="asis-card-subtitle">
+					Selecciona una campaña y curso para visualizar las asistencias.
+				</span>
+			</div>
+		</div>
+
+		<div class="asis-card-body">
+			<div class="row asis-filter-grid">
+				<div class="col-md-4">
+					<label class="form-label">Campaña</label>
+					<select id="cmbCampania" class="form-select">
+						<option value="">-- Seleccione --</option>
+					</select>
+				</div>
+
+				<div class="col-md-4">
+					<label class="form-label">Curso</label>
+					<select id="cmbCurso" class="form-select" disabled>
+						<option value="">-- Seleccione --</option>
+					</select>
+				</div>
+
+				<div class="col-md-4">
+					<label class="form-label">Buscar alumno</label>
+					<input type="text"
+					       id="txtBuscarAsistencia"
+					       class="form-control"
+					       placeholder="DNI, nombres, apellidos, teléfono o correo"
+					       disabled>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- ================= TABLA ================= -->
+	<section class="asis-card asis-table-card">
+		<div class="asis-card-header">
+			<div>
+				<h5 class="asis-card-title">
+					<i class="bi bi-table"></i>
+					Listado de asistencias
+				</h5>
+				<span class="asis-card-subtitle">
+					Visualiza las sesiones registradas y edita asistencias o resultados académicos.
+				</span>
+			</div>
+		</div>
+
+		<div class="asis-table-wrapper">
+			<table class="table table-bordered table-sm" id="tblAsistencias">
+				<thead>
+					<tr>
+						<th>DNI</th>
+						<th>Alumno</th>
+						<th>S1</th>
+						<th>S2</th>
+						<th>S3</th>
+						<th>S4</th>
+						<th>S5</th>
+						<th>S6</th>
+						<th>S7</th>
+						<th>S8</th>
+						<th>Acciones</th>
+					</tr>
+				</thead>
+				<tbody></tbody>
+			</table>
+		</div>
+	</section>
+
+	<!-- ================= MODAL EDITAR ASISTENCIAS (CON LLAMADAS) ================= -->
+	<div class="modal fade" id="modalAsistencia" tabindex="-1">
+		<div class="modal-dialog modal-xl">
+			<div class="modal-content">
+
+				<div class="modal-header">
+					<h5 class="modal-title">Editar asistencias y seguimiento de llamadas</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+				</div>
+
+				<div class="modal-body">
+					<table class="table table-sm table-bordered">
+						<thead class="table-light">
+							<tr>
+								<th style="width: 60px;">Sesión</th>
+								<th style="width: 100px;">Estado</th>
+								<th style="width: 150px;">Condición</th>
+								<th style="width: 200px;">Observación</th>
+								<th>Llamadas</th>
+							</tr>
+						</thead>
+						<tbody id="tbodyDetalleAsistencia"></tbody>
+					</table>
+				</div>
+
+				<div class="modal-footer">
+					<button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+					<button class="btn btn-primary" onclick="guardarAsistencias()">Guardar Todo</button>
+				</div>
+
+			</div>
+		</div>
+	</div>
+
+	<!-- ================= PAGINACIÓN ================= -->
+	<nav class="mt-3">
+		<ul class="pagination pagination-sm justify-content-center" id="asistenciaPaginacion"></ul>
+	</nav>
+
+
+	<!-- ================= MODAL RESULTADO ACADÉMICO ================= -->
+	<div class="modal fade" id="modalResultadoAcademico" tabindex="-1">
+		<div class="modal-dialog modal-lg">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h5 class="modal-title">Editar Resultado Académico</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+				</div>
+				<div class="modal-body">
+					<form id="formResultadoAcademico">
+						<input type="hidden" id="idMatriculaResultado">
+						<!-- Resultado general -->
+						<div class="row mb-3">
+							<div class="col-md-6">
+								<label class="form-label">Condición Final</label>
+								<input type="text" class="form-control" id="condicionFinal">
+							</div>
+							<div class="col-md-6">
+								<label class="form-label">Observación Final</label>
+								<input type="text" class="form-control" id="observacionFinal">
+							</div>
+						</div>
+						<div class="row mb-3">
+							<div class="col-md-6">
+								<label class="form-label">Indicador</label>
+								<input type="text" class="form-control" id="indicador">
+							</div>
+							<div class="col-md-6">
+								<label class="form-label">Motivo Específico</label>
+								<input type="text" class="form-control" id="motivoEspecifico">
+							</div>
+						</div>
+						<!-- Asistencia (resumen) -->
+						<div class="row mb-3">
+							<div class="col-md-3">
+								<label class="form-label">Cant. Asistencias</label>
+								<input type="number" class="form-control" id="cantAsistencias" readonly>
+							</div>
+							<div class="col-md-3">
+								<label class="form-label">Cant. Faltas</label>
+								<input type="number" class="form-control" id="cantFaltas" readonly>
+							</div>
+							<div class="col-md-3">
+								<label class="form-label">Sesiones Totales</label>
+								<input type="number" class="form-control" id="sesionesTotales" readonly>
+							</div>
+							<div class="col-md-3">
+								<label class="form-label">% Inasistencia</label>
+								<input type="number" step="0.01" class="form-control" id="porcentajeInasistencia"
+									readonly>
+							</div>
+						</div>
+						<!-- DPI -->
+						<div class="row mb-3">
+							<div class="col-md-4">
+								<label class="form-label">DPI</label>
+								<select class="form-select" id="dpi">
+									<option value="DPI">DPI</option>
+									<option value="NO DPI">NO DPI</option>
+								</select>
+							</div>
+							<div class="col-md-4">
+								<label class="form-label">Inicio DPI</label>
+								<input type="date" class="form-control" id="inicioDpi">
+							</div>
+							<div class="col-md-4">
+								<label class="form-label">Término DPI</label>
+								<input type="date" class="form-control" id="terminoDpi">
+							</div>
+						</div>
+						<!-- Evaluaciones -->
+						<div class="row mb-3">
+							<div class="col-md-3">
+								<label class="form-label">Examen Final</label>
+								<select class="form-select" id="examenFinal">
+									<option value="SI">SI</option>
+									<option value="NO">NO</option>
+								</select>
+							</div>
+							<div class="col-md-3">
+								<label class="form-label">Nota Final</label>
+								<input type="number" step="0.01" class="form-control" id="notaFinal">
+							</div>
+							<div class="col-md-3">
+								<label class="form-label">Examen Sustitutorio</label>
+								<select class="form-select" id="examenSustitutorio">
+									<option value="SI">SI</option>
+									<option value="NO">NO</option>
+								</select>
+							</div>
+							<div class="col-md-3">
+								<label class="form-label">Nota Sustitutorio</label>
+								<input type="number" step="0.01" class="form-control" id="notaSustitutorio">
+							</div>
+						</div>
+						<!-- Estado académico -->
+						<div class="row mb-3">
+							<div class="col-md-6">
+								<label class="form-label">Contexto Académico</label>
+								<input type="text" class="form-control" id="contextoAcademico">
+							</div>
+							<div class="col-md-6">
+								<label class="form-label">Estado Académico</label>
+								<input type="text" class="form-control" id="estadoAcademico">
+							</div>
+						</div>
+					</form>
+				</div>
+				<div class="modal-footer">
+					<button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+					<button class="btn btn-primary" onclick="guardarResultadoAcademico()">Guardar</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- ================= MODAL GESTIÓN LLAMADAS (AUXILIAR) ================= -->
+	<div class="modal fade" id="modalGestionLlamadas" tabindex="-1">
+		<div class="modal-dialog modal-lg">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h5 class="modal-title">Gestionar Llamadas - Sesión <span id="lblSesionLlamada"></span></h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+				</div>
+				<div class="modal-body">
+					<input type="hidden" id="idAsistenciaLlamadas">
+					<table class="table table-sm table-bordered">
+						<thead class="table-light">
+							<tr>
+								<th>Fecha/Hora Llamada</th>
+								<th>Resultado</th>
+								<th>Observación</th>
+								<th>Acciones</th>
+							</tr>
+						</thead>
+						<tbody id="tbodyGestionLlamadas"></tbody>
+					</table>
+					<button class="btn btn-sm btn-success" onclick="agregarNuevaLlamada()">
+						<i class="bi bi-plus-circle"></i> Agregar Llamada
+					</button>
+				</div>
+				<div class="modal-footer">
+					<button class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+					<button class="btn btn-primary" onclick="guardarLlamadasSesion()">Guardar Llamadas</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+	<script th:inline="javascript">
+		const BASE_URL = /*[[@{/}]]*/ '';
+	</script>
+
+	<script>
+
+		(function () {
+
+			/* ================= VARIABLES GLOBALES ================= */
+			const cmbCampania = document.getElementById("cmbCampania");
+			const cmbCurso = document.getElementById("cmbCurso");
+			const tbody = document.querySelector("#tblAsistencias tbody");
+			const paginacion = document.getElementById("asistenciaPaginacion");
+			const txtBuscarAsistencia = document.getElementById("txtBuscarAsistencia");
+			
+			window.cmbCurso = cmbCurso;
+			window.currentPage = 0;
+			window.totalPages = 0;
+
+			const pageSize = 10;
+
+			// Variable global para almacenar llamadas de cada sesión
+			window.llamadasPorSesion = {};
+
+			/* ================= IMPORTAR CSV ================= */
+			let _idCargaActual = null;
+
+			document.getElementById("btnImportarCsv").addEventListener("click", () => {
+
+				const fileInput = document.getElementById("fileCsv");
+
+				if (!fileInput.files.length) {
+					Swal.fire('Aviso', 'Seleccione un archivo CSV', 'warning');
+					return;
+				}
+
+				const formData = new FormData();
+				formData.append("file", fileInput.files[0]);
+
+				Swal.fire({
+					title: 'Importando...',
+					allowOutsideClick: false,
+					showConfirmButton: false,
+					didOpen: () => { Swal.showLoading(); }
+				});
+
+				fetch(`${BASE_URL}api/matricula/importar-csv`, {
+					method: "POST",
+					body: formData
+				})
+				.then(r => r.json())
+				.then(resp => {
+
+					// Limpiar selección en todos los casos
+					fileInput.value = "";
+					cmbCampania.innerHTML = '<option value="">-- Seleccione --</option>';
+					cmbCurso.innerHTML    = '<option value="">-- Seleccione --</option>';
+					cmbCurso.disabled     = true;
+					txtBuscarAsistencia.value   = "";
+					txtBuscarAsistencia.disabled = true;
+					tbody.innerHTML    = "";
+					paginacion.innerHTML = "";
+					window.currentPage = 0;
+
+					if (!resp.ok) {
+						// Error de cabeceras u otro 4xx
+						let detalle = resp.message || 'Error al importar';
+						if (resp.data && resp.data.cabecerasFaltantes) {
+							detalle += '<br><strong>Faltantes:</strong> ' + resp.data.cabecerasFaltantes.join(', ');
+							if (resp.data.cabecerasDetectadas && resp.data.cabecerasDetectadas.length) {
+								detalle += '<br><strong>Detectadas:</strong> ' + resp.data.cabecerasDetectadas.join(', ');
+							}
+						}
+						Swal.fire({ title: 'Error', html: detalle, icon: 'error' });
+						cargarCampanias();
+						return;
+					}
+
+					const d = resp.data;
+					_idCargaActual = d ? d.idCarga : null;
+
+					if (!d || (d.totalErrores === 0 && d.totalWarnings === 0)) {
+						Swal.fire('Listo', resp.message, 'success');
+						cargarCampanias();
+						return;
+					}
+
+					// Hay observaciones → SweetAlert + abrir modal
+					Swal.fire({
+						title: 'Importado con observaciones',
+						html: resp.message +
+						      '<br><br><small>Errores: <strong>' + d.totalErrores + '</strong> &nbsp; ' +
+						      'Advertencias: <strong>' + d.totalWarnings + '</strong></small>',
+						icon: 'warning',
+						confirmButtonText: 'Ver detalle'
+					}).then(() => {
+						mostrarModalErrores(d);
+					});
+
+					cargarCampanias();
+				})
+				.catch(err => {
+					Swal.fire('Error', err.message || 'No se pudo importar el CSV', 'error');
+				});
+			});
+
+			/* ================= MODAL ERRORES ================= */
+			function mostrarModalErrores(d) {
+				_idCargaActual = d.idCarga;
+
+				// Resumen
+				document.getElementById("resumenImportacionCsv").innerHTML = `
+					<div class="row g-2 text-center">
+						<div class="col"><div class="border rounded p-2"><small class="text-muted d-block">Archivo</small><strong>${d.nombreArchivo ?? '-'}</strong></div></div>
+						<div class="col"><div class="border rounded p-2"><small class="text-muted d-block">Filas leídas</small><strong>${d.filasLeidas}</strong></div></div>
+						<div class="col"><div class="border rounded p-2"><small class="text-muted d-block">Procesadas</small><strong class="text-success">${d.filasProcesadas}</strong></div></div>
+						<div class="col"><div class="border rounded p-2"><small class="text-muted d-block">No procesadas</small><strong class="text-danger">${d.filasNoProcesadas}</strong></div></div>
+						<div class="col"><div class="border rounded p-2"><small class="text-muted d-block">Errores</small><strong class="text-danger">${d.totalErrores}</strong></div></div>
+						<div class="col"><div class="border rounded p-2"><small class="text-muted d-block">Advertencias</small><strong class="text-warning">${d.totalWarnings}</strong></div></div>
+						<div class="col"><div class="border rounded p-2"><small class="text-muted d-block">Matrículas creadas</small><strong>${d.matriculasCreadas}</strong></div></div>
+						<div class="col"><div class="border rounded p-2"><small class="text-muted d-block">Asistencias ins.</small><strong>${d.asistenciasInsertadas}</strong></div></div>
+						<div class="col"><div class="border rounded p-2"><small class="text-muted d-block">Asistencias act.</small><strong>${d.asistenciasActualizadas}</strong></div></div>
+					</div>`;
+
+				// Tabla de errores
+				const tbodyErr = document.getElementById("tbodyErroresImportacion");
+				tbodyErr.innerHTML = "";
+				const lista = d.errores || [];
+
+				if (lista.length === 0) {
+					tbodyErr.innerHTML = '<tr><td colspan="11" class="text-center text-muted">Sin errores ni advertencias.</td></tr>';
+				} else {
+					lista.forEach(e => {
+						const badge = e.severidad === 'ERROR'
+							? '<span class="badge bg-danger">ERROR</span>'
+							: '<span class="badge bg-warning text-dark">WARNING</span>';
+						tbodyErr.innerHTML += `<tr>
+							<td>${e.nroFila ?? ''}</td>
+							<td>${e.dni ?? ''}</td>
+							<td>${e.campania ?? ''}</td>
+							<td>${e.anio ?? ''}</td>
+							<td>${e.curso ?? ''}</td>
+							<td>${e.grupo ?? ''}</td>
+							<td>${badge}</td>
+							<td><small>${e.codigoError ?? ''}</small></td>
+							<td>${e.motivo ?? ''}</td>
+							<td><small>${e.campo ?? ''}</small></td>
+							<td><small>${e.valorRecibido ?? ''}</small></td>
+						</tr>`;
+					});
+				}
+
+				new bootstrap.Modal(document.getElementById("modalErroresImportacion")).show();
+			}
+
+			document.getElementById("btnDescargarErroresImportacion").addEventListener("click", () => {
+				if (_idCargaActual) {
+					window.location.href = `${BASE_URL}api/matricula/importaciones/${_idCargaActual}/errores.xlsx`;
+				}
+			});
+
+			/* ================= CAMPANIAS ================= */
+			function cargarCampanias() {
+				fetch(`${BASE_URL}api/asistencias/campanias`)
+					.then(r => r.json())
+					.then(data => {
+						cmbCampania.innerHTML = '<option value="">-- Seleccione --</option>';
+						data.forEach(c =>
+							cmbCampania.innerHTML += `<option value="${c.id_campania}">${c.codigo_campania} - ${c.anio}</option>`
+						);
+					});
+			}
+
+			/* ================= CURSOS ================= */
+			cmbCampania.addEventListener("change", () => {
+
+			    cmbCurso.disabled = true;
+			    cmbCurso.innerHTML = '<option value="">-- Seleccione --</option>';
+
+			    txtBuscarAsistencia.value = "";
+			    txtBuscarAsistencia.disabled = true;
+
+			    tbody.innerHTML = "";
+			    paginacion.innerHTML = "";
+			    window.currentPage = 0;
+
+			    if (!cmbCampania.value) return;
+
+			    fetch(`${BASE_URL}api/asistencias/campanias/${cmbCampania.value}/cursos`)
+			        .then(r => r.json())
+			        .then(data => {
+			            cmbCurso.disabled = false;
+			            data.forEach(c =>
+			                cmbCurso.innerHTML += `<option value="${c.id_curso_campania}">${c.nombre_curso}</option>`
+			            );
+			        });
+			});
+
+			/* ================= ASISTENCIAS ================= */
+			window.cargarAsistencias = function () {
+
+			    if (!cmbCurso.value) return;
+
+			    const q = txtBuscarAsistencia.value.trim();
+
+			    const params = new URLSearchParams({
+			        page: window.currentPage,
+			        size: pageSize
+			    });
+
+			    if (q) {
+			        params.append("q", q);
+			    }
+
+			    fetch(`${BASE_URL}api/asistencias/cursos/${cmbCurso.value}/detalle?${params.toString()}`)
+			        .then(r => r.json())
+			        .then(resp => {
+
+			            tbody.innerHTML = "";
+
+			            if (!resp.content || resp.content.length === 0) {
+			                tbody.innerHTML = `
+			                    <tr>
+			                        <td colspan="11" class="text-center text-muted py-3">
+			                            No se encontraron registros para la búsqueda realizada.
+			                        </td>
+			                    </tr>`;
+			                window.totalPages = 0;
+			                renderizarPaginacion();
+			                return;
+			            }
+
+			            resp.content.forEach(a => {
+			                tbody.innerHTML += `
+			                    <tr>
+			                        <td>${a.dni ?? ''}</td>
+			                        <td>${a.alumno ?? ''}</td>
+			                        <td>${a.sesion1 ?? ''}</td>
+			                        <td>${a.sesion2 ?? ''}</td>
+			                        <td>${a.sesion3 ?? ''}</td>
+			                        <td>${a.sesion4 ?? ''}</td>
+			                        <td>${a.sesion5 ?? ''}</td>
+			                        <td>${a.sesion6 ?? ''}</td>
+			                        <td>${a.sesion7 ?? ''}</td>
+			                        <td>${a.sesion8 ?? ''}</td>
+									<td>
+									    <button class="btn btn-sm btn-outline-primary" onclick="editarAsistencia('${a.dni}')">
+									        <i class="bi bi-pencil-square me-1"></i> Asistencia
+									    </button>
+									    <button class="btn btn-sm btn-outline-info" onclick="editarResultadoAcademico(${a.id_matricula})">
+									        <i class="bi bi-mortarboard me-1"></i> Resultado
+									    </button>
+									</td>
+			                    </tr>`;
+			            });
+
+			            window.totalPages = resp.totalPages;
+			            renderizarPaginacion();
+			        })
+			        .catch(() => {
+			            Swal.fire('Error', 'No se pudo cargar el listado de asistencias', 'error');
+			        });
+			};
+
+			/* ================= RENDERIZAR PAGINACIÓN ================= */
+			function renderizarPaginacion() {
+				paginacion.innerHTML = "";
+
+				if (window.totalPages <= 1) return;
+
+				// Botón Anterior
+				const liPrev = document.createElement("li");
+				liPrev.className = `page-item ${window.currentPage === 0 ? 'disabled' : ''}`;
+				liPrev.innerHTML = `<a class="page-link" href="#">Anterior</a>`;
+				liPrev.addEventListener("click", (e) => {
+					e.preventDefault();
+					if (window.currentPage > 0) {
+						window.currentPage--;
+						window.cargarAsistencias();
+					}
+				});
+				paginacion.appendChild(liPrev);
+
+				// Números de página
+				const maxVisiblePages = 5;
+				let startPage = Math.max(0, window.currentPage - Math.floor(maxVisiblePages / 2));
+				let endPage = Math.min(window.totalPages - 1, startPage + maxVisiblePages - 1);
+
+				// Ajustar si estamos cerca del final
+				if (endPage - startPage < maxVisiblePages - 1) {
+					startPage = Math.max(0, endPage - maxVisiblePages + 1);
+				}
+
+				// Primera página si no está visible
+				if (startPage > 0) {
+					const li = document.createElement("li");
+					li.className = "page-item";
+					li.innerHTML = `<a class="page-link" href="#">1</a>`;
+					li.addEventListener("click", (e) => {
+						e.preventDefault();
+						window.currentPage = 0;
+						window.cargarAsistencias();
+					});
+					paginacion.appendChild(li);
+
+					if (startPage > 1) {
+						const liDots = document.createElement("li");
+						liDots.className = "page-item disabled";
+						liDots.innerHTML = `<span class="page-link">...</span>`;
+						paginacion.appendChild(liDots);
+					}
+				}
+
+				// Páginas visibles
+				for (let i = startPage; i <= endPage; i++) {
+					const li = document.createElement("li");
+					li.className = `page-item ${i === window.currentPage ? 'active' : ''}`;
+					li.innerHTML = `<a class="page-link" href="#">${i + 1}</a>`;
+					li.addEventListener("click", (e) => {
+						e.preventDefault();
+						window.currentPage = i;
+						window.cargarAsistencias();
+					});
+					paginacion.appendChild(li);
+				}
+
+				// Última página si no está visible
+				if (endPage < window.totalPages - 1) {
+					if (endPage < window.totalPages - 2) {
+						const liDots = document.createElement("li");
+						liDots.className = "page-item disabled";
+						liDots.innerHTML = `<span class="page-link">...</span>`;
+						paginacion.appendChild(liDots);
+					}
+
+					const li = document.createElement("li");
+					li.className = "page-item";
+					li.innerHTML = `<a class="page-link" href="#">${window.totalPages}</a>`;
+					li.addEventListener("click", (e) => {
+						e.preventDefault();
+						window.currentPage = window.totalPages - 1;
+						window.cargarAsistencias();
+					});
+					paginacion.appendChild(li);
+				}
+
+				// Botón Siguiente
+				const liNext = document.createElement("li");
+				liNext.className = `page-item ${window.currentPage >= window.totalPages - 1 ? 'disabled' : ''}`;
+				liNext.innerHTML = `<a class="page-link" href="#">Siguiente</a>`;
+				liNext.addEventListener("click", (e) => {
+					e.preventDefault();
+					if (window.currentPage < window.totalPages - 1) {
+						window.currentPage++;
+						window.cargarAsistencias();
+					}
+				});
+				paginacion.appendChild(liNext);
+			}
+
+			/* ================= EVENTO CAMBIO DE CURSO ================= */
+			cmbCurso.addEventListener("change", () => {
+			    window.currentPage = 0;
+
+			    txtBuscarAsistencia.value = "";
+			    txtBuscarAsistencia.disabled = !cmbCurso.value;
+
+			    window.cargarAsistencias();
+			});
+
+			let searchTimeout = null;
+
+			txtBuscarAsistencia.addEventListener("input", () => {
+			    clearTimeout(searchTimeout);
+
+			    searchTimeout = setTimeout(() => {
+			        window.currentPage = 0;
+			        window.cargarAsistencias();
+			    }, 400);
+			});
+			
+			cargarCampanias();
+
+		})();
+
+		/* ================= EDITAR ASISTENCIA (CON LLAMADAS) ================= */
+		function editarAsistencia(dni) {
+			window.llamadasPorSesion = {}; // Resetear
+
+			fetch(`${BASE_URL}api/asistencias/detalle/${window.cmbCurso.value}/${dni}`)
+				.then(r => r.json())
+				.then(async data => {
+					const tbody = document.getElementById("tbodyDetalleAsistencia");
+					tbody.innerHTML = "";
+
+					// Cargar asistencias y sus llamadas
+					for (const d of data) {
+						const condicion = (d.condicion || '').trim();
+
+						// Cargar llamadas para esta asistencia (id_asistencia)
+						const llamadas = await cargarLlamadasAsistencia(d.id_asistencia);
+						window.llamadasPorSesion[d.id_asistencia] = llamadas;
+
+						const cantLlamadas = llamadas.length;
+						const badgeClass = cantLlamadas > 0 ? 'bg-primary' : 'bg-secondary';
+
+						tbody.innerHTML += `
+		                <tr data-id-asistencia="${d.id_asistencia}" data-id-matricula="${d.id_matricula}" data-id-sesion="${d.id_sesion}">
+		                    <td>S${d.nro_sesion}</td>
+		                    <td>
+		                        <select class="form-select form-select-sm estado">
+		                            <option value="">--</option>
+		                            <option value="A" ${d.estado === 'A' ? 'selected' : ''}>A</option>
+		                            <option value="F" ${d.estado === 'F' ? 'selected' : ''}>F</option>
+		                        </select>
+		                    </td>
+		                    <td>
+		                        <select class="form-select form-select-sm condicion">
+		                            <option value="">--</option>
+		                            <option value="ASISTIO" ${condicion === 'ASISTIO' ? 'selected' : ''}>ASISTIÓ</option>
+		                            <option value="NO RESPONDIO" ${condicion === 'NO RESPONDIO' ? 'selected' : ''}>NO RESPONDIO</option>
+		                            <option value="SI RESPONDIO" ${condicion === 'SI RESPONDIO' ? 'selected' : ''}>SI RESPONDIO</option>
+		                            <option value="FALTA" ${condicion === 'FALTA' ? 'selected' : ''}>FALTA</option>
+		                        </select>
+		                    </td>
+		                    <td>
+		                        <input class="form-control form-control-sm observacion" value="${d.observacion ?? ''}">
+		                    </td>
+		                    <td>
+		                        <button class="btn btn-sm btn-outline-info" onclick="abrirGestionLlamadas(${d.id_asistencia}, ${d.nro_sesion})">
+		                            <i class="bi bi-telephone"></i> 
+		                            <span class="badge ${badgeClass}">${cantLlamadas}</span> Ver/Editar
+		                        </button>
+		                    </td>
+		                </tr>`;
+					}
+
+					new bootstrap.Modal(document.getElementById("modalAsistencia")).show();
+				});
+		}
+
+		// Cargar llamadas de una asistencia específica
+		async function cargarLlamadasAsistencia(idAsistencia) {
+		    try {
+		        const response = await fetch(`${BASE_URL}api/llamadas/asistencia/${idAsistencia}`);
+
+		        if (!response.ok) {
+		            throw new Error(`Error HTTP ${response.status}`);
+		        }
+
+		        return await response.json();
+
+		    } catch (error) {
+		        console.error(`Error cargando llamadas de asistencia ${idAsistencia}:`, error);
+		        return [];
+		    }
+		}
+
+		// Abrir modal de gestión de llamadas para una sesión específica
+		function abrirGestionLlamadas(idAsistencia, nroSesion) {
+			document.getElementById("idAsistenciaLlamadas").value = idAsistencia;
+			document.getElementById("lblSesionLlamada").textContent = nroSesion;
+
+			const llamadas = window.llamadasPorSesion[idAsistencia] || [];
+			const tbody = document.getElementById("tbodyGestionLlamadas");
+			tbody.innerHTML = "";
+
+			llamadas.forEach(ll => {
+				const fecha = ll.fecha_llamada
+					? ll.fecha_llamada.substring(0, 16).replace(' ', 'T')
+					: '';
+
+				tbody.innerHTML += `
+				<tr data-id-llamada="${ll.id_llamada || ''}">
+					<td>
+						<input type="datetime-local" class="form-control form-control-sm fecha-llamada" value="${fecha}">
+					</td>
+					<td>
+						<select class="form-select form-select-sm resultado-llamada">
+							<option value="CONTESTO" ${ll.resultado === 'CONTESTO' ? 'selected' : ''}>CONTESTÓ</option>
+							<option value="NO CONTESTO" ${ll.resultado === 'NO CONTESTO' ? 'selected' : ''}>NO CONTESTÓ</option>
+						</select>
+					</td>
+					<td>
+						<input type="text" class="form-control form-control-sm observacion-llamada" value="${ll.observacion || ''}">
+					</td>
+					<td>
+						<button class="btn btn-sm btn-danger" onclick="eliminarFilaLlamada(this)">
+							<i class="bi bi-trash"></i>
+						</button>
+					</td>
+				</tr>`;
+			});
+
+			new bootstrap.Modal(document.getElementById("modalGestionLlamadas")).show();
+		}
+
+		// Agregar nueva fila de llamada
+		function agregarNuevaLlamada() {
+			const tbody = document.getElementById("tbodyGestionLlamadas");
+			tbody.innerHTML += `
+			<tr data-id-llamada="">
+				<td><input type="datetime-local" class="form-control form-control-sm fecha-llamada" value=""></td>
+				<td>
+					<select class="form-select form-select-sm resultado-llamada">
+						<option value="CONTESTO">CONTESTÓ</option>
+						<option value="NO CONTESTO">NO CONTESTÓ</option>
+					</select>
+				</td>
+				<td><input type="text" class="form-control form-control-sm observacion-llamada" value=""></td>
+				<td>
+					<button class="btn btn-sm btn-danger" onclick="eliminarFilaLlamada(this)">
+						<i class="bi bi-trash"></i>
+					</button>
+				</td>
+			</tr>`;
+		}
+
+		// Eliminar fila de llamada
+		function eliminarFilaLlamada(btn) {
+			btn.closest('tr').remove();
+		}
+
+		// Guardar llamadas de la sesión actual
+		// Guardar llamadas de la sesión actual
+		function guardarLlamadasSesion() {
+			const idAsistencia = document.getElementById("idAsistenciaLlamadas").value;
+			const payload = [];
+
+			document.querySelectorAll("#tbodyGestionLlamadas tr").forEach(tr => {
+				const fechaInput = tr.querySelector('.fecha-llamada').value;
+				const fecha = fechaInput ? fechaInput.replace('T', ' ') + ':00' : null;
+				const resultado = tr.querySelector('.resultado-llamada').value || null;
+				const observacion = tr.querySelector('.observacion-llamada').value || null;
+				const idLlamadaRaw = tr.dataset.idLlamada || null;
+
+				// ✅ CONVERTIR A NÚMERO (o null si está vacío)
+				const idLlamada = (idLlamadaRaw && idLlamadaRaw !== '') ? parseInt(idLlamadaRaw) : null;
+
+				payload.push({
+					id_llamada: idLlamada,
+					id_asistencia: parseInt(idAsistencia), // ✅ CONVERTIR A NÚMERO
+					fecha_llamada: fecha,
+					resultado: resultado,
+					observacion: observacion,
+					user_create: 'admin'
+				});
+			});
+
+			fetch(`${BASE_URL}api/llamadas/guardar`, {
+				method: "POST",
+				headers: {"Content-Type": "application/json"},
+				body: JSON.stringify(payload)
+			})
+				.then(async () => {
+					// Actualizar el cache local
+					const llamadas = await cargarLlamadasAsistencia(parseInt(idAsistencia));
+					window.llamadasPorSesion[parseInt(idAsistencia)] = llamadas;
+
+					// Actualizar el badge en la tabla principal
+					const fila = document.querySelector(`tr[data-id-asistencia="${idAsistencia}"]`);
+					if (fila) {
+						const badge = fila.querySelector('.badge');
+						badge.textContent = llamadas.length;
+						badge.className = llamadas.length > 0 ? 'badge bg-primary' : 'badge bg-secondary';
+					}
+
+					Swal.fire('Guardado', 'Llamadas guardadas correctamente', 'success');
+					bootstrap.Modal.getInstance(document.getElementById("modalGestionLlamadas")).hide();
+				})
+				.catch(() => Swal.fire('Error', 'No se pudo guardar', 'error'));
+		}
+		// Guardar todas las asistencias
+		function guardarAsistencias() {
+			const payload = [];
+			document.querySelectorAll("#tbodyDetalleAsistencia tr").forEach(f => {
+				payload.push({
+					id_matricula: f.dataset.idMatricula,
+					id_sesion: f.dataset.idSesion,
+					estado: f.querySelector(".estado").value || null,
+					condicion: f.querySelector(".condicion").value || null,
+					observacion: f.querySelector(".observacion").value || null
+				});
+			});
+
+			fetch(`${BASE_URL}api/asistencias/detalle/guardar`, {
+				method: "POST",
+				headers: {"Content-Type": "application/json"},
+				body: JSON.stringify(payload)
+			})
+				.then(() => {
+					Swal.fire('Guardado', 'Asistencias actualizadas', 'success');
+					bootstrap.Modal.getInstance(document.getElementById("modalAsistencia")).hide();
+					window.cargarAsistencias();
+				})
+				.catch(() => Swal.fire('Error', 'No se pudo guardar', 'error'));
+		}
+
+		/* ================= RESULTADO ACADÉMICO ================= */
+		function editarResultadoAcademico(idMatricula) {
+			if (!idMatricula) {
+				Swal.fire('Error', 'Matrícula inválida', 'error');
+				return;
+			}
+
+			document.getElementById("idMatriculaResultado").value = idMatricula;
+
+			fetch(`${BASE_URL}api/resultados/${idMatricula}`)
+				.then(r => r.json())
+				.then(data => {
+					document.getElementById("condicionFinal").value = data.condicion_final ?? '';
+					document.getElementById("observacionFinal").value = data.observacion_final ?? '';
+					document.getElementById("indicador").value = data.indicador ?? '';
+					document.getElementById("motivoEspecifico").value = data.motivo_especifico ?? '';
+
+					document.getElementById("cantAsistencias").value = data.cant_asistencias ?? '';
+					document.getElementById("cantFaltas").value = data.cant_faltas ?? '';
+					document.getElementById("sesionesTotales").value = data.sesiones_totales ?? '';
+					document.getElementById("porcentajeInasistencia").value = data.porcentaje_inasistencia ?? '';
+
+					document.getElementById("dpi").value = data.dpi ?? 'NO DPI';
+					document.getElementById("inicioDpi").value = data.inicio_dpi ?? '';
+					document.getElementById("terminoDpi").value = data.termino_dpi ?? '';
+
+					document.getElementById("examenFinal").value = data.examen_final ?? 'NO';
+					document.getElementById("notaFinal").value = data.nota_final ?? '';
+					document.getElementById("examenSustitutorio").value = data.examen_sustitutorio ?? 'NO';
+					document.getElementById("notaSustitutorio").value = data.nota_sustitutorio ?? '';
+
+					document.getElementById("contextoAcademico").value = data.contexto_academico ?? '';
+					document.getElementById("estadoAcademico").value = data.estado_academico ?? '';
+
+					new bootstrap.Modal(document.getElementById("modalResultadoAcademico")).show();
+				})
+				.catch(() => Swal.fire('Error', 'No se pudo cargar el resultado', 'error'));
+		}
+
+		function guardarResultadoAcademico() {
+			const payload = {
+				id_matricula: document.getElementById("idMatriculaResultado").value,
+				condicion_final: document.getElementById("condicionFinal").value || null,
+				observacion_final: document.getElementById("observacionFinal").value || null,
+				indicador: document.getElementById("indicador").value || null,
+				motivo_especifico: document.getElementById("motivoEspecifico").value || null,
+				cant_asistencias: document.getElementById("cantAsistencias").value || 0,
+				cant_faltas: document.getElementById("cantFaltas").value || 0,
+				sesiones_totales: document.getElementById("sesionesTotales").value || 0,
+				porcentaje_inasistencia: document.getElementById("porcentajeInasistencia").value || 0,
+				dpi: document.getElementById("dpi").value || null,
+				inicio_dpi: document.getElementById("inicioDpi").value || null,
+				termino_dpi: document.getElementById("terminoDpi").value || null,
+				examen_final: document.getElementById("examenFinal").value || null,
+				nota_final: document.getElementById("notaFinal").value || null,
+				examen_sustitutorio: document.getElementById("examenSustitutorio").value || null,
+				nota_sustitutorio: document.getElementById("notaSustitutorio").value || null,
+				contexto_academico: document.getElementById("contextoAcademico").value || null,
+				estado_academico: document.getElementById("estadoAcademico").value || null
+			};
+
+			fetch(`${BASE_URL}api/resultados/guardar`, {
+				method: "POST",
+				headers: {"Content-Type": "application/json"},
+				body: JSON.stringify(payload)
+			})
+				.then(() => {
+					Swal.fire('Guardado', 'Resultado académico actualizado', 'success');
+					bootstrap.Modal.getInstance(document.getElementById("modalResultadoAcademico")).hide();
+				})
+				.catch(() => Swal.fire('Error', 'No se pudo guardar', 'error'));
+		}
+
+	</script>
+
+</div>

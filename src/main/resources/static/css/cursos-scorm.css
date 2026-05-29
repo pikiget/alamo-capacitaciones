@@ -1,0 +1,396 @@
+:root {
+	--scorm-bg: #f4f7fb;
+	--scorm-bg-soft: #f7f9fc;
+	--scorm-card: #ffffff;
+	--scorm-ink: #1a3a5c;
+	--scorm-soft: #6b7a90;
+	--scorm-accent: #e94f1c;
+	--scorm-success: #198754;
+	--scorm-warning: #f59e0b;
+	--scorm-danger: #dc3545;
+	--scorm-info: #0dcaf0;
+	--scorm-border: #e6ecf3;
+	--scorm-muted-btn: #e9eef5;
+	--scorm-muted-btn-text: #607086;
+	--scorm-shadow: 0 10px 30px rgba(26, 58, 92, 0.08);
+	--scorm-shadow-hover: 0 16px 36px rgba(26, 58, 92, 0.12);
+	--scorm-radius: 18px;
+}
+
+/* =========================================================
+   BASE
+========================================================= */
+body {
+	font-family: 'Poppins', sans-serif;
+	background: linear-gradient(180deg, #f7f9fc 0%, #eef3f9 100%);
+	color: var(--scorm-ink);
+}
+
+.scorm-page {
+	min-height: 100vh;
+}
+
+/* =========================================================
+   HEADER PANEL (SE CONSERVA)
+========================================================= */
+.panel-header {
+	background: #1a3a5c;
+	color: #fff;
+	padding: 1rem 0 1.5rem;
+}
+
+.ph-inner {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 16px;
+}
+
+.ph-left {
+	display: flex;
+	flex-direction: column;
+	gap: 0.3rem;
+	flex: 1;
+	min-width: 0;
+}
+
+.ph-back {
+	color: rgba(255, 255, 255, 0.72);
+	font-size: 0.82rem;
+	text-decoration: none;
+	font-weight: 500;
+	transition: color 0.15s ease;
+}
+
+.ph-back:hover {
+	color: #fff;
+}
+
+.ph-actions {
+	display: flex;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+
+.ph-actions svg {
+	margin-right: 7.5px;
+}
+
+.ph-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 9px 14px;
+	border-radius: 8px;
+	text-decoration: none;
+	font-size: 13px;
+	font-weight: 600;
+	border: 1px solid transparent;
+	transition: 0.2s ease;
+}
+
+.ph-btn--logout {
+	color: rgba(255, 255, 255, 0.8);
+	border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.ph-btn--logout:hover {
+	background: rgba(255, 255, 255, 0.12);
+	color: #fff;
+}
+
+.ph-btn--wa {
+	background: #25d366;
+	color: #fff !important;
+	border: 1px solid #22c05e;
+}
+
+.ph-btn--wa:hover {
+	background: #1db954;
+	border-color: #1db954;
+}
+
+.ph-title {
+	font-size: 1.45rem;
+	font-weight: 700;
+	margin: 0;
+	line-height: 1.25;
+}
+
+.ph-desc {
+	font-size: 0.88rem;
+	margin: 0.3rem 0 0;
+	opacity: 0.8;
+}
+
+/* =========================================================
+   RESUMEN / BLOQUES SUPERIORES
+========================================================= */
+.scorm-summary {
+	background: #fff;
+	border: 1px solid var(--scorm-border);
+	border-radius: 16px;
+	padding: 16px 18px;
+	margin-bottom: 24px;
+	box-shadow: var(--scorm-shadow);
+}
+
+.scorm-summary__title {
+	font-size: 1rem;
+	font-weight: 700;
+	margin: 0 0 6px;
+	color: var(--scorm-ink);
+}
+
+.scorm-summary__text {
+	margin: 0;
+	color: var(--scorm-soft);
+	font-size: 0.92rem;
+	line-height: 1.55;
+}
+
+.section-title-wrap {
+	margin-bottom: 18px;
+}
+
+.section-title {
+	font-size: 1.35rem;
+	font-weight: 700;
+	margin: 0 0 4px;
+	color: var(--scorm-ink);
+}
+
+.section-subtitle {
+	margin: 0;
+	color: var(--scorm-soft);
+	font-size: 0.92rem;
+	line-height: 1.45;
+}
+
+/* =========================================================
+   TARJETAS NUEVAS SCORM
+========================================================= */
+.scorm-card {
+	border: none;
+	border-radius: var(--scorm-radius);
+	background: var(--scorm-card);
+	box-shadow: var(--scorm-shadow);
+	overflow: hidden;
+	height: 100%;
+	transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.scorm-card:hover {
+	transform: translateY(-4px);
+	box-shadow: var(--scorm-shadow-hover);
+}
+
+.scorm-card--disabled {
+	opacity: 0.72;
+}
+
+.scorm-card img {
+	width: 100%;
+	height: 220px;
+	object-fit: cover;
+	background: #eef2f7;
+	display: block;
+}
+
+.scorm-card__body {
+	padding: 1rem 1rem 1.1rem;
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+}
+
+.scorm-card__title {
+	font-size: 1rem;
+	font-weight: 700;
+	color: var(--scorm-ink);
+	margin: 0 0 0.45rem;
+	line-height: 1.35;
+}
+
+.scorm-card__desc {
+	color: var(--scorm-soft);
+	font-size: 0.9rem;
+	line-height: 1.5;
+	flex-grow: 1;
+	margin-bottom: 1rem;
+}
+
+/* =========================================================
+   BADGES / ESTADOS
+========================================================= */
+.scorm-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	border-radius: 999px;
+	padding: 0.32rem 0.75rem;
+	font-size: 0.75rem;
+	font-weight: 700;
+	margin-bottom: 0.8rem;
+	width: fit-content;
+}
+
+.scorm-badge--success {
+	background: #eaf7ef;
+	color: #1f7a43;
+}
+
+.scorm-badge--warning {
+	background: #fff7e6;
+	color: #9a6700;
+}
+
+.scorm-badge--danger {
+	background: #fef0f3;
+	color: #be123c;
+}
+
+.scorm-badge--info {
+	background: #e8f7fb;
+	color: #0b7285;
+}
+
+.scorm-badge--dark {
+	background: #eef2f6;
+	color: #475569;
+}
+
+/* =========================================================
+   CAJAS DE MENSAJE DENTRO DE LAS TARJETAS
+========================================================= */
+.scorm-note {
+	font-size: 0.83rem;
+	color: var(--scorm-soft);
+	margin-top: 0.55rem;
+	line-height: 1.5;
+}
+
+.scorm-observacion {
+	background: #fff8e1;
+	border: 1px solid #fde7a8;
+	color: #8a6412;
+	border-radius: 12px;
+	padding: 0.7rem 0.8rem;
+	font-size: 0.84rem;
+	margin-bottom: 0.8rem;
+	line-height: 1.5;
+}
+
+.scorm-rechazo {
+	background: #fff1f2;
+	border: 1px solid #fecdd3;
+	color: #9f1239;
+	border-radius: 12px;
+	padding: 0.7rem 0.8rem;
+	font-size: 0.84rem;
+	margin-bottom: 0.8rem;
+	line-height: 1.5;
+}
+
+/* =========================================================
+   BOTONES NUEVOS
+========================================================= */
+.btn-scorm-primary,
+.btn-scorm-accent,
+.btn-scorm-muted {
+	width: 100%;
+	border: none;
+	border-radius: 999px;
+	padding: 0.72rem 1rem;
+	font-weight: 600;
+	font-size: 0.92rem;
+	text-align: center;
+	text-decoration: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	transition: all 0.18s ease;
+}
+
+.btn-scorm-primary {
+	background: linear-gradient(135deg, #1a3a5c, #245ea3);
+	color: #fff;
+}
+
+.btn-scorm-primary:hover {
+	filter: brightness(0.98);
+	color: #fff;
+}
+
+.btn-scorm-accent {
+	background: linear-gradient(135deg, var(--scorm-accent), #ff8c5a);
+	color: #fff;
+}
+
+.btn-scorm-accent:hover {
+	filter: brightness(0.98);
+	color: #fff;
+}
+
+.btn-scorm-muted {
+	background: var(--scorm-muted-btn);
+	color: var(--scorm-muted-btn-text);
+	cursor: not-allowed;
+}
+
+/* =========================================================
+   ALERTAS SUPERIORES
+========================================================= */
+#scormAlert .alert {
+	border-radius: 14px;
+	font-size: 0.92rem;
+	box-shadow: 0 6px 18px rgba(26, 58, 92, 0.06);
+}
+
+/* =========================================================
+   LOADING / EMPTY
+========================================================= */
+#scormLoading,
+#scormEmpty {
+	border-radius: 16px;
+	background: rgba(255, 255, 255, 0.72);
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+@media (max-width: 576px) {
+	.ph-inner {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.75rem;
+	}
+
+	.ph-actions {
+		flex-direction: row;
+	}
+
+	.ph-title {
+		font-size: 1.2rem;
+	}
+
+	.ph-desc {
+		font-size: 0.84rem;
+	}
+
+	.section-title {
+		font-size: 1.15rem;
+	}
+
+	.section-subtitle {
+		font-size: 0.88rem;
+	}
+
+	.scorm-card__image {
+		height: 160px;
+	}
+
+	.scorm-card__body {
+		padding: 0.95rem;
+	}
+}

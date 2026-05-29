@@ -1,0 +1,378 @@
+/* ============================================================
+   LISTADO ASISTENCIAS - CSS AISLADO
+   Este archivo SOLO debe afectar al fragmento listadoAsistencias.html
+   ============================================================ */
+
+.asistencias-module {
+	--asis-primary: #1f4e79;
+	--asis-primary-dark: #173b5c;
+	--asis-primary-soft: #eaf2f8;
+	--asis-accent: #0d6efd;
+	--asis-success: #198754;
+	--asis-warning: #f0ad4e;
+	--asis-danger: #dc3545;
+	--asis-muted: #6c757d;
+	--asis-bg: #f6f8fb;
+	--asis-card: #ffffff;
+	--asis-border: #dfe5ec;
+	--asis-text: #263238;
+	--asis-radius: 16px;
+	--asis-shadow: 0 8px 22px rgba(31, 78, 121, 0.08);
+
+	background: var(--asis-bg);
+	padding: 1.25rem;
+	border-radius: 18px;
+	color: var(--asis-text);
+}
+
+/* =========================
+   Encabezado general
+   ========================= */
+
+.asistencias-module .asis-page-header {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 1rem;
+	margin-bottom: 1.25rem;
+}
+
+.asistencias-module .asis-title-block h4 {
+	margin: 0;
+	font-weight: 700;
+	color: var(--asis-primary);
+	letter-spacing: -0.02em;
+}
+
+.asistencias-module .asis-title-block p {
+	margin: 0.35rem 0 0;
+	color: var(--asis-muted);
+	font-size: 0.92rem;
+}
+
+.asistencias-module .asis-badge-module {
+	background: var(--asis-primary-soft);
+	color: var(--asis-primary);
+	border: 1px solid rgba(31, 78, 121, 0.12);
+	border-radius: 999px;
+	padding: 0.4rem 0.85rem;
+	font-size: 0.78rem;
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+/* =========================
+   Cards / secciones
+   ========================= */
+
+.asistencias-module .asis-card {
+	background: var(--asis-card);
+	border: 1px solid var(--asis-border);
+	border-radius: var(--asis-radius);
+	box-shadow: var(--asis-shadow);
+	margin-bottom: 1.25rem;
+	overflow: hidden;
+}
+
+.asistencias-module .asis-card-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 1rem 1.15rem;
+	border-bottom: 1px solid var(--asis-border);
+	background: linear-gradient(180deg, #ffffff 0%, #fbfcfe 100%);
+}
+
+.asistencias-module .asis-card-title {
+	display: flex;
+	align-items: center;
+	gap: 0.65rem;
+	margin: 0;
+	font-size: 1rem;
+	font-weight: 700;
+	color: var(--asis-primary);
+}
+
+.asistencias-module .asis-card-title i {
+	font-size: 1.1rem;
+	color: var(--asis-primary);
+}
+
+.asistencias-module .asis-card-subtitle {
+	display: block;
+	margin-top: 0.2rem;
+	font-size: 0.8rem;
+	color: var(--asis-muted);
+	font-weight: 400;
+}
+
+.asistencias-module .asis-card-body {
+	padding: 1.15rem;
+}
+
+/* =========================
+   Importación CSV
+   ========================= */
+
+.asistencias-module .asis-import-zone {
+	border: 1px dashed #b8c7d6;
+	border-radius: 14px;
+	background: #fbfdff;
+	padding: 1rem;
+}
+
+.asistencias-module .asis-import-help {
+	font-size: 0.82rem;
+	color: var(--asis-muted);
+	margin-top: 0.45rem;
+}
+
+.asistencias-module input[type="file"].form-control {
+	min-height: 42px;
+}
+
+.asistencias-module #btnImportarCsv {
+	min-height: 42px;
+	font-weight: 700;
+	border-radius: 10px;
+	box-shadow: 0 4px 10px rgba(13, 110, 253, 0.18);
+}
+
+/* =========================
+   Filtros
+   ========================= */
+
+.asistencias-module .asis-filter-grid {
+	row-gap: 1rem;
+}
+
+.asistencias-module .form-label {
+	font-size: 0.8rem;
+	font-weight: 700;
+	color: #425466;
+	margin-bottom: 0.35rem;
+}
+
+.asistencias-module .form-control,
+.asistencias-module .form-select {
+	border-radius: 10px;
+	border-color: #d8e0e8;
+	min-height: 40px;
+	font-size: 0.9rem;
+}
+
+.asistencias-module .form-control:focus,
+.asistencias-module .form-select:focus {
+	border-color: var(--asis-primary);
+	box-shadow: 0 0 0 0.18rem rgba(31, 78, 121, 0.14);
+}
+
+.asistencias-module .form-control:disabled,
+.asistencias-module .form-select:disabled {
+	background-color: #f1f4f7;
+	color: #8b98a5;
+}
+
+/* =========================
+   Tabla principal
+   ========================= */
+
+.asistencias-module .asis-table-card {
+	padding: 0;
+}
+
+.asistencias-module .asis-table-wrapper {
+	overflow-x: auto;
+}
+
+.asistencias-module #tblAsistencias {
+	margin-bottom: 0;
+	border-collapse: separate;
+	border-spacing: 0;
+	font-size: 0.88rem;
+}
+
+.asistencias-module #tblAsistencias thead th {
+	background: #f0f5fa;
+	color: #334e68;
+	font-weight: 800;
+	border-bottom: 1px solid var(--asis-border);
+	text-transform: uppercase;
+	font-size: 0.72rem;
+	letter-spacing: 0.03em;
+	vertical-align: middle;
+	white-space: nowrap;
+	padding: 0.75rem 0.65rem;
+}
+
+.asistencias-module #tblAsistencias tbody td {
+	vertical-align: middle;
+	padding: 0.72rem 0.65rem;
+	color: #2f3a45;
+	border-color: #edf1f5;
+}
+
+.asistencias-module #tblAsistencias tbody tr {
+	transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.asistencias-module #tblAsistencias tbody tr:hover {
+	background: #f8fbff;
+}
+
+.asistencias-module #tblAsistencias td:nth-child(n+3):nth-child(-n+10),
+.asistencias-module #tblAsistencias th:nth-child(n+3):nth-child(-n+10) {
+	text-align: center;
+	min-width: 46px;
+}
+
+.asistencias-module #tblAsistencias td:first-child {
+	font-weight: 700;
+	color: var(--asis-primary-dark);
+	white-space: nowrap;
+}
+
+.asistencias-module #tblAsistencias td:nth-child(2) {
+	min-width: 230px;
+}
+
+/* Botones de acciones */
+.asistencias-module #tblAsistencias .btn {
+	border-radius: 999px;
+	font-size: 0.76rem;
+	font-weight: 700;
+	padding: 0.3rem 0.65rem;
+	margin: 0.1rem;
+}
+
+/* =========================
+   Paginación
+   ========================= */
+
+.asistencias-module #asistenciaPaginacion .page-link {
+	border-radius: 9px;
+	margin: 0 0.15rem;
+	color: var(--asis-primary);
+	border-color: #dce5ee;
+	font-size: 0.82rem;
+}
+
+.asistencias-module #asistenciaPaginacion .page-item.active .page-link {
+	background-color: var(--asis-primary);
+	border-color: var(--asis-primary);
+	color: #fff;
+}
+
+.asistencias-module #asistenciaPaginacion .page-item.disabled .page-link {
+	color: #a0aab4;
+}
+
+/* =========================
+   Modales dentro del módulo
+   ========================= */
+
+.asistencias-module .modal-content {
+	border: 0;
+	border-radius: 16px;
+	box-shadow: 0 16px 40px rgba(0, 0, 0, 0.16);
+}
+
+.asistencias-module .modal-header {
+	background: linear-gradient(135deg, var(--asis-primary) 0%, var(--asis-primary-dark) 100%);
+	color: #fff;
+	border-bottom: 0;
+	border-radius: 16px 16px 0 0;
+}
+
+.asistencias-module .modal-header .modal-title {
+	font-weight: 700;
+}
+
+.asistencias-module .modal-header .btn-close {
+	filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+.asistencias-module .modal-body {
+	background: #fbfcfe;
+}
+
+.asistencias-module .modal-footer {
+	border-top: 1px solid var(--asis-border);
+	background: #fff;
+	border-radius: 0 0 16px 16px;
+}
+
+/* Tablas dentro de modales */
+.asistencias-module .modal table thead th {
+	background: #eef4fa;
+	color: #334e68;
+	font-size: 0.75rem;
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+	vertical-align: middle;
+}
+
+.asistencias-module .modal table tbody td {
+	vertical-align: middle;
+}
+
+/* Modal de errores */
+.asistencias-module #modalErroresImportacion .table-responsive {
+	border: 1px solid var(--asis-border);
+	border-radius: 12px;
+	background: #fff;
+}
+
+.asistencias-module #modalErroresImportacion table {
+	margin-bottom: 0;
+	font-size: 0.8rem;
+}
+
+.asistencias-module #modalErroresImportacion thead th {
+	position: sticky;
+	top: 0;
+	z-index: 2;
+}
+
+.asistencias-module #resumenImportacionCsv .border {
+	border-color: #dce5ee !important;
+	background: #fff;
+	border-radius: 12px !important;
+}
+
+/* =========================
+   Badges
+   ========================= */
+
+.asistencias-module .badge {
+	font-weight: 700;
+	border-radius: 999px;
+}
+
+/* =========================
+   Responsive
+   ========================= */
+
+@media (max-width: 768px) {
+	.asistencias-module {
+		padding: 0.85rem;
+	}
+
+	.asistencias-module .asis-page-header {
+		flex-direction: column;
+	}
+
+	.asistencias-module .asis-card-header {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.asistencias-module .asis-card-body {
+		padding: 0.95rem;
+	}
+
+	.asistencias-module #tblAsistencias {
+		font-size: 0.8rem;
+	}
+}

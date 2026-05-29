@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<div th:fragment="comunicaciones" id="comunicacionesDiv" class="comunicaciones-page">
+
+    <!-- ═══════════════════════════════════════════════════════
+         ENCABEZADO
+    ═══════════════════════════════════════════════════════ -->
+    <div class="com-header mb-3">
+        <div class="d-flex align-items-center gap-2">
+            <div class="com-header__icon">
+                <i class="bi bi-send-check"></i>
+            </div>
+            <div>
+                <h2 class="com-header__title mb-0">Comunicaciones</h2>
+                <p class="com-header__sub mb-0">Consulta el historial de mensajes enviados por registro de inscripción.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════
+         FILTROS SUPERIORES
+    ═══════════════════════════════════════════════════════ -->
+    <div class="com-filters-top admin-card card mb-3">
+        <div class="card-body py-2">
+            <div class="row g-2 align-items-end">
+
+                <div class="col-12 col-md-4 col-lg-3">
+                    <label class="form-label mb-1 small fw-semibold">Buscar</label>
+                    <div class="input-group input-group-sm">
+                        <span class="input-group-text"><i class="bi bi-search"></i></span>
+                        <input type="search" id="com-search" class="form-control"
+                               placeholder="DNI, nombre, teléfono, correo…">
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-3 col-lg-2">
+                    <label class="form-label mb-1 small fw-semibold">Estado registro</label>
+                    <select id="com-filter-estado" class="form-select form-select-sm">
+                        <option value="">Todos</option>
+                        <option value="PRE_REGISTRADO">Pre-registrado</option>
+                        <option value="APROBADO">Aprobado</option>
+                        <option value="RECHAZADO">Rechazado</option>
+                    </select>
+                </div>
+
+                <div class="col-6 col-md-3 col-lg-3">
+                    <label class="form-label mb-1 small fw-semibold">Campaña</label>
+                    <select id="com-filter-campania" class="form-select form-select-sm">
+                        <option value="">Todas</option>
+                    </select>
+                </div>
+
+                <div class="col-6 col-md-3 col-lg-2">
+                    <label class="form-label mb-1 small fw-semibold">Curso</label>
+                    <select id="com-filter-curso" class="form-select form-select-sm">
+                        <option value="">Todos</option>
+                    </select>
+                </div>
+
+                <div class="col-6 col-md-auto d-flex gap-2 ms-auto">
+                    <button id="com-btn-avanzados" type="button" class="btn btn-sm btn-outline-secondary"
+                            data-bs-toggle="offcanvas" data-bs-target="#comFiltrosAvanzados">
+                        <i class="bi bi-sliders"></i> Filtros
+                    </button>
+                    <button id="com-btn-limpiar" type="button" class="btn btn-sm btn-outline-warning">
+                        <i class="bi bi-x-circle"></i> Limpiar
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════
+         AVISO CAMPAÑA INACTIVA
+    ═══════════════════════════════════════════════════════ -->
+    <div id="com-aviso-sin-campania" class="alert alert-info alert-sm d-none py-2 mb-2">
+        <i class="bi bi-info-circle me-1"></i>
+        No hay campaña activa. Mostrando registros sin filtro de campaña.
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════
+         LOADER
+    ═══════════════════════════════════════════════════════ -->
+    <div id="com-loader" class="text-center py-4 d-none">
+        <div class="spinner-border spinner-border-sm text-primary me-2"></div>
+        <span class="text-muted">Cargando comunicaciones…</span>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════
+         TABLA PRINCIPAL
+    ═══════════════════════════════════════════════════════ -->
+    <div class="admin-card card">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover com-table mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="com-th">Fecha registro</th>
+                            <th class="com-th">DNI</th>
+                            <th class="com-th">Nombre y apellidos</th>
+                            <th class="com-th d-none d-lg-table-cell">Teléfono</th>
+                            <th class="com-th d-none d-xl-table-cell">Correo</th>
+                            <th class="com-th d-none d-md-table-cell">Curso</th>
+                            <th class="com-th d-none d-lg-table-cell">Campaña</th>
+                            <th class="com-th d-none d-xl-table-cell">Grupo</th>
+                            <th class="com-th">Estado</th>
+                            <th class="com-th d-none d-md-table-cell">Etapa</th>
+                            <th class="com-th d-none d-lg-table-cell">Último contacto</th>
+                            <th class="com-th">Canales</th>
+                        </tr>
+                    </thead>
+                    <tbody id="com-tbody">
+                        <tr>
+                            <td colspan="12" class="text-center text-muted py-4">
+                                <i class="bi bi-inbox me-2"></i>Abre este módulo para cargar los datos.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════
+         PAGINACIÓN
+    ═══════════════════════════════════════════════════════ -->
+    <div id="com-pagination" class="d-flex justify-content-between align-items-center mt-2 px-1 d-none">
+        <small id="com-pagination-info" class="text-muted"></small>
+        <nav>
+            <ul class="pagination pagination-sm mb-0" id="com-pagination-list"></ul>
+        </nav>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════
+         OFFCANVAS FILTROS AVANZADOS
+    ═══════════════════════════════════════════════════════ -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="comFiltrosAvanzados"
+         aria-labelledby="comFiltrosAvanzadosLabel">
+        <div class="offcanvas-header border-bottom">
+            <h5 class="offcanvas-title" id="comFiltrosAvanzadosLabel">
+                <i class="bi bi-sliders me-2"></i>Filtros avanzados
+            </h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+
+            <!-- GRUPO PROCESO -->
+            <p class="com-filter-group-label">
+                <i class="bi bi-diagram-3 me-1"></i>Proceso
+            </p>
+
+            <div class="mb-2">
+                <label class="form-label mb-1 small">Año</label>
+                <select id="com-adv-anio" class="form-select form-select-sm">
+                    <option value="">Todos</option>
+                </select>
+            </div>
+
+            <div class="mb-2">
+                <label class="form-label mb-1 small">Grupo</label>
+                <select id="com-adv-grupo" class="form-select form-select-sm">
+                    <option value="">Todos</option>
+                </select>
+            </div>
+
+            <div class="mb-2">
+                <label class="form-label mb-1 small">Responsable de grupo</label>
+                <select id="com-adv-responsable" class="form-select form-select-sm">
+                    <option value="">Todos</option>
+                </select>
+            </div>
+
+            <div class="mb-2">
+                <label class="form-label mb-1 small">Etapa</label>
+                <select id="com-adv-etapa" class="form-select form-select-sm">
+                    <option value="">Todas</option>
+                </select>
+            </div>
+
+            <div class="mb-2">
+                <label class="form-label mb-1 small">Procedencia</label>
+                <select id="com-adv-procedencia" class="form-select form-select-sm">
+                    <option value="">Todas</option>
+                    <option value="FB">FB</option>
+                    <option value="IG">IG</option>
+                    <option value="WHATSAPP">WhatsApp</option>
+                    <option value="INDETERMINADO">Indeterminado</option>
+                    <option value="SINDICATO">Sindicato</option>
+                    <option value="PLATAFORMA">Plataforma</option>
+                </select>
+            </div>
+
+            <div class="mb-2">
+                <label class="form-label mb-1 small">Fecha registro desde</label>
+                <input type="date" id="com-adv-fecha-desde" class="form-control form-control-sm">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label mb-1 small">Fecha registro hasta</label>
+                <input type="date" id="com-adv-fecha-hasta" class="form-control form-control-sm">
+            </div>
+
+            <hr class="my-2">
+
+            <!-- GRUPO COMUNICACIÓN -->
+            <p class="com-filter-group-label">
+                <i class="bi bi-chat-dots me-1"></i>Comunicación
+            </p>
+
+            <div class="mb-2">
+                <label class="form-label mb-1 small">Canal</label>
+                <select id="com-adv-canal" class="form-select form-select-sm">
+                    <option value="">Todos</option>
+                    <option value="SMS">SMS</option>
+                    <option value="CORREO">Correo</option>
+                    <option value="AUTO">Automatizaciones</option>
+                    <option value="CHAT">Chat</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label mb-1 small">Estado de envío</label>
+                <select id="com-adv-estado-envio" class="form-select form-select-sm">
+                    <option value="">Todos</option>
+                    <option value="PENDIENTE">Pendiente</option>
+                    <option value="ENVIANDO">Enviando</option>
+                    <option value="ENVIADO">Enviado</option>
+                    <option value="CONFIRMADO">Confirmado</option>
+                    <option value="ERROR">Error</option>
+                    <option value="FALLO">Fallo</option>
+                </select>
+            </div>
+
+            <div class="d-flex flex-column gap-2 mb-3">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="com-adv-tiene-sms">
+                    <label class="form-check-label small" for="com-adv-tiene-sms">Tiene SMS</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="com-adv-tiene-correos">
+                    <label class="form-check-label small" for="com-adv-tiene-correos">Tiene correos</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="com-adv-tiene-auto">
+                    <label class="form-check-label small" for="com-adv-tiene-auto">Tiene automatizaciones</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="com-adv-tiene-chat">
+                    <label class="form-check-label small" for="com-adv-tiene-chat">Tiene chat</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="com-adv-tiene-errores">
+                    <label class="form-check-label small" for="com-adv-tiene-errores">Tiene errores</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="com-adv-sin-contacto">
+                    <label class="form-check-label small" for="com-adv-sin-contacto">Sin contacto</label>
+                </div>
+            </div>
+
+        </div>
+        <div class="offcanvas-footer border-top p-3 d-flex gap-2">
+            <button id="com-btn-adv-aplicar" type="button" class="btn btn-primary btn-sm flex-grow-1">
+                <i class="bi bi-funnel me-1"></i>Aplicar filtros
+            </button>
+            <button id="com-btn-adv-limpiar" type="button" class="btn btn-outline-secondary btn-sm">
+                <i class="bi bi-x"></i> Limpiar
+            </button>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════
+         MODAL DETALLE MENSAJE
+    ═══════════════════════════════════════════════════════ -->
+    <div class="modal fade" id="comModalDetalle" tabindex="-1" aria-labelledby="comModalDetalleLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="comModalDetalleLabel">
+                        <i class="bi bi-envelope-open me-2"></i>Detalle del mensaje
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="com-modal-detalle-body">
+                    <div class="text-center py-3">
+                        <div class="spinner-border spinner-border-sm text-primary"></div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div><!-- /comunicaciones-page -->
+</body>
+</html>

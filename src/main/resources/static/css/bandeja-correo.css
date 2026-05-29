@@ -1,0 +1,716 @@
+/* ============================================================
+   BANDEJA DE CORREO — versión renovada
+   Integrada al modal de seguimiento
+   ============================================================ */
+
+:root {
+	--bandeja-bg: #f8fafc;
+	--bandeja-surface: #ffffff;
+	--bandeja-surface-2: #f3f6fb;
+	--bandeja-border: #dfe5ef;
+	--bandeja-border-soft: #e9eef5;
+	--bandeja-text: #1f2937;
+	--bandeja-muted: #64748b;
+	--bandeja-primary: #0d6efd;
+	--bandeja-primary-soft: #eef4ff;
+	--bandeja-shadow: 0 14px 30px rgba(15, 23, 42, 0.06);
+	--bandeja-radius: 16px;
+	--bandeja-radius-sm: 12px;
+}
+
+/* ============================================================
+   RESUMEN SUPERIOR DEL REGISTRO
+   ============================================================ */
+.seg-modal-summary {
+	background: linear-gradient(180deg, #f8fbff 0%, #f3f7fc 100%);
+	border-bottom: 1px solid #e3e8f2;
+}
+
+.seg-modal-summary__main {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding-bottom: 12px;
+}
+
+.seg-modal-summary__name {
+	display: flex;
+	align-items: center;
+	font-size: 1rem;
+	font-weight: 800;
+	color: #182C5C;
+	line-height: 1.2;
+}
+
+.seg-modal-summary__name i {
+	font-size: 1.1rem;
+	color: #0d6efd;
+}
+
+.seg-modal-summary__meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.seg-summary-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 32px;
+	padding: 0.35rem 0.7rem;
+	border-radius: 999px;
+	background: #fff;
+	border: 1px solid #dce4f0;
+	color: #334155;
+	font-size: 0.78rem;
+	font-weight: 600;
+	box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+	max-width: 100%;
+}
+
+.seg-summary-chip i {
+	color: #0d6efd;
+	font-size: 0.82rem;
+}
+
+/* ============================================================
+   TABS PRINCIPALES DEL MODAL
+   ============================================================ */
+.seg-main-tabs {
+	display: flex;
+	gap: 8px;
+	padding: 10px 16px 0;
+	background: #f3f6fb;
+	border-bottom: 1px solid #e4e8f0;
+}
+
+.seg-main-tabs .nav-link {
+	border: 1px solid transparent;
+	border-radius: 12px 12px 0 0;
+	padding: 0.65rem 1rem;
+	font-size: 0.88rem;
+	font-weight: 700;
+	color: #64748b;
+	background: transparent;
+	margin-bottom: -1px;
+	transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.seg-main-tabs .nav-link:hover {
+	background: #eaf1ff;
+	color: #0d6efd;
+}
+
+.seg-main-tabs .nav-link.active {
+	background: #fff;
+	color: #182C5C;
+	border-color: #dbe3f0 #dbe3f0 #fff;
+}
+
+.bandeja-tab-badge {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 18px;
+	height: 18px;
+	padding: 0 6px;
+	margin-left: 6px;
+	border-radius: 999px;
+	background: #E94F1C;
+	color: #fff;
+	font-size: 0.68rem;
+	font-weight: 800;
+	line-height: 1;
+}
+
+/* ============================================================
+   WRAP GENERAL DE LA PESTAÑA CONTACTO
+   ============================================================ */
+.bandeja-tab-wrap {
+	padding: 0 16px 16px;
+	background: #f9fbfd;
+}
+
+/* ============================================================
+   TABS DE CANAL
+   ============================================================ */
+.bandeja-nav {
+	display: flex;
+	gap: 8px;
+	padding-top: 12px !important;
+	margin-bottom: 0;
+}
+
+.bandeja-nav .nav-link {
+	font-size: 0.84rem;
+	font-weight: 700;
+	padding: 0.5rem 0.95rem;
+	border-radius: 10px 10px 0 0;
+	color: #667085;
+	background: transparent;
+	border: 1px solid transparent;
+	transition: all 0.15s ease;
+}
+
+.bandeja-nav .nav-link:hover {
+	color: #0d6efd;
+	background: #edf4ff;
+}
+
+.bandeja-nav .nav-link.active {
+	background: #fff;
+	color: #0d6efd;
+	border-color: #dfe5ef #dfe5ef #fff;
+}
+
+.bandeja-nav .nav-link:disabled,
+.bandeja-nav .nav-link[disabled] {
+	color: #a0a7b4;
+	cursor: not-allowed;
+	pointer-events: none;
+	background: transparent;
+}
+
+.bandeja-soon-badge {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	margin-left: 6px;
+	padding: 1px 6px;
+	border-radius: 999px;
+	background: #eef2f7;
+	color: #667085;
+	font-size: 0.65rem;
+	font-weight: 700;
+}
+
+/* ============================================================
+   CONTENEDOR PRINCIPAL EMAIL
+   ============================================================ */
+.bandeja-email-wrap {
+	border: 1px solid var(--bandeja-border);
+	border-radius: 0 var(--bandeja-radius) var(--bandeja-radius) var(--bandeja-radius);
+	overflow: hidden;
+	background: var(--bandeja-surface);
+	box-shadow: var(--bandeja-shadow);
+}
+
+/* ============================================================
+   TOOLBAR
+   ============================================================ */
+.bandeja-toolbar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	flex-wrap: wrap;
+	padding: 0.8rem 1rem;
+	background: linear-gradient(180deg, #f8fafc, #f2f5fa);
+	border-bottom: 1px solid #e5eaf2;
+}
+
+.bandeja-toolbar__group {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+
+.bandeja-toolbar__title {
+	font-size: 0.86rem;
+	font-weight: 800;
+	color: #334155;
+}
+
+.bandeja-toolbar__hint {
+	font-size: 0.72rem;
+	color: #64748b;
+}
+
+/* ============================================================
+   CUERPO EN DOS COLUMNAS
+   ============================================================ */
+.bandeja-body {
+	display: grid;
+	grid-template-columns: 280px 1fr;
+	height: 520px;
+	min-height: 0;
+	background: #fff;
+}
+
+@media (max-width: 900px) {
+	.bandeja-body {
+		grid-template-columns: 250px 1fr;
+	}
+}
+
+@media (max-width: 640px) {
+	.bandeja-body {
+		grid-template-columns: 1fr;
+		height: auto;
+		min-height: 520px;
+	}
+
+	.bandeja-list {
+		max-height: 240px;
+		border-right: 0 !important;
+		border-bottom: 1px solid var(--bandeja-border-soft);
+	}
+
+	.bandeja-detail {
+		min-height: 320px;
+	}
+}
+
+/* ============================================================
+   LISTA DE CHATS
+   ============================================================ */
+.bandeja-list {
+	border-right: 1px solid var(--bandeja-border-soft);
+	overflow-y: auto;
+	min-height: 0;
+	background: #fff;
+}
+
+.bandeja-chat-item {
+	padding: 0.8rem 0.85rem;
+	border-bottom: 1px solid #eef2f7;
+	cursor: pointer;
+	transition: all 0.16s ease;
+	position: relative;
+	background: #fff;
+}
+
+.bandeja-chat-item:hover {
+	background: #f8fbff;
+}
+
+.bandeja-chat-item.selected {
+	background: #eef4ff;
+	border-left: 4px solid #0d6efd;
+	padding-left: calc(0.85rem - 1px);
+}
+
+.bandeja-chat-item[data-estado="CERRADO"] {
+	opacity: 0.76;
+}
+
+.bandeja-chat-item__proceso {
+	font-size: 0.78rem;
+	font-weight: 800;
+	color: #1f2937;
+	line-height: 1.25;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.bandeja-chat-item__preview {
+	font-size: 0.72rem;
+	color: #64748b;
+	margin-top: 4px;
+	line-height: 1.3;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.bandeja-chat-item__meta {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 6px;
+	margin-top: 8px;
+}
+
+.bandeja-chat-item__fecha {
+	font-size: 0.67rem;
+	color: #94a3b8;
+	white-space: nowrap;
+}
+
+.bandeja-chat-item__right {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+}
+
+/* ============================================================
+   BADGES
+   ============================================================ */
+.bandeja-badge-unread {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 18px;
+	height: 18px;
+	padding: 0 6px;
+	border-radius: 999px;
+	background: #0d6efd;
+	color: #fff;
+	font-size: 0.64rem;
+	font-weight: 800;
+	line-height: 1;
+}
+
+.bandeja-badge-estado {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 18px;
+	padding: 1px 6px;
+	border-radius: 999px;
+	font-size: 0.62rem;
+	font-weight: 800;
+	line-height: 1.2;
+	white-space: nowrap;
+}
+
+.bandeja-badge-estado--pendiente-admin {
+	background: #fff3cd;
+	color: #856404;
+}
+
+.bandeja-badge-estado--pendiente-usuario {
+	background: #dbeafe;
+	color: #1d4ed8;
+}
+
+.bandeja-badge-estado--abierto {
+	background: #dcfce7;
+	color: #166534;
+}
+
+.bandeja-badge-estado--cerrado {
+	background: #e9ecef;
+	color: #6c757d;
+}
+
+.bandeja-badge-adj {
+	display: inline-flex;
+	align-items: center;
+	gap: 3px;
+	font-size: 0.62rem;
+	color: #64748b;
+	background: #f1f5f9;
+	border: 1px solid #e2e8f0;
+	border-radius: 999px;
+	padding: 1px 6px;
+}
+
+/* ============================================================
+   EMPTY / LOADING
+   ============================================================ */
+.bandeja-empty,
+.bandeja-loading {
+	padding: 2rem 1rem;
+	text-align: center;
+	color: #94a3b8;
+	font-size: 0.82rem;
+}
+
+.bandeja-empty i,
+.bandeja-loading i {
+	font-size: 1.4rem;
+	opacity: 0.4;
+	margin-bottom: 6px;
+}
+
+/* ============================================================
+   DETALLE DEL CHAT
+   ============================================================ */
+.bandeja-detail {
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+	overflow: hidden;
+	background: #f8fafc;
+}
+
+.bandeja-detail__placeholder {
+	display: flex;
+	flex: 1;
+	align-items: center;
+	justify-content: center;
+	flex-direction: column;
+	gap: 0.5rem;
+	color: #c0c8d4;
+	font-size: 0.86rem;
+}
+
+.bandeja-detail__placeholder i {
+	font-size: 2.4rem;
+	opacity: 0.35;
+}
+
+/* ============================================================
+   HEADER DEL DETALLE
+   ============================================================ */
+.bandeja-detail__header {
+	padding: 0.85rem 1rem;
+	background: #f8fafc;
+	border-bottom: 1px solid #e5eaf2;
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 0.75rem;
+	flex-wrap: wrap;
+}
+
+.bandeja-detail__header-main {
+	min-width: 0;
+	flex: 1;
+}
+
+.bandeja-detail__header-title {
+	font-size: 0.9rem;
+	font-weight: 800;
+	color: #1e293b;
+	line-height: 1.35;
+}
+
+.bandeja-detail__header-subject {
+	margin-top: 2px;
+	font-size: 0.8rem;
+	color: #64748b;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.bandeja-detail__actions {
+	display: flex;
+	align-items: center;
+	gap: 0.4rem;
+	flex-wrap: wrap;
+}
+
+/* ============================================================
+   MENSAJES
+   ============================================================ */
+.bandeja-mensajes {
+	flex: 1;
+	min-height: 0;
+	overflow-y: auto;
+	padding: 0.9rem 1rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.7rem;
+	background:
+		radial-gradient(circle at top left, rgba(13, 110, 253, 0.03), transparent 25%),
+		#f8fafc;
+}
+
+.bandeja-msg {
+	max-width: 88%;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.bandeja-msg--saliente {
+	align-self: flex-end;
+}
+
+.bandeja-msg--entrante {
+	align-self: flex-start;
+}
+
+.bandeja-msg__meta {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 0.66rem;
+	color: #94a3b8;
+}
+
+.bandeja-msg--saliente .bandeja-msg__meta {
+	justify-content: flex-end;
+}
+
+.bandeja-msg__bubble {
+	padding: 0.68rem 0.82rem;
+	border-radius: 16px;
+	font-size: 0.82rem;
+	line-height: 1.55;
+	word-break: break-word;
+	box-shadow: 0 6px 16px rgba(15, 23, 42, 0.04);
+}
+
+.bandeja-msg--saliente .bandeja-msg__bubble {
+	background: linear-gradient(135deg, #0d6efd, #2563eb);
+	color: #fff;
+	border-bottom-right-radius: 6px;
+}
+
+.bandeja-msg--entrante .bandeja-msg__bubble {
+	background: #fff;
+	color: #334155;
+	border: 1px solid #e5e7eb;
+	border-bottom-left-radius: 6px;
+}
+
+.bandeja-msg__estado-error {
+	color: #dc3545;
+	font-size: 0.66rem;
+	margin-top: 2px;
+}
+
+/* ============================================================
+   ADJUNTOS
+   ============================================================ */
+.bandeja-msg__adjuntos {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-top: 2px;
+}
+
+.bandeja-adj-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	font-size: 0.7rem;
+	text-decoration: none;
+	border-radius: 999px;
+	padding: 4px 8px;
+	border: 1px solid #cfe2ff;
+	background: #f0f6ff;
+	color: #0d6efd;
+	transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.bandeja-adj-link:hover {
+	background: #dcecff;
+	border-color: #9ec5fe;
+}
+
+.bandeja-msg--saliente .bandeja-adj-link {
+	color: #fff;
+	border-color: rgba(255, 255, 255, 0.35);
+	background: rgba(255, 255, 255, 0.16);
+}
+
+.bandeja-msg--saliente .bandeja-adj-link:hover {
+	background: rgba(255, 255, 255, 0.25);
+}
+
+/* ============================================================
+   PANEL DE RESPUESTA
+   ============================================================ */
+.bandeja-reply {
+	flex-shrink: 0;
+	border-top: 1px solid #e5eaf2;
+	padding: 0.85rem 1rem;
+	background: #fff;
+	display: flex;
+	flex-direction: column;
+	gap: 0.6rem;
+	box-shadow: 0 -8px 18px rgba(15, 23, 42, 0.03);
+}
+
+.bandeja-reply__header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	flex-wrap: wrap;
+	font-size: 0.76rem;
+	color: #64748b;
+	font-weight: 600;
+}
+
+.bandeja-reply__textarea {
+	resize: none;
+	height: 96px;
+	min-height: 96px;
+	max-height: 96px;
+	border-radius: 14px;
+	border: 1px solid #d8e0ea;
+	background: #fbfdff;
+	padding: 0.7rem 0.85rem;
+	font-size: 0.84rem;
+	line-height: 1.5;
+	overflow-y: auto;
+}
+
+.bandeja-reply__textarea:focus {
+	outline: none;
+	border-color: #86b7fe;
+	box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.12);
+	background: #fff;
+}
+
+.bandeja-reply__footer {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 0.75rem;
+	flex-wrap: wrap;
+}
+
+.bandeja-reply__files {
+  flex: 0 0 260px;
+  min-width: 220px;
+  max-width: 260px;
+}
+
+.bandeja-reply__files input[type="file"] {
+  width: 100%;
+  font-size: 0.72rem;
+  overflow: hidden;
+}
+
+.bandeja-reply__files .form-control {
+  padding: 0;
+  height: 42px;
+  border-radius: 14px;
+}
+
+/* ============================================================
+   BOTONES
+   ============================================================ */
+.bandeja-btn {
+	border-radius: 10px;
+	font-weight: 700;
+}
+
+.bandeja-btn-primary {
+	border-radius: 12px;
+	font-weight: 700;
+	padding-inline: 14px;
+}
+
+.bandeja-btn-outline {
+	border-radius: 10px;
+	font-weight: 700;
+}
+
+/* ============================================================
+   PLACEHOLDER WHATSAPP
+   ============================================================ */
+.bandeja-coming {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 240px;
+	color: #94a3b8;
+	text-align: center;
+}
+
+.bandeja-coming i {
+	font-size: 2rem;
+	opacity: 0.35;
+}
+
+/* ============================================================
+   UTILITARIO PARA OCULTAR GUARDAR
+   ============================================================ */
+.modal-seg-footer-guardar.d-none {
+	display: none !important;
+}

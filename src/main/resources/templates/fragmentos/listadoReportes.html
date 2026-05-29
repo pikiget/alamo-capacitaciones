@@ -1,0 +1,275 @@
+<!-- fragmentos/listadoReportes.html -->
+<div id="contenedorReportes" class="rep-scope container-xxl my-3" th:fragment="lstReportes">
+
+	<div class="admin-card card">
+		<div class="admin-card__header">
+			<div>
+				<div class="admin-card__kicker">
+					<span class="badge text-bg-primary">Admin</span>
+					<span class="text-muted ms-2">Envío masivo de correos</span>
+				</div>
+				<h2 class="admin-card__title mb-0">Ahora Nación</h2>
+			</div>
+
+			<div class="admin-card__actions flex-wrap">
+
+				<div class="rep-toolbar">
+					<select id="repFilterEnvio" class="form-select form-select-sm rep-toolbar__envio">
+						<option value="">Envío: Todos</option>
+						<option value="ENVIADO">Enviado</option>
+						<option value="ERROR">Error</option>
+						<option value="PENDIENTE">Pendiente</option>
+						<option value="ENVIANDO">Enviando</option>
+						<option value="NONE">Sin envíos</option>
+					</select>
+
+					<select id="repFilterCanal" class="form-select form-select-sm rep-toolbar__envio">
+						<option value="">Canal: Todos</option>
+						<option value="EMAIL">Email</option>
+						<option value="SMS">SMS</option>
+					</select>
+
+					<div class="input-group input-group-sm rep-toolbar__search">
+						<span class="input-group-text"><i class="bi bi-search"></i></span>
+						<input id="repSearchInput" type="search" class="form-control" placeholder="DNI o nombre" />
+					</div>
+
+					<div class="rep-toolbar__right">
+						<div id="repCounter" class="small text-muted rep-toolbar__counter">Mostrando 0 de 0</div>
+
+						<button id="btnRepRefresh" class="btn btn-sm btn-outline-secondary" title="Actualizar">
+							<i class="bi bi-arrow-clockwise"></i>
+						</button>
+
+						<button id="btnRepExportHistorico" class="btn btn-sm btn-outline-primary"
+							title="Exportar histórico (ENVIADO)">
+							<i class="bi bi-download"></i>
+						</button>
+
+						<div id="repLoader" class="d-flex align-items-center gap-2 d-none">
+							<div class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></div>
+						</div>
+					</div>
+
+					<button id="btnImportSms" class="btn btn-sm btn-outline-primary">
+						<i class="bi bi-upload"></i> Importar XLSX
+					</button>
+
+					<a class="btn btn-sm btn-outline-secondary" href="/api/admin/reportes/import/sms/plantilla">
+						<i class="bi bi-file-earmark-excel"></i> Plantilla
+					</a>
+
+				</div>
+
+				<!-- ✅ barra bulk solo visible con selección -->
+				<div id="repBulkBar" class="rep-bulkbar d-none">
+					<div class="small text-muted">
+						Seleccionados: <b id="repSelCount">0</b>
+					</div>
+
+					<div class="d-flex gap-2 flex-wrap">
+						<button id="btnRepEnviarSeleccionados" class="btn btn-sm btn-primary" type="button" disabled>
+							<i class="bi bi-send"></i> Enviar
+						</button>
+
+						<button id="btnRepLimpiarSeleccion" class="btn btn-sm btn-outline-secondary" type="button"
+							disabled>
+							Limpiar
+						</button>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="admin-card__body card-body">
+			<div class="table-responsive admin-tablewrap">
+				<table class="table table-hover mb-0 align-middle" id="tabla-reportes">
+					<thead>
+						<tr>
+							<th style="width: 44px;" class="text-center">
+								<input id="repSelectAll" class="form-check-input" type="checkbox"
+									title="Seleccionar todos (página)" />
+							</th>
+							<th style="width: 110px;">DNI</th>
+							<th>Persona</th>
+							<th style="width:140px;">Envío</th>
+							<th style="width:170px;">Último envío</th>
+							<th class="text-end" style="width: 260px;">Acciones</th>
+						</tr>
+					</thead>
+
+					<!-- ✅ El checkbox por fila + el botón ENVIAR se renderizan desde JS -->
+					<tbody id="tbody-reportes"></tbody>
+				</table>
+			</div>
+
+			<!-- ✅ contador + paginación en la misma barra -->
+			<div class="admin-tablebar d-flex align-items-center justify-content-between gap-2 flex-wrap">
+				<nav aria-label="Paginación reportes">
+					<ul class="pagination pagination-sm mb-0 justify-content-center" id="repPaginacion"></ul>
+				</nav>
+			</div>
+
+			<div id="repEmptyState" class="empty-state d-none">
+				No se encontraron reportes para mostrar.
+			</div>
+		</div>
+	</div>
+
+	<!-- ===========================
+       MODAL: ENVIAR MENSAJE (INDIVIDUAL)
+       =========================== -->
+	<div class="modal fade" id="modalEnviarMensaje" tabindex="-1" aria-hidden="true">
+		<div class="modal-dialog modal-lg modal-dialog-centered">
+			<div class="modal-content">
+
+				<div class="modal-header">
+					<h5 class="modal-title">Enviar mensaje</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+				</div>
+
+				<div class="modal-body">
+
+					<input type="hidden" id="msgIdReporte" />
+					<input type="hidden" id="msgDni" />
+
+					<div class="mb-2">
+						<div class="small text-muted">Destinatario (DNI / Persona)</div>
+						<div class="fw-semibold" id="msgDestinoLabel">—</div>
+					</div>
+
+					<div class="row g-2">
+						<div class="col-12 col-md-6" id="wrapAsunto">
+							<label class="form-label form-label-sm mb-1" for="msgAsunto">Asunto</label>
+							<input id="msgAsunto" class="form-control form-control-sm" maxlength="200"
+								placeholder="Ej: Confirmación / Aviso / Recordatorio" />
+						</div>
+
+						<div class="col-12 col-md-6">
+							<label class="form-label form-label-sm mb-1" for="msgCanal">Canal</label>
+							<select id="msgCanal" class="form-select form-select-sm">
+								<option value="EMAIL" selected>EMAIL</option>
+								<option value="SMS">SMS</option>
+							</select>
+						</div>
+					</div>
+
+					<div class="mt-2">
+						<label class="form-label form-label-sm mb-1" for="msgCuerpo">Mensaje</label>
+						<textarea id="msgCuerpo" class="form-control" rows="6"
+							placeholder="Escribe aquí el mensaje..."></textarea>
+					</div>
+
+					<div class="mt-2" id="wrapAdjuntos">
+						<label class="form-label form-label-sm mb-1">Adjuntos (Email)</label>
+						<input id="msgFiles" type="file" class="form-control form-control-sm" multiple
+							accept=".pdf,.doc,.docx,.png,.jpg,.jpeg" />
+						<div class="small text-muted mt-1">Máx 3 archivos, 5MB c/u (ajusta según tu config).</div>
+					</div>
+					
+					<div id="msgAlert" class="alert d-none mt-3 mb-0" role="alert"></div>
+				</div>
+
+				<div class="modal-footer d-flex justify-content-between">
+					<div class="small text-muted" id="msgHint">
+					</div>
+
+					<div class="small text-muted d-none" id="wrapSmsCount">
+						<span id="smsCount">0</span>/160
+					</div>
+
+					<div class="d-flex gap-2">
+						<button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+							Cancelar
+						</button>
+
+						<button type="button" class="btn btn-primary" id="btnConfirmEnviarMensaje">
+							<i class="bi bi-send"></i> Guardar envío
+						</button>
+					</div>
+				</div>
+
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalDetalleEnvio" tabindex="-1" aria-hidden="true">
+		<div class="modal-dialog modal-lg modal-dialog-centered">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h5 class="modal-title">Detalle de envío</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+				</div>
+
+				<div class="modal-body">
+					<div class="row g-2">
+						<div class="col-12 col-md-4">
+							<div class="small text-muted">Estado</div>
+							<div id="detEstado" class="fw-semibold">—</div>
+						</div>
+						<div class="col-12 col-md-4">
+							<div class="small text-muted">ID mensaje</div>
+							<div id="detIdMensaje" class="fw-semibold">—</div>
+						</div>
+						<div class="col-12 col-md-4">
+							<div class="small text-muted">Intentos</div>
+							<div id="detIntentos" class="fw-semibold">—</div>
+						</div>
+					</div>
+
+					<div class="mt-3">
+						<label class="form-label form-label-sm mb-1">Error (si aplica)</label>
+						<textarea id="detError" class="form-control" rows="6" readonly></textarea>
+					</div>
+
+					<div id="detAlert" class="alert d-none mt-3 mb-0" role="alert"></div>
+				</div>
+
+				<div class="modal-footer d-flex justify-content-between">
+					<div class="small text-muted">Puedes reintentar si está en ERROR/PENDIENTE.</div>
+					<div class="d-flex gap-2">
+						<button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cerrar</button>
+						<button type="button" class="btn btn-danger" id="btnDetReintentar">Reintentar</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalImportSms" tabindex="-1" aria-hidden="true">
+		<div class="modal-dialog modal-lg modal-dialog-centered">
+			<div class="modal-content">
+
+				<div class="modal-header">
+					<h5 class="modal-title">Importar histórico SMS (XLSX)</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+				</div>
+
+				<div class="modal-body">
+					<div class="mb-2">
+						<label class="form-label form-label-sm">Archivo XLSX</label>
+						<input id="impSmsFile" type="file" class="form-control" accept=".xlsx" />
+					</div>
+
+					<div class="form-check">
+						<input class="form-check-input" type="checkbox" id="impSmsDryRun" checked>
+						<label class="form-check-label" for="impSmsDryRun">
+							Solo validar (no inserta)
+						</label>
+					</div>
+
+					<div id="impSmsAlert" class="alert d-none mt-3 mb-0"></div>
+				</div>
+
+				<div class="modal-footer">
+					<button class="btn btn-outline-secondary" data-bs-dismiss="modal">Cerrar</button>
+					<button id="btnImpSmsRun" class="btn btn-primary">
+						<i class="bi bi-play"></i> Procesar
+					</button>
+				</div>
+
+			</div>
+		</div>
+	</div>
+
+</div>

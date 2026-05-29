@@ -1,0 +1,25 @@
+<header th:fragment="mainHeader">
+	<link rel="stylesheet" th:href="@{/css/cabecera.css}">
+
+	<div class="brand">
+		<div class="brand-logo">C</div>
+		<div class="brand-text">
+			<div class="brand-title">CONA Capacitaciones</div>
+			<div class="brand-sub">Plataforma de Servicios y Capacitación</div>
+		</div>
+	</div>
+
+	<nav>
+		<a th:href="@{/cargarInicio}" class="nav__link">Inicio</a>
+
+		<a th:if="${session.usuarioId != null && session.usuarioRol.equals('CLIENTE')}" th:href="@{/panel}"
+			class="nav__link">Mi portal</a>
+
+		<a th:href="@{/admin}" th:if="${session.usuarioRol == 'ADMIN'}" class="nav__link">Panel Admin</a>
+
+		<a th:if="${session.usuarioId == null}" th:href="@{/login}" class="nav-cta">Iniciar sesión</a>
+
+		<a th:if="${session.usuarioId != null}" th:href="@{/logout}" class="nav__link nav__link--danger">Cerrar sesión</a>
+
+	</nav>
+</header>

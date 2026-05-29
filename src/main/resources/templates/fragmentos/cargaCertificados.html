@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+
+<body>
+
+	<div th:fragment="cargaCertificacion" id="fragCargaCertificacion">
+
+		<div class="d-flex align-items-center justify-content-between mb-3">
+			<h5 class="fw-bold mb-0">
+				<i class="bi bi-patch-check me-2 text-warning"></i> Carga de Certificados
+			</h5>
+		</div>
+
+		<div class="row g-4">
+			<!-- ========================= -->
+			<!-- CARGA MASIVA -->
+			<!-- ========================= -->
+			<div class="col-12 col-lg-7">
+				<div class="card border-0 shadow-sm h-100">
+					<div class="card-body">
+						<h6 class="fw-semibold mb-3">
+							<i class="bi bi-box-seam me-2 text-warning"></i> Carga masiva
+						</h6>
+
+						<p class="text-muted small mb-3">
+							Sube un archivo <strong>ZIP o RAR</strong> con una carpeta general y dentro los certificados
+							en PDF.
+							<br>
+							<span class="fw-semibold">Nuevo formato:</span>
+							<code>CARPETA_GENERAL / 12345678 - NOMBRES APELLIDOS.pdf</code>
+						</p>
+
+						
+						
+						<div class="mb-3">
+							<label for="certCampaniaMasiva" class="form-label fw-semibold">Campaña</label>
+							<select id="certCampaniaMasiva" class="form-select">
+								<option value="">Seleccione una campaña</option>
+							</select>
+							<div class="form-text">
+								La campaña seleccionada se usará para identificar la matrícula exacta del certificado.
+							</div>
+						</div>
+						
+						
+						
+						<div id="certDropZone" class="border border-2 border-dashed rounded p-5 text-center"
+							style="cursor:pointer; border-color:#ccc !important; transition: border-color .2s;">
+							<i class="bi bi-cloud-arrow-up fs-1 text-secondary"></i>
+							<div class="mt-2 text-muted">Arrastra el ZIP o RAR aquí o haz clic para seleccionar</div>
+							<input type="file" id="certFileInput" accept=".zip,.rar" class="d-none" />
+						</div>
+
+						<div id="certFileInfo" class="mt-2 text-muted small d-none">
+							<i class="bi bi-file-earmark-zip me-1"></i>
+							<span id="certFileName"></span>
+						</div>
+
+						<div class="mt-3">
+							<button id="btnCargarCert" class="btn btn-warning fw-semibold" disabled>
+								<i class="bi bi-upload me-1"></i> Procesar carga masiva
+							</button>
+						</div>
+
+						<div id="certProgress" class="mt-3 d-none">
+							<div class="progress" style="height:8px;">
+								<div class="progress-bar progress-bar-striped progress-bar-animated bg-warning"
+									style="width:100%"></div>
+							</div>
+							<div class="text-muted small mt-1">Procesando, por favor espere...</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- ========================= -->
+			<!-- CARGA INDIVIDUAL -->
+			<!-- ========================= -->
+			<div class="col-12 col-lg-5">
+				<div class="card border-0 shadow-sm h-100">
+					<div class="card-body">
+						<h6 class="fw-semibold mb-3">
+							<i class="bi bi-person-check me-2 text-primary"></i> Carga individual
+						</h6>
+
+						<div class="mb-3">
+							<label for="certDniIndividual" class="form-label fw-semibold">DNI</label>
+							<input type="text" id="certDniIndividual" class="form-control" maxlength="8"
+								inputmode="numeric" placeholder="Ingrese DNI de 8 dígitos">
+						</div>
+
+						
+						<div class="mb-3">
+							<label for="certCampaniaIndividual" class="form-label fw-semibold">Campaña</label>
+							<select id="certCampaniaIndividual" class="form-select">
+								<option value="">Seleccione una campaña</option>
+							</select>
+						</div>
+						
+						
+						<div class="mb-3">
+							<label for="certFileIndividual" class="form-label fw-semibold">Certificado PDF</label>
+							<input type="file" id="certFileIndividual" class="form-control"
+								accept=".pdf,application/pdf">
+							<div class="form-text">
+								Seleccione un único archivo PDF para el DNI indicado.
+							</div>
+						</div>
+
+						<div class="d-grid">
+							<button id="btnCargarCertIndividual" class="btn btn-primary fw-semibold">
+								<i class="bi bi-upload me-1"></i> Procesar carga individual
+							</button>
+						</div>
+
+						<div id="certProgressIndividual" class="mt-3 d-none">
+							<div class="progress" style="height:8px;">
+								<div class="progress-bar progress-bar-striped progress-bar-animated bg-primary"
+									style="width:100%"></div>
+							</div>
+							<div class="text-muted small mt-1">Procesando carga individual...</div>
+						</div>
+
+						<div id="certResultadoIndividual" class="mt-3 d-none"></div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- ========================= -->
+		<!-- RESULTADO MASIVO -->
+		<!-- ========================= -->
+		<div id="certResultado" class="d-none mt-4">
+
+			<div class="row g-3 mb-4" id="certResumen">
+				<div class="col-6 col-md-3">
+					<div class="card border-0 shadow-sm text-center py-3">
+						<div class="fs-3 fw-bold text-dark" id="certTotalNum">0</div>
+						<div class="text-muted small">Total archivos</div>
+					</div>
+				</div>
+				<div class="col-6 col-md-3">
+					<div class="card border-0 shadow-sm text-center py-3">
+						<div class="fs-3 fw-bold text-success" id="certOkNum">0</div>
+						<div class="text-muted small">Guardados</div>
+					</div>
+				</div>
+				<div class="col-6 col-md-3">
+					<div class="card border-0 shadow-sm text-center py-3">
+						<div class="fs-3 fw-bold text-danger" id="certErrNum">0</div>
+						<div class="text-muted small">Con error</div>
+					</div>
+				</div>
+				<div class="col-6 col-md-3">
+					<div class="card border-0 shadow-sm text-center py-3">
+						<div class="fs-6 fw-bold text-secondary text-truncate px-2" id="certLoteId">-</div>
+						<div class="text-muted small">ID Lote</div>
+					</div>
+				</div>
+			</div>
+
+			<div id="certTablaErrores" class="d-none">
+				<h6 class="fw-semibold mb-2 text-danger">
+					<i class="bi bi-exclamation-triangle me-1"></i> Detalle de errores
+				</h6>
+				<div class="table-responsive">
+					<table class="table table-sm table-hover align-middle">
+						<thead class="table-light">
+							<tr>
+								<th>Bloque</th>
+								<th>DNI</th>
+								<th>Archivo</th>
+								<th>Estado</th>
+								<th>Motivo</th>
+							</tr>
+						</thead>
+						<tbody id="certErrorBody"></tbody>
+					</table>
+				</div>
+
+				<button id="btnExportCertErr" class="btn btn-sm btn-outline-danger mt-2">
+					<i class="bi bi-download me-1"></i> Exportar errores CSV
+				</button>
+			</div>
+
+			<div id="certAlertOk" class="alert alert-success d-none">
+				<i class="bi bi-check-circle me-1"></i>
+				Todos los certificados fueron procesados correctamente.
+			</div>
+		</div>
+
+	</div>
+
+</body>
+
+</html>

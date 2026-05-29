@@ -1,0 +1,394 @@
+/* ═══════════════════════════════════════════════════════════
+   COMUNICACIONES — Estilos encapsulados
+   Todos los selectores parten de .comunicaciones-page
+   para no afectar a otros módulos del panel.
+═══════════════════════════════════════════════════════════ */
+
+/* ─── Encabezado ─── */
+.comunicaciones-page .com-header {
+    display: flex;
+    align-items: flex-start;
+}
+
+.comunicaciones-page .com-header__icon {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.comunicaciones-page .com-header__title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.comunicaciones-page .com-header__sub {
+    font-size: 0.8rem;
+    color: #64748b;
+}
+
+/* ─── Tabla principal ─── */
+.comunicaciones-page .com-table {
+    font-size: 0.82rem;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.comunicaciones-page .com-th {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #475569;
+    background: #f8fafc;
+    border-bottom: 2px solid #e2e8f0;
+    white-space: nowrap;
+    padding: 8px 10px;
+}
+
+.comunicaciones-page .com-td {
+    padding: 7px 10px;
+    vertical-align: middle;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.comunicaciones-page .com-row:hover > .com-td {
+    background-color: #f8fafc;
+}
+
+.comunicaciones-page .com-row--expanded > .com-td {
+    background-color: #eef2ff !important;
+    border-bottom: none;
+}
+
+.comunicaciones-page .com-dni {
+    font-family: monospace;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #334155;
+}
+
+.comunicaciones-page .com-nombre {
+    font-weight: 500;
+    max-width: 180px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.comunicaciones-page .com-correo {
+    max-width: 160px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 0.78rem;
+    color: #475569;
+}
+
+.comunicaciones-page .com-etapa {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #475569;
+}
+
+.comunicaciones-page .com-ultimo-contacto {
+    font-size: 0.78rem;
+    color: #334155;
+    white-space: nowrap;
+}
+
+/* ─── Badges estado registro ─── */
+.comunicaciones-page .com-badge-estado {
+    font-size: 0.68rem;
+    letter-spacing: 0.03em;
+    padding: 3px 7px;
+    border-radius: 4px;
+}
+
+/* ─── Badge canal mini (último contacto) ─── */
+.comunicaciones-page .com-badge-canal-mini {
+    font-size: 0.62rem;
+    padding: 1px 5px;
+    border-radius: 3px;
+}
+
+.comunicaciones-page .com-canal-sms    { background: #dbeafe; color: #1e40af; }
+.comunicaciones-page .com-canal-correo { background: #dcfce7; color: #14532d; }
+.comunicaciones-page .com-canal-auto   { background: #fef3c7; color: #78350f; }
+.comunicaciones-page .com-canal-chat   { background: #f3e8ff; color: #6b21a8; }
+.comunicaciones-page .com-canal-evento { background: #e0f2fe; color: #075985; }
+
+/* ─── Columna Canales ─── */
+.comunicaciones-page .com-td-canales {
+    min-width: 240px;
+}
+
+.comunicaciones-page .com-canales-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    align-items: center;
+}
+
+/* ─── Botones canal ─── */
+.comunicaciones-page .com-channel-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+    white-space: nowrap;
+    background: transparent;
+}
+
+.comunicaciones-page .com-channel-btn:disabled,
+.comunicaciones-page .com-channel-btn[aria-disabled="true"] {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.comunicaciones-page .com-channel-btn--active {
+    box-shadow: 0 0 0 2px rgba(99,102,241,0.4);
+}
+
+/* Por canal */
+.comunicaciones-page .com-channel-btn--sms {
+    color: #1e40af;
+    border-color: #93c5fd;
+    background: #eff6ff;
+}
+.comunicaciones-page .com-channel-btn--sms:not(:disabled):hover {
+    background: #dbeafe;
+}
+
+.comunicaciones-page .com-channel-btn--correo {
+    color: #14532d;
+    border-color: #86efac;
+    background: #f0fdf4;
+}
+.comunicaciones-page .com-channel-btn--correo:not(:disabled):hover {
+    background: #dcfce7;
+}
+
+.comunicaciones-page .com-channel-btn--auto {
+    color: #78350f;
+    border-color: #fcd34d;
+    background: #fffbeb;
+}
+.comunicaciones-page .com-channel-btn--auto:not(:disabled):hover {
+    background: #fef3c7;
+}
+
+.comunicaciones-page .com-channel-btn--chat {
+    color: #6b21a8;
+    border-color: #d8b4fe;
+    background: #faf5ff;
+}
+
+.comunicaciones-page .com-channel-btn--error {
+    color: #991b1b;
+    border-color: #fca5a5;
+    background: #fff1f2;
+}
+.comunicaciones-page .com-channel-btn--error:not(:disabled):hover {
+    background: #fee2e2;
+}
+
+.comunicaciones-page .com-channel-count {
+    background: rgba(0,0,0,0.08);
+    border-radius: 10px;
+    padding: 0 5px;
+    font-size: 0.68rem;
+}
+
+/* ─── Fila expandida ─── */
+.comunicaciones-page .com-expanded-row > td {
+    padding: 0;
+    border-bottom: 2px solid #6366f1;
+}
+
+.comunicaciones-page .com-expanded-inner {
+    background: #fafbff;
+    border-left: 3px solid #6366f1;
+}
+
+.comunicaciones-page .com-expanded-header {
+    background: #eef2ff;
+    border-bottom: 1px solid #e0e7ff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.comunicaciones-page .com-expanded-title {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #4338ca;
+}
+
+.comunicaciones-page .com-expanded-icon-sms    { color: #2563eb; }
+.comunicaciones-page .com-expanded-icon-correo { color: #16a34a; }
+.comunicaciones-page .com-expanded-icon-auto   { color: #d97706; }
+.comunicaciones-page .com-expanded-icon-error  { color: #dc2626; }
+
+/* ─── Subtabla del desplegable ─── */
+.comunicaciones-page .com-sub-table {
+    font-size: 0.78rem;
+    background: transparent;
+}
+
+.comunicaciones-page .com-sub-table thead th {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #64748b;
+    background: #f1f5f9;
+    padding: 5px 8px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.comunicaciones-page .com-sub-td {
+    padding: 5px 8px;
+    vertical-align: middle;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.comunicaciones-page .com-preview {
+    max-width: 220px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #475569;
+    font-size: 0.74rem;
+}
+
+/* Botón xs */
+.comunicaciones-page .btn-xs {
+    padding: 2px 8px;
+    font-size: 0.72rem;
+    line-height: 1.4;
+    border-radius: 4px;
+}
+
+/* ─── Badges estado envío ─── */
+.comunicaciones-page .com-badge-envio {
+    font-size: 0.68rem;
+    padding: 2px 7px;
+    border-radius: 4px;
+}
+.comunicaciones-page .com-badge-enviado   { background: #dcfce7; color: #14532d; }
+.comunicaciones-page .com-badge-pendiente { background: #fef9c3; color: #713f12; }
+.comunicaciones-page .com-badge-enviando  { background: #dbeafe; color: #1e40af; }
+.comunicaciones-page .com-badge-error     { background: #fee2e2; color: #991b1b; }
+.comunicaciones-page .com-badge-default   { background: #f1f5f9; color: #475569; }
+
+/* ─── Modal detalle ─── */
+.comunicaciones-page .com-detail-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.comunicaciones-page .com-badge-origen-sms         { background: #dbeafe; color: #1e40af; }
+.comunicaciones-page .com-badge-origen-correo       { background: #dcfce7; color: #14532d; }
+.comunicaciones-page .com-badge-origen-notificacion { background: #fef3c7; color: #78350f; }
+
+.comunicaciones-page .com-detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 12px;
+}
+
+@media (max-width: 576px) {
+    .comunicaciones-page .com-detail-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.comunicaciones-page .com-detail-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.comunicaciones-page .com-detail-label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #94a3b8;
+}
+
+.comunicaciones-page .com-detail-valor {
+    font-size: 0.82rem;
+    color: #1e293b;
+    word-break: break-all;
+}
+
+.comunicaciones-page .com-detail-cuerpo .com-detail-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #94a3b8;
+}
+
+.comunicaciones-page .com-detail-pre {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-size: 0.78rem;
+    color: #334155;
+    white-space: pre-wrap;
+    word-break: break-word;
+    max-height: 300px;
+    overflow-y: auto;
+    font-family: "Consolas", "Courier New", monospace;
+}
+
+/* ─── Filtros avanzados ─── */
+.comunicaciones-page .com-filter-group-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #64748b;
+    margin-bottom: 8px;
+}
+
+/* Offcanvas footer para botones filtros avanzados */
+.offcanvas-footer {
+    padding: 12px 16px;
+}
+
+/* ─── Loader ─── */
+.comunicaciones-page #com-loader {
+    padding: 24px 0;
+}
+
+/* ─── Responsive: ocultar columnas en tabla pequeña ─── */
+@media (max-width: 767px) {
+    .comunicaciones-page .com-td-canales {
+        min-width: 150px;
+    }
+    .comunicaciones-page .com-canales-wrap {
+        gap: 3px;
+    }
+    .comunicaciones-page .com-channel-btn {
+        font-size: 0.66rem;
+        padding: 1px 6px;
+    }
+}

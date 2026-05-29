@@ -1,0 +1,160 @@
+<div th:fragment="importPreregistros" class="imp-wrap">
+
+	<!-- ✅ Asegúrate de cargar este CSS en admin.html (o en tu bundle) -->
+	<link rel="stylesheet" th:href="@{/css/admin-import.css}">
+
+	<div class="card imp-card">
+		<!-- Header “CONA” -->
+		<div class="imp-head">
+			<div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+				<div>
+					<h5><i class="bi bi-upload me-2"></i>Importación de pre-registros</h5>
+				</div>
+				<div class="d-flex gap-2">
+					<a class="btn imp-btn imp-btn-outline btn-sm" href="/api/admin/import/plantilla.csv">
+						<i class="bi bi-download me-1"></i> Plantilla CSV
+					</a>
+				</div>
+			</div>
+		</div>
+
+		<div class="card-body">
+
+			<!-- PASO 1 -->
+			<div class="imp-step mb-3">
+				<div class="imp-step-title">
+					<div>
+						<div class="t d-flex align-items-center gap-2">
+							<span class="imp-chip"><i class="bi bi-1-circle"></i> Paso 1</span>
+							Selecciona un lote
+						</div>
+						<div class="d">Usa un lote existente o crea uno nuevo cargando un CSV.</div>
+					</div>
+					<span id="imp_badgeEstado" class="badge text-bg-secondary">—</span>
+				</div>
+
+				<div class="row g-3 align-items-end">
+					<div class="col-12 col-lg-7">
+						<label class="form-label mb-1">Lote activo</label>
+						<div class="input-group">
+							<span class="input-group-text">#</span>
+							<input id="imp_idLote" type="number" class="form-control"
+								placeholder="(aún no seleccionado)" readonly>
+
+							<button id="imp_btnBuscarLote" type="button" class="btn btn-outline-primary imp-btn">
+								<i class="bi bi-search me-1"></i> Buscar
+							</button>
+
+							<button id="imp_btnLimpiarLote" type="button" class="btn btn-outline-secondary imp-btn"
+								title="Limpiar lote">
+								<i class="bi bi-x-lg"></i>
+							</button>
+						</div>
+
+					</div>
+
+					<div class="col-12 col-lg-5">
+						<div class="imp-meta">
+							<div class="d-flex align-items-center justify-content-between">
+								<div class="text-muted small">Detalle del lote</div>
+								<span class="badge text-bg-light border" style="color:#111827;">Info</span>
+							</div>
+							<div class="mt-2 small">
+								<div><span class="text-muted">Filas:</span> <strong id="imp_lblFilas">—</strong></div>
+								<div><span class="text-muted">Fecha:</span> <strong id="imp_lblFecha">—</strong></div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- PASO 2 -->
+			<div class="imp-step mb-3">
+				<div class="imp-step-title">
+					<div>
+						<div class="t d-flex align-items-center gap-2">
+							<span class="imp-chip"><i class="bi bi-2-circle"></i> Paso 2</span>
+							Carga el CSV a staging
+						</div>
+						<div class="d">Arrastra y suelta el archivo o selecciónalo desde tu equipo.</div>
+					</div>
+				</div>
+
+				<form id="impForm" class="row g-3" enctype="multipart/form-data">
+					<div class="col-12 col-lg-9">
+						<div class="imp-drop" id="imp_dropzone">
+							<label class="form-label mb-1">Archivo CSV</label>
+							<input id="imp_file" name="file" type="file" class="form-control" accept=".csv,text/csv"
+								required>
+						</div>
+					</div>
+
+					<div class="col-12 col-lg-3 d-flex align-items-end">
+						<button id="imp_btnCargar" type="button" class="btn imp-btn imp-btn-cta w-100">
+							<i class="bi bi-cloud-arrow-up me-1"></i> Cargar staging
+						</button>
+					</div>
+				</form>
+			</div>
+
+			<!-- Alert general -->
+			<div id="imp_alert" class="alert d-none mt-3" role="alert"></div>
+
+			<!-- PASO 3 -->
+			<div class="imp-step">
+				<div class="imp-step-title">
+					<div>
+						<div class="t d-flex align-items-center gap-2">
+							<span class="imp-chip"><i class="bi bi-3-circle"></i> Paso 3</span>
+							Verifica y procesa
+						</div>
+						<div class="d">Actualiza resumen, revisa errores y procesa el lote cuando esté listo.</div>
+					</div>
+					<div class="d-flex flex-wrap gap-2">
+						<button id="imp_btnResumen" type="button" class="btn btn-outline-primary btn-sm imp-btn">
+							<i class="bi bi-list-check me-1"></i> Resumen
+						</button>
+
+						<button id="imp_btnVerErroresModal" type="button" class="btn btn-outline-danger btn-sm imp-btn">
+							<i class="bi bi-bug me-1"></i> Errores
+						</button>
+
+						<button id="imp_btnVerDuplicadosModal" type="button" class="btn btn-outline-warning btn-sm imp-btn">
+							<i class="bi bi-copy me-1"></i> Duplicados
+						</button>
+
+						<button id="imp_btnProcesar" type="button" class="btn btn-success btn-sm imp-btn">
+							<i class="bi bi-play-circle me-1"></i> Procesar lote
+						</button>
+					</div>
+				</div>
+
+				<!-- Resumen -->
+				<div class="mt-2">
+					<div class="row g-3" id="imp_resumenCards">
+						<div class="col-12">
+							<div class="text-muted small">Aún no hay resumen. Selecciona un lote o carga un CSV.</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Overlay de carga -->
+			<div id="imp_overlay" class="d-none"
+				style="position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:1055;">
+				<div class="position-absolute top-50 start-50 translate-middle bg-white rounded shadow p-4 imp-ov-card"
+					style="min-width: 340px;">
+					<div class="d-flex align-items-center gap-3">
+						<div class="spinner-border" role="status" aria-label="Cargando"></div>
+						<div>
+							<div class="fw-semibold" id="imp_overlayTitle">Procesando…</div>
+							<div class="text-muted small" id="imp_overlayMsg">Por favor espera.</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+		</div>
+	</div>
+
+</div>

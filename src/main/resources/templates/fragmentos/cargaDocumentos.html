@@ -1,0 +1,219 @@
+<div th:fragment="cargaDocumentos">
+
+	<!-- ✅ Asegúrate de cargar este CSS en admin.html (o en tu bundle) -->
+	<link rel="stylesheet" th:href="@{/css/cargaDocumentos.css}">
+
+	<div class="card shadow-sm">
+		<div class="card-body">
+
+			<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+				<div>
+					<h5 class="mb-0"><i class="bi bi-folder2-open me-2"></i>Documentos</h5>
+					<div class="text-muted small">Busca persona por DNI o ID, revisa documentos y sube nuevos.</div>
+				</div>
+				<button class="btn btn-outline-secondary btn-sm" type="button" id="btnDocsRefresh">
+					<i class="bi bi-arrow-clockwise me-1"></i>Refrescar
+				</button>
+			</div>
+
+			<!-- Buscador -->
+			<div class="row g-2 align-items-end">
+				<div class="col-12 col-md-4">
+					<label class="form-label small">DNI</label>
+					<input id="docsDni" class="form-control" maxlength="8" placeholder="Ej: 10229946">
+				</div>
+				<div class="col-12 col-md-4">
+					<label class="form-label small">ID Persona</label>
+					<input id="docsIdPersona" class="form-control" placeholder="Ej: 34816">
+				</div>
+				<div class="col-12 col-md-4 d-flex gap-2">
+					<button class="btn btn-primary w-100" id="btnDocsBuscar">
+						<i class="bi bi-search me-1"></i>Buscar
+					</button>
+					<button class="btn btn-outline-secondary" id="btnDocsLimpiar">
+						<i class="bi bi-eraser"></i>
+					</button>
+				</div>
+			</div>
+
+			<hr class="my-3">
+
+			<!-- Info persona -->
+			<div id="docsPersonaBox" class="alert alert-light border d-none mb-3">
+				<div class="d-flex flex-wrap justify-content-between gap-2">
+					<div>
+						<div class="fw-semibold" id="docsPersonaNombre">—</div>
+						<div class="text-muted small" id="docsPersonaMeta">—</div>
+					</div>
+					<div class="small text-muted">
+						<span class="me-2">ID Persona: <span id="docsPersonaId">—</span></span>
+						<span>DNI: <span id="docsPersonaDni">—</span></span>
+					</div>
+				</div>
+			</div>
+
+			<!-- ===================== CARGA BOLETA CON OCR (FLUJO COMPLETO) ===================== -->
+			<div class="card border mb-3">
+				<div class="card-body">
+					<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+						<div>
+							<div class="fw-semibold">
+								<i class="bi bi-receipt-cutoff me-2"></i>Carga individual de boleta
+							</div>
+						</div>
+						<span class="badge text-bg-secondary" id="ocrUploadBadge">Listo</span>
+					</div>
+
+					<div class="row g-2 align-items-end">
+						<div class="col-12 col-md-8">
+							<label class="form-label small">Archivo de boleta (PDF o imagen)</label>
+							<input class="form-control" type="file" id="ocrUploadFile"
+								accept=".pdf,.jpg,.jpeg,.png,.tiff,.bmp">
+							<div class="form-text">
+								No necesitas buscar persona: el DNI se detecta automáticamente con OCR.
+							</div>
+						</div>
+
+						<div class="col-12 col-md-4 d-grid">
+							<button class="btn btn-primary" id="btnOcrUploadBoleta" disabled>
+								<i class="bi bi-lightning-charge me-1"></i>Procesar y registrar
+							</button>
+						</div>
+					</div>
+
+					<div class="mt-3 d-none" id="ocrUploadResultBox">
+						<div class="alert alert-light border mb-2">
+							<div class="small text-muted">Resultado:</div>
+							<div class="fw-semibold" id="ocrUploadResultTitle">—</div>
+							<div class="small text-muted" id="ocrUploadResultMeta">—</div>
+						</div>
+
+						<details class="small">
+							<summary class="text-muted">Ver OCR (JSON)</summary>
+							<pre class="mt-2 mb-0 small bg-light border rounded p-2" id="ocrUploadResultJson"></pre>
+						</details>
+					</div>
+				</div>
+			</div>
+
+			<!-- ===================== CARGA BOLETA OCR (CARPETA / BATCH) ===================== -->
+			<div class="card border mb-3">
+				<div class="card-body">
+					<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+						<div>
+							<div class="fw-semibold">
+								<i class="bi bi-folder-symlink me-2"></i>Carga de boletas por carpeta (max. 50 archivos)
+							</div>
+							<div class="text-muted small">
+								Selecciona una carpeta. Se procesarán todos los archivos (incluye subcarpetas).
+							</div>
+						</div>
+						<span class="badge text-bg-secondary" id="ocrBatchBadge">Listo</span>
+					</div>
+
+					<div class="row g-2 align-items-end">
+						<div class="col-12 col-md-8">
+							<label class="form-label small">Carpeta</label>
+							<input class="form-control" type="file" id="ocrBatchFiles" webkitdirectory directory
+								multiple accept=".pdf,.jpg,.jpeg,.png,.tiff,.bmp">
+							<div class="form-text">Se enviarán todos los archivos seleccionados al servidor.</div>
+						</div>
+						<div class="col-12 col-md-4 d-grid">
+							<button class="btn btn-primary" id="btnOcrBatchUpload" disabled>
+								<i class="bi bi-lightning-charge me-1"></i>Procesar carpeta
+							</button>
+						</div>
+					</div>
+
+					<div class="mt-3 d-none" id="ocrBatchResultBox">
+						<div class="ocr-summary-grid mb-3">
+							<div class="ocr-stat-card">
+								<div class="ocr-stat-label">Total</div>
+								<div class="ocr-stat-value" id="ocrBatchTotal">0</div>
+							</div>
+							<div class="ocr-stat-card success">
+								<div class="ocr-stat-label">Correctos</div>
+								<div class="ocr-stat-value" id="ocrBatchSuccess">0</div>
+							</div>
+							<div class="ocr-stat-card warning">
+								<div class="ocr-stat-label">Advertencias</div>
+								<div class="ocr-stat-value" id="ocrBatchWarnings">0</div>
+							</div>
+							<div class="ocr-stat-card danger">
+								<div class="ocr-stat-label">Errores</div>
+								<div class="ocr-stat-value" id="ocrBatchFailed">0</div>
+							</div>
+						</div>
+
+						<div class="alert alert-light border mb-3" id="ocrBatchResumeText">
+							No hay resultados aún.
+						</div>
+
+						<div class="d-flex flex-wrap gap-2 mb-2">
+							<button class="btn btn-sm btn-outline-secondary active" type="button"
+								data-filter="ALL">Todos</button>
+							<button class="btn btn-sm btn-outline-success" type="button"
+								data-filter="OK">Correctos</button>
+							<button class="btn btn-sm btn-outline-warning" type="button"
+								data-filter="WARN">Advertencias</button>
+							<button class="btn btn-sm btn-outline-danger" type="button"
+								data-filter="ERROR">Errores</button>
+							<button class="btn btn-sm btn-outline-dark ms-auto" type="button" id="btnToggleBatchJson">
+								<i class="bi bi-code-slash me-1"></i>Ver respuesta técnica
+							</button>
+						</div>
+
+						<div class="table-responsive border rounded">
+							<table class="table table-sm align-middle mb-0">
+								<thead class="table-light">
+									<tr>
+										<th>Archivo</th>
+										<th>Estado</th>
+										<th>DNI</th>
+										<th>Fuente</th>
+										<th>Persona</th>
+										<th>Observación</th>
+										<th class="text-end">Detalle</th>
+									</tr>
+								</thead>
+								<tbody id="ocrBatchResultsTbody">
+									<tr>
+										<td colspan="7" class="text-muted">Aún no se ha procesado ninguna carpeta.</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+
+						<div class="mt-3 d-none" id="ocrBatchJsonWrap">
+							<label class="form-label small text-muted">Respuesta técnica</label>
+							<pre class="mb-0 small bg-light border rounded p-2" id="ocrBatchOut"></pre>
+						</div>
+					</div>
+
+				</div>
+			</div>
+
+			<!-- Listado -->
+			<div class="table-responsive">
+				<table class="table table-sm align-middle">
+					<thead>
+						<tr class="text-muted small">
+							<th>ID</th>
+							<th>Tipo</th>
+							<th>Estado</th>
+							<th>Archivo</th>
+							<th>Fecha</th>
+							<th class="text-end">Acciones</th>
+						</tr>
+					</thead>
+					<tbody id="docsTbody">
+						<tr>
+							<td colspan="6" class="text-muted">Busca una persona para ver documentos.</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+		</div>
+	</div>
+</div>

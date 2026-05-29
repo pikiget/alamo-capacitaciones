@@ -1,0 +1,197 @@
+:root {
+	/* Marca (igual que tu header) */
+	--cona-blue: #182C5C;
+	--cona-orange: #E94F1C;
+	--cona-white: #fff;
+
+	/* UI */
+	--imp-bg: #0b1224;
+	--imp-card: rgba(255, 255, 255, .06);
+	--imp-card2: rgba(255, 255, 255, .08);
+	--imp-border: rgba(255, 255, 255, .12);
+	--imp-text: rgba(255, 255, 255, .92);
+	--imp-muted: rgba(255, 255, 255, .70);
+	--imp-shadow: 0 18px 50px rgba(0, 0, 0, .06);
+
+	--imp-success: #22c55e;
+	--imp-danger: #ef4444;
+	--imp-warning: #f59e0b;
+	--imp-info: #60a5fa;
+}
+
+/* Contenedor principal del panel */
+.imp-wrap {
+	border-radius: 18px;
+	border: 1px solid rgba(24, 44, 92, .18);
+	background: linear-gradient(180deg, rgba(24, 44, 92, .08), rgba(0, 0, 0, .02));
+}
+
+/* Card principal */
+.imp-card {
+	border-radius: 18px;
+	border: 1px solid rgba(24, 44, 92, .20);
+	box-shadow: var(--imp-shadow);
+	overflow: hidden;
+}
+
+/* Header del panel */
+.imp-head {
+	padding: 16px 18px;
+	background: linear-gradient(135deg, rgba(24, 44, 92, 1), rgba(24, 44, 92, .88));
+	border-bottom: 1px solid rgba(255, 255, 255, .12);
+	color: var(--cona-white);
+}
+
+.imp-head h5 {
+	margin: 0;
+	font-weight: 800;
+	letter-spacing: -.01em;
+}
+
+.imp-sub {
+	color: rgba(255, 255, 255, .78);
+	font-size: .86rem;
+}
+
+/* Botones “marca” */
+.imp-btn {
+	border-radius: 999px !important;
+	font-weight: 700;
+}
+
+.imp-btn-outline {
+	border-radius: 999px !important;
+	border: 1px solid rgba(255, 255, 255, .22) !important;
+	color: rgba(255, 255, 255, .92) !important;
+	background: rgba(255, 255, 255, .08) !important;
+}
+
+.imp-btn-outline:hover {
+	background: rgba(255, 255, 255, .14) !important;
+	transform: translateY(-1px);
+}
+
+.imp-btn-cta {
+	border-radius: 999px !important;
+	background: linear-gradient(135deg, var(--cona-orange), #c23c13) !important;
+	border: 1px solid rgba(255, 255, 255, .14) !important;
+	box-shadow: 0 10px 24px rgba(233, 79, 28, .35);
+	font-weight: 800;
+}
+
+.imp-btn-cta:hover {
+	background: linear-gradient(135deg, var(--cona-orange), #a52a0e) !important;
+	box-shadow: 0 14px 30px rgba(233, 79, 28, .55);
+	transform: translateY(-1px);
+}
+
+/* Secciones tipo “Paso” */
+.imp-step {
+	border: 1px solid rgba(24, 44, 92, .14);
+	background: #fff;
+	border-radius: 16px;
+	padding: 14px;
+}
+
+.imp-step-title {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	margin-bottom: 10px;
+}
+
+.imp-step-title .t {
+	font-weight: 800;
+	color: #111827;
+}
+
+.imp-step-title .d {
+	font-size: .85rem;
+	color: #6b7280;
+}
+
+/* Chip de paso */
+.imp-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 6px 10px;
+	border-radius: 999px;
+	background: rgba(24, 44, 92, .08);
+	border: 1px solid rgba(24, 44, 92, .16);
+	color: var(--cona-blue);
+	font-weight: 800;
+	font-size: .82rem;
+}
+
+/* Lote meta box */
+.imp-meta {
+	border-radius: 14px;
+	border: 1px solid rgba(24, 44, 92, .14);
+	background: linear-gradient(180deg, rgba(24, 44, 92, .04), rgba(0, 0, 0, .01));
+	padding: 12px;
+}
+
+/* Dropzone simple para CSV */
+.imp-drop {
+	border-radius: 16px;
+	border: 1.5px dashed rgba(24, 44, 92, .35);
+	background: rgba(24, 44, 92, .04);
+	padding: 14px;
+	transition: .2s ease;
+}
+
+.imp-drop:hover {
+	background: rgba(24, 44, 92, .06);
+}
+
+.imp-drop.is-dragover {
+	border-color: var(--cona-orange);
+	background: rgba(233, 79, 28, .08);
+}
+
+/* Resumen cards */
+.imp-kpi {
+	border-radius: 16px;
+	border: 1px solid rgba(24, 44, 92, .14);
+	background: #fff;
+	padding: 14px;
+	transition: .2s ease;
+}
+
+.imp-kpi:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 10px 24px rgba(0, 0, 0, .10);
+}
+
+.imp-kpi .lbl {
+	color: #6b7280;
+	font-size: .85rem;
+}
+
+.imp-kpi .num {
+	font-size: 1.35rem;
+	font-weight: 900;
+	color: #111827;
+}
+
+/* Alert adaptado */
+#imp_alert {
+	border-radius: 16px;
+}
+
+/* Overlay */
+#imp_overlay {
+	backdrop-filter: blur(3px);
+}
+
+#imp_overlay .imp-ov-card {
+	border-radius: 18px !important;
+	border: 1px solid rgba(24, 44, 92, .18);
+}
+
+/* Badges (opcional, para que se vean “limpios”) */
+.badge {
+	border-radius: 999px;
+}

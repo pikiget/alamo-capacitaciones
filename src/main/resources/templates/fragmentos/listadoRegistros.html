@@ -1,0 +1,600 @@
+<div class="container-xxl my-3" th:fragment="lstRegistros">
+
+	<div class="admin-card card">
+		<div class="admin-card__header admin-card__header--registros">
+
+			<!-- IZQUIERDA: título -->
+			<div class="admin-card__head">
+				<h2 class="admin-card__title mb-0">Seguimiento de Registros</h2>
+				<div class="admin-card__hint text-muted small">
+					Filtra y registra acciones desde “Seguimiento”.
+				</div>
+			</div>
+
+			<!-- DERECHA: barra de control -->
+			<div class="admin-toolbar">
+
+				<!-- fila búsqueda (principal) -->
+				<div class="admin-toolbar__row admin-toolbar__row--search">
+					<div class="input-group input-group-sm admin-search admin-usersbar__search">
+						<span class="input-group-text"><i class="bi bi-search"></i></span>
+						<input id="searchInput" type="search" class="form-control"
+							placeholder="Buscar por DNI, nombre, correo, teléfono, curso, campaña…" />
+					</div>
+
+					<button id="btnRegClear" class="btn btn-sm btn-outline-secondary admin-usersbar__refresh"
+						title="Limpiar filtros">
+						<i class="bi bi-x-circle"></i>
+					</button>
+
+					<div id="loader" class="d-flex align-items-center gap-2 d-none admin-usersbar__loader">
+						<div class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></div>
+					</div>
+
+					<!-- ✅ Botón filtros (desktop + mobile) -->
+					<button class="btn btn-sm btn-outline-primary" type="button" data-bs-toggle="offcanvas"
+						data-bs-target="#offcanvasRegFiltros" aria-controls="offcanvasRegFiltros">
+						<i class="bi bi-sliders"></i>
+					</button>
+				</div>
+
+				<!-- ✅ Chips de filtros activos (opcional pero recomendado) -->
+				<div class="admin-toolbar__row admin-toolbar__row--chips">
+					<div id="regActiveChips" class="d-flex flex-wrap gap-2"></div>
+				</div>
+
+				<!-- ✅ Filtros principales (solo 4) -->
+				<div class="admin-toolbar__row admin-toolbar__row--filters">
+					<select id="regFilterEstado" class="form-select form-select-sm admin-select">
+						<option value="">Estado: Todos</option>
+						<option value="PRE_REGISTRADO">Pre-registrado</option>
+						<option value="APROBADO">Aprobado</option>
+						<option value="RECHAZADO">Rechazado</option>
+					</select>
+
+					<select id="regFilterEtapa" class="form-select form-select-sm admin-select">
+						<option value="">Etapa: Todas</option>
+					</select>
+
+					<select id="regFilterAportante" class="form-select form-select-sm admin-select">
+						<option value="">Es Aportante: Todos</option>
+						<option value="SI">Sí</option>
+						<option value="NO">No</option>
+					</select>
+
+					<select id="regFilterSemaforo" class="form-select form-select-sm admin-select">
+						<option value="">Semáforo: Todos</option>
+						<option value="ROJO">Rojo</option>
+						<option value="AMARILLO">Amarillo</option>
+						<option value="VERDE">Verde</option>
+					</select>
+				</div>
+
+				<!-- ===================== OFFCANVAS FILTROS AVANZADOS ===================== -->
+				<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasRegFiltros"
+					aria-labelledby="offcanvasRegFiltrosLabel">
+					<div class="offcanvas-header">
+						<h5 class="offcanvas-title" id="offcanvasRegFiltrosLabel">
+							<i class="bi bi-funnel me-2"></i>Filtros avanzados
+						</h5>
+						<button type="button" class="btn-close" data-bs-dismiss="offcanvas"
+							aria-label="Cerrar"></button>
+					</div>
+
+					<div class="offcanvas-body">
+						<div class="accordion" id="accRegFiltros">
+
+							<!-- PROCESO -->
+							<div class="accordion-item">
+								<h2 class="accordion-header" id="hProceso">
+									<button class="accordion-button" type="button" data-bs-toggle="collapse"
+										data-bs-target="#cProceso" aria-expanded="true" aria-controls="cProceso">
+										Proceso
+									</button>
+								</h2>
+								<div id="cProceso" class="accordion-collapse collapse show" aria-labelledby="hProceso"
+									data-bs-parent="#accRegFiltros">
+									<div class="accordion-body">
+										<div class="row g-2">
+											<div class="col-12">
+												<label class="form-label small text-muted mb-1">Curso</label>
+												<select id="regFilterCurso"
+													class="form-select form-select-sm admin-select">
+													<option value="">Curso: Todos</option>
+												</select>
+											</div>
+											<div class="col-12">
+												<label class="form-label small text-muted mb-1">Campaña</label>
+												<select id="regFilterCampampaniaX" class="d-none"></select>
+												<!-- ignora (solo para explicar) -->
+												<select id="regFilterCampania"
+													class="form-select form-select-sm admin-select">
+													<option value="">Campaña: Todas</option>
+												</select>
+											</div>
+											<div class="col-12">
+												<label class="form-label small text-muted mb-1">Año</label>
+												<select id="regFilterAnio" class="form-select form-select-sm admin-select">
+													<option value="">Año: Todos</option>
+												</select>
+											</div>
+											<div class="col-12">
+												<label class="form-label small text-muted mb-1">Fecha registro desde</label>
+												<input type="date" id="regFilterFechaDesde" class="form-control form-control-sm">
+											</div>
+											<div class="col-12">
+												<label class="form-label small text-muted mb-1">Fecha registro hasta</label>
+												<input type="date" id="regFilterFechaHasta" class="form-control form-control-sm">
+											</div>
+											<div class="col-12">
+												<label class="form-label small text-muted mb-1">Grupo <span class="text-muted small">(requiere campaña)</span></label>
+												<select id="regFilterGrupo" class="form-select form-select-sm admin-select" disabled>
+													<option value="">Grupo: (selecciona campaña)</option>
+												</select>
+											</div>
+											<div class="col-12">
+												<label class="form-label small text-muted mb-1">Responsable de grupo</label>
+												<select id="regFilterResponsable" class="form-select form-select-sm admin-select">
+													<option value="">Responsable: Todos</option>
+												</select>
+											</div>
+											<div class="col-12">
+												<label class="form-label small text-muted mb-1">Procedencia</label>
+												<select id="regFilterProcedencia" class="form-select form-select-sm admin-select">
+													<option value="">Procedencia: Todas</option>
+													<option value="FB">Facebook (FB)</option>
+													<option value="IG">Instagram (IG)</option>
+													<option value="WHATSAPP">WhatsApp</option>
+													<option value="SINDICATO">Sindicato</option>
+													<option value="PLATAFORMA">Plataforma</option>
+													<option value="INDETERMINADO">Indeterminado</option>
+												</select>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<!-- CONTACTABILIDAD -->
+							<div class="accordion-item">
+								<h2 class="accordion-header" id="hContact">
+									<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+										data-bs-target="#cContact" aria-expanded="false" aria-controls="cContact">
+										Contactabilidad
+									</button>
+								</h2>
+								<div id="cContact" class="accordion-collapse collapse" aria-labelledby="hContact"
+									data-bs-parent="#accRegFiltros">
+									<div class="accordion-body">
+										<div class="row g-2">
+											<div class="col-12">
+												<label class="form-label small text-muted mb-1">Link Zoom</label>
+												<select id="regFilterLinkZoom"
+													class="form-select form-select-sm admin-select">
+													<option value="">Link Zoom: Todos</option>
+													<option value="SI">Enviado</option>
+													<option value="NO">No enviado</option>
+												</select>
+											</div>
+
+											<div class="col-12">
+												<label class="form-label small text-muted mb-1">Ingreso Zoom</label>
+												<select id="regFilterIngresoZoom"
+													class="form-select form-select-sm admin-select">
+													<option value="">Ingreso Zoom: Todos</option>
+													<option value="SI">Ingresó</option>
+													<option value="NO">No ingresó</option>
+												</select>
+											</div>
+
+											<div class="col-12">
+												<label class="form-label small text-muted mb-1">Condición
+													llamada</label>
+												<select id="regFilterCondicionLlamada"
+													class="form-select form-select-sm admin-select">
+													<option value="">Condición llamada: Todas</option>
+												</select>
+											</div>
+											
+											<div class="col-12">
+												<label class="form-label small text-muted mb-1">DPI Previo</label>
+												<select id="regFilterDpiPrevio" class="form-select form-select-sm admin-select">
+												  <option value="">DPI previo: Todos</option>
+												  <option value="SI">Sí</option>
+												  <option value="NO">No</option>
+												</select>
+											</div>
+											
+										</div>
+									</div>
+								</div>
+							</div>
+
+
+							<!-- DOCUMENTOS -->
+							<div class="accordion-item">
+								<h2 class="accordion-header" id="hDocs">
+									<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+										data-bs-target="#cDocs" aria-expanded="false" aria-controls="cDocs">
+										Documentos
+									</button>
+								</h2>
+
+								<div id="cDocs" class="accordion-collapse collapse" aria-labelledby="hDocs"
+									data-bs-parent="#accRegFiltros">
+									<div class="accordion-body">
+										<div class="row g-2">
+
+											<!-- ✅ Declaró aportante (tb_registro.declara_aportante) -->
+											<div class="col-12">
+												<label class="form-label small text-muted mb-1">Declaró
+													aportante</label>
+												<select id="regFilterDeclaraAportante"
+													class="form-select form-select-sm admin-select">
+													<option value="">Declaró: Todos</option>
+													<option value="SI">Sí</option>
+													<option value="NO">No</option>
+													<option value="NULL">Indeterminado</option>
+												</select>
+											</div>
+
+											<!-- ✅ Estado boleta (tb_seguimiento.estado_boleta) -->
+											<div class="col-12">
+												<label class="form-label small text-muted mb-1">Estado boleta
+													(seguimiento)</label>
+												<select id="regFilterEstadoBoleta"
+													class="form-select form-select-sm admin-select">
+													<option value="">Boleta: Todos</option>
+													<option value="PENDIENTE">Pendiente</option>
+													<option value="SI ENVIO">Sí envió</option>
+													<option value="NO ENVIO">No envió</option>
+													<option value="NULL">Sin definir</option>
+												</select>
+											</div>
+
+											<!-- ✅ Revisión boleta (tb_documento.estado_revision deducido) -->
+											<div class="col-12">
+												<label class="form-label small text-muted mb-1">Revisión boleta</label>
+												<select id="regFilterBoletaRevision"
+													class="form-select form-select-sm admin-select">
+													<option value="">Revisión: Todas</option>
+													<option value="APROBADO">Aprobado</option>
+													<option value="RECHAZADO">Rechazado</option>
+													<option value="SUBIDO">Subido</option>
+													<option value="NO_EXISTE">Sin boleta</option>
+												</select>
+											</div>
+
+
+											<div class="col-12">
+												<label class="form-label small text-muted mb-1">Estado global
+													docs</label>
+												<select id="regFilterDocsGlobal"
+													class="form-select form-select-sm admin-select">
+													<option value="">Docs: Todos</option>
+													<option value="OK">OK</option>
+													<option value="EN_REVISION">En revisión</option>
+													<option value="FALTA_DOC">Falta doc</option>
+													<option value="RECHAZADO">Rechazado</option>
+													<option value="VENCIDA">Vencida</option>
+													<option value="INCONSISTENTE">Inconsistente</option>
+												</select>
+											</div>
+
+											<!-- (Opcional) filtro detallado -->
+											<div class="col-12">
+												<label class="form-label small text-muted mb-1">Estado detallado</label>
+												<select id="regFilterDocsDetallado"
+													class="form-select form-select-sm admin-select">
+													<option value="">Detalle: Todos</option>
+													<!-- lo llenamos desde JS con valores reales -->
+												</select>
+											</div>
+
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<!-- UBIGEO -->
+							<div class="accordion-item">
+								<h2 class="accordion-header" id="hUbigeo">
+									<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+										data-bs-target="#cUbigeo" aria-expanded="false" aria-controls="cUbigeo">
+										Ubigeo
+									</button>
+								</h2>
+
+								<div id="cUbigeo" class="accordion-collapse collapse" aria-labelledby="hUbigeo"
+									data-bs-parent="#accRegFiltros">
+									<div class="accordion-body">
+										<div class="row g-2">
+
+											<div class="col-12">
+												<label class="form-label small text-muted mb-1">Departamento</label>
+												<select id="regFilterDep"
+													class="form-select form-select-sm admin-select">
+													<option value="">Departamento: Todos</option>
+												</select>
+											</div>
+
+											<div class="col-12">
+												<label class="form-label small text-muted mb-1">Provincia</label>
+												<select id="regFilterProv"
+													class="form-select form-select-sm admin-select">
+													<option value="">Provincia: Todas</option>
+												</select>
+											</div>
+
+											<div class="col-12">
+												<label class="form-label small text-muted mb-1">Distrito</label>
+												<select id="regFilterDist"
+													class="form-select form-select-sm admin-select">
+													<option value="">Distrito: Todos</option>
+												</select>
+											</div>
+
+										</div>
+									</div>
+								</div>
+							</div>
+
+						</div>
+
+						<hr class="my-3" />
+
+						<div class="d-flex gap-2">
+							<button id="btnRegApply" type="button" class="btn btn-primary btn-sm flex-grow-1"
+								data-bs-dismiss="offcanvas">
+								Aplicar
+							</button>
+							<button id="btnRegClear2" type="button" class="btn btn-outline-secondary btn-sm">
+								Limpiar
+							</button>
+						</div>
+
+					</div>
+				</div>
+			</div>
+
+		</div>
+
+		<div class="admin-card__body card-body">
+
+
+			<div class="bulkbar" id="bulkBar" style="display:none;">
+				<div class="bulkbar__left">
+					<span class="bulkbar__count" id="bulkCount">0 seleccionados</span>
+					<button class="btn btn-sm btn-outline-secondary" type="button" id="btnBulkClear">
+						<i class="bi bi-x-circle me-1"></i> Limpiar
+					</button>
+
+					<button class="btn btn-sm btn-outline-secondary" type="button" id="btnBulkSelectFiltered">
+						<i class="bi bi-check2-square me-1"></i> Seleccionar filtrados
+					</button>
+				</div>
+
+				<div class="bulkbar__right">
+					<button class="btn btn-sm btn-outline-success" type="button" id="btnBulkCopyEmails">
+						<i class="bi bi-clipboard me-1"></i> Copiar correos
+					</button>
+
+					<button class="btn btn-sm btn-primary" type="button" data-bs-toggle="offcanvas"
+						data-bs-target="#offcanvasBulkActions" aria-controls="offcanvasBulkActions">
+						<i class="bi bi-lightning-charge me-1"></i> Acciones…
+					</button>
+				</div>
+			</div>
+
+
+			<div class="table-responsive admin-tablewrap admin-tablewrap--registros">
+				<table class="table table-hover mb-0 align-middle table-registros" id="tabla-registros">
+					<thead>
+						<tr>
+							<th style="width:36px;">
+								<input class="form-check-input" type="checkbox" id="chkSelectAllPage"
+									title="Seleccionar toda la página">
+							</th>
+							<th>#</th>
+							
+							<th>Fecha</th>
+							
+							<th>DNI</th>
+							<th>Teléfono</th>
+							<th>Correo</th>
+							<th>Aportante</th>
+							<th>Docs.</th>
+							<th>Estado</th>
+							<th>Curso</th>
+							<th>Campaña</th>
+							<th>Procedencia</th>
+							
+							<th>Etapa</th>
+							<th>DPI</th>
+							<th></th>
+						</tr>
+					</thead>
+					<tbody id="tbody-registros"></tbody>
+				</table>
+			</div>
+
+			<div class="d-flex justify-content-between align-items-center mb-2">
+				<div id="regRowsInfo" class="small text-muted">—</div>
+			</div>
+
+			<div class="admin-tablebar">
+				<nav aria-label="Paginación registros">
+					<ul class="pagination pagination-sm mb-0 justify-content-center" id="paginacion"></ul>
+				</nav>
+			</div>
+
+			<div id="emptyState" class="empty-state d-none">
+				No se encontraron registros para mostrar.
+			</div>
+		</div>
+	</div>
+
+	<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasBulkActions"
+		aria-labelledby="offcanvasBulkActionsLabel">
+
+		<div class="offcanvas-header">
+			<h5 class="offcanvas-title" id="offcanvasBulkActionsLabel">
+				<i class="bi bi-lightning-charge me-2"></i>Acciones masivas
+			</h5>
+			<button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+		</div>
+
+		<div class="offcanvas-body">
+			<div class="bulk-actions__meta mb-3">
+				<div class="small text-muted">Registros seleccionados</div>
+				<div class="fw-bold" id="bulkCount2">0</div>
+			</div>
+
+			<div class="bulk-actions__section">
+				<div class="bulk-actions__title">
+					<i class="bi bi-traffic-light me-2"></i>Semáforo
+				</div>
+
+				<div class="input-group input-group-sm">
+					<span class="input-group-text">Semáforo</span>
+					<select class="form-select" id="bulkSemaforo">
+						<option value="">—</option>
+						<option value="ROJO">ROJO</option>
+						<option value="AMARILLO">AMARILLO</option>
+						<option value="VERDE">VERDE</option>
+					</select>
+					<button class="btn btn-outline-primary" type="button" id="btnBulkSetSemaforo">Aplicar</button>
+				</div>
+			</div>
+
+			<div class="bulk-actions__section">
+				<div class="bulk-actions__title">
+					<i class="bi bi-camera-video me-2"></i>Zoom
+				</div>
+
+				<div class="input-group input-group-sm">
+					<span class="input-group-text">Zoom</span>
+					<select class="form-select" id="bulkZoomField">
+						<option value="link_zoom_enviado">Link enviado</option>
+						<option value="ingreso_zoom">Ingresó</option>
+					</select>
+					<select class="form-select" id="bulkZoomValue">
+						<option value="true">SI</option>
+						<option value="false">NO</option>
+					</select>
+					<button class="btn btn-outline-primary" type="button" id="btnBulkSetZoom">Aplicar</button>
+				</div>
+			</div>
+
+			<div class="bulk-actions__section">
+				<div class="bulk-actions__title">
+					<i class="bi bi-chat-dots me-2"></i>Registrar mensaje
+				</div>
+
+				<div class="input-group input-group-sm">
+					<span class="input-group-text">Plantilla</span>
+					<select class="form-select" id="bulkMsgRef">
+						<option value="">Plantilla...</option>
+						<option value="NO_RESPONDIO_1">NO RESPONDIÓ</option>
+						<option value="RECORDATORIO_1">RECORDATORIO</option>
+					</select>
+					<button class="btn btn-outline-primary" type="button" id="btnBulkLogMensaje">Registrar</button>
+				</div>
+
+				<div class="mt-2">
+					<label class="form-label small text-muted mb-1">Nota (opcional)</label>
+					<input type="text" class="form-control form-control-sm" id="bulkNota"
+						placeholder="Se guardará en el detalle del evento">
+				</div>
+			</div>
+
+			<div class="bulk-actions__section">
+				<div class="bulk-actions__title">
+					<i class="bi bi-envelope me-2"></i>Enviar correo
+				</div>
+
+				<div class="row g-2">
+					<div class="col-12">
+						<label class="form-label small text-muted mb-1">Tipo de proceso <span class="text-danger">*</span></label>
+						<select class="form-select form-select-sm" id="bulkEmailTipoProceso">
+							<option value="">Selecciona...</option>
+							<option value="SOLICITUD_DOCUMENTOS">Solicitud de documentos</option>
+							<option value="ENVIO_ENLACE_ZOOM">Envío de enlace Zoom</option>
+							<option value="RECORDATORIO_NO_CONTESTO">Recordatorio - No contestó</option>
+							<option value="CONFIRMACION_PREINSCRIPCION">Confirmación de preinscripción</option>
+							<option value="SEGUIMIENTO_GENERAL">Seguimiento general</option>
+							<option value="OTRO">Otro</option>
+						</select>
+					</div>
+
+					<div class="col-12">
+						<label class="form-label small text-muted mb-1">Asunto</label>
+						<input type="text" class="form-control form-control-sm" id="bulkEmailAsunto"
+							placeholder="Ej: Información importante sobre tu curso">
+					</div>
+
+					<div class="col-12">
+						<label class="form-label small text-muted mb-1">Cuerpo</label>
+						<textarea class="form-control form-control-sm" id="bulkEmailCuerpo" rows="4"
+							placeholder="Escribe el cuerpo del correo..."></textarea>
+					</div>
+
+					<div class="col-12">
+						<label class="form-label small text-muted mb-1">Adjuntos</label>
+						<input type="file" class="form-control form-control-sm" id="bulkEmailFiles" multiple
+							accept="image/*,.pdf,.doc,.docx,.xls,.xlsx">
+					</div>
+
+					<div class="col-12 d-grid">
+						<button class="btn btn-gmail" type="button" id="btnBulkSendEmail">
+							<i class="bi bi-send me-1"></i> Enviar correos a seleccionados
+						</button>
+					</div>
+
+					<!-- feedback visual -->
+					<div class="col-12">
+						<div id="bulkCorreoStatus" class="small text-muted d-none"></div>
+					</div>
+				</div>
+			</div>
+
+			<!-- ===== Bulk SMS ===== -->
+			<div class="bulk-actions__section">
+				<div class="bulk-actions__title">
+					<i class="bi bi-chat-dots me-2"></i>Enviar SMS masivo
+				</div>
+				<div class="row g-2">
+					<div class="col-12">
+						<label class="form-label small text-muted mb-1">Plantilla</label>
+						<select id="bulkSmsPlantilla" class="form-select form-select-sm">
+							<option value="">Selecciona…</option>
+							<option value="recordatorio">Recordatorio</option>
+							<option value="no_respondio">No respondió</option>
+							<option value="bienvenida">Bienvenida</option>
+						</select>
+					</div>
+					<div class="col-12">
+						<label class="form-label small text-muted mb-1">Mensaje</label>
+						<textarea class="form-control form-control-sm" id="bulkSmsMensaje" rows="3"
+							placeholder="Escribe el mensaje…"></textarea>
+					</div>
+					<div class="col-12 d-grid">
+						<button class="btn btn-outline-success" type="button" id="btnBulkSendSms">
+							<i class="bi bi-send me-1"></i> Enviar SMS a seleccionados
+						</button>
+					</div>
+					<div class="col-12">
+						<div id="bulkSmsStatus" class="small text-muted d-none"></div>
+					</div>
+				</div>
+			</div>
+
+			<div class="bulk-actions__footer">
+				<button class="btn btn-outline-secondary w-100" type="button" data-bs-dismiss="offcanvas">
+					Listo
+				</button>
+			</div>
+		</div>
+	</div>
+
+</div>

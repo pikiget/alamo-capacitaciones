@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<link rel="stylesheet" href="/css/login.css" />
+	<title>CONAFOVICER – Acceso</title>
+</head>
+
+<body>
+
+	<!-- Modal Política de Privacidad v2.0 -->
+	<div class="modal-overlay" id="modalPrivacidad">
+		<div class="modal-box">
+			<h2>📋 Política de Privacidad y Protección de Datos Personales</h2>
+			<p><strong>CONAFOVICER – Oficina de Capacitaciones</strong> es el responsable del
+				tratamiento de sus datos personales a través de la plataforma <em>AlamoCAPA</em>.</p>
+
+			<p><strong>1. Datos que recopilamos</strong></p>
+			<ul>
+				<li>Datos de identidad: nombres, apellidos, DNI, sexo, fecha de nacimiento,
+					estado civil y fotografía de perfil.</li>
+				<li>Datos de contacto y ubicación: correo electrónico, teléfono/celular,
+					dirección domiciliaria, departamento, provincia y distrito.</li>
+				<li>Datos laborales: cargo, condición de aportante e información extraída de
+					boletas de pago adjuntas (empleador, RUC, período laboral).</li>
+				<li>Datos académicos: asistencias, resultados de evaluaciones e historial de
+					certificados emitidos.</li>
+				<li>Datos de comunicación: historial de mensajes SMS, correos electrónicos de
+					seguimiento y registros de interacciones vinculadas al proceso de capacitación.</li>
+				<li>Datos técnicos de seguridad: dirección IP, tipo de navegador y marcas de
+					tiempo registradas con fines de auditoría y seguridad del sistema.</li>
+			</ul>
+
+			<p><strong>2. Finalidad del tratamiento</strong></p>
+			<p>Sus datos son utilizados para:</p>
+			<ul>
+				<li>Gestionar el acceso y uso de la plataforma de capacitaciones AlamoCAPA.</li>
+				<li>Emitir constancias, diplomas y certificados de participación o aprobación.</li>
+				<li>Enviar comunicaciones vinculadas a los cursos (recordatorios, avisos, resultados).</li>
+				<li>Sincronizar su perfil con la plataforma educativa Moodle para el acceso a
+					cursos virtuales.</li>
+				<li>Verificar su identidad mediante consulta al padrón de RENIEC (a través de ApisPeru).</li>
+				<li>Gestionar su participación en la bolsa laboral, vinculándolo con empresas del
+					sector construcción.</li>
+				<li>Generar reportes estadísticos y regulatorios destinados al Ministerio de Trabajo
+					y Promoción del Empleo (MTPE) y organismos rectores.</li>
+				<li>Realizar seguimiento al proceso de inscripción y continuidad en los cursos,
+					mediante llamadas telefónicas, mensajes SMS y/o correos electrónicos.</li>
+				<li>Procesar documentos adjuntos (boletas de pago) mediante sistemas de
+					reconocimiento óptico de caracteres (OCR) para validar información laboral.</li>
+			</ul>
+
+			<p><strong>3. Transferencia de datos a terceros y transferencias internacionales</strong></p>
+			<p>Para la prestación de los servicios, CONAFOVICER comparte datos con los
+				siguientes proveedores:</p>
+			<ul>
+				<li><strong>SendGrid (Twilio Inc.) – EE.UU.:</strong> correo electrónico y
+					contenido de comunicaciones, para el envío de correos transaccionales.</li>
+				<li><strong>Hostinger – Brasil:</strong> datos almacenados en la plataforma,
+					para el alojamiento del sistema y la base de datos.</li>
+				<li><strong>Hostinger (correo entrante) – Internacional:</strong> contenido
+					de correos recibidos, para la gestión de la bandeja de atención.</li>
+				<li><strong>ApisPeru – Perú:</strong> número de DNI/RUC, para verificación
+					de identidad.</li>
+			</ul>
+			<p>Dichas transferencias se realizan bajo los términos y condiciones de cada
+				proveedor, los cuales incluyen compromisos de protección de datos personales.</p>
+
+			<p><strong>4. Plazo de conservación</strong></p>
+			<ul>
+				<li><strong>Datos de identidad y académicos:</strong> 5 años desde la última
+					actividad registrada o la emisión del último certificado.</li>
+				<li><strong>Historial de comunicaciones y seguimiento:</strong> 2 años.</li>
+				<li><strong>Registros técnicos de auditoría:</strong> 1 año.</li>
+			</ul>
+			<p>Vencidos dichos plazos, los datos serán eliminados o anonimizados, salvo
+				obligación legal que exija su conservación por un período mayor.</p>
+
+			<p><strong>5. Derechos del titular</strong></p>
+			<p>Conforme a la <strong>Ley N° 29733 – Ley de Protección de Datos Personales</strong>
+				del Perú, usted tiene derecho a acceder, rectificar, cancelar u oponerse al
+				tratamiento de sus datos personales (derechos ARCO). Para ejercerlos, contáctenos
+				a través de los canales oficiales de CONAFOVICER.</p>
+
+			<p><strong>6. Seguridad</strong></p>
+			<p>Sus datos son almacenados en servidores con acceso restringido, comunicaciones
+				cifradas (HTTPS/SSL) y controles de acceso basados en roles. Se aplican medidas
+				técnicas y organizativas para proteger la confidencialidad e integridad de su
+				información.</p>
+
+			<p><em>Mayo 2026 · Ley N.° 29733 y D.S. N.° 016-2024-JUS</em></p>
+
+			<button class="modal-close" onclick="document.getElementById('modalPrivacidad').classList.remove('open')">
+				Entendido y cerrar
+			</button>
+		</div>
+	</div>
+
+	<main class="page" aria-label="Acceso a la plataforma">
+		<section class="card" aria-label="Autenticación">
+
+			<!-- ── Header institucional ── -->
+			<div class="header-inst">
+				<div class="logo-badge">C</div>
+				<h1>Formulario de preinscripción</h1>
+			</div>
+
+			<div class="panels" id="panelsWrap">
+
+				<!-- ══════════ LOGIN ══════════ -->
+				<form id="panel-login" role="tabpanel" aria-labelledby="tab-login" class="form is-active" novalidate>
+					<input type="hidden" name="redirect" th:value="${redirect}">
+
+					<div class="row">
+						<div class="field">
+							<label for="identifier">DNI / Usuario</label>
+							<input id="identifier" name="identifier" type="text" autocomplete="username" required
+								placeholder="Ingrese su DNI" />
+						</div>
+					</div>
+					<div class="row">
+						<div class="field">
+							<div class="actions">
+								<label for="login-password">Contraseña</label>
+								<button type="button" class="pw-toggle" data-target="login-password">Mostrar</button>
+							</div>
+							<input id="login-password" name="password" type="password" required
+								autocomplete="current-password" placeholder="Ingrese su contraseña" />
+						</div>
+					</div>
+
+					<div class="actions" style="margin:0 0 14px; justify-content: space-between;">
+						<label class="checkbox">
+							<input type="checkbox" name="remember" />
+							Recordarme en este dispositivo
+						</label>
+						<a id="linkOlvide"
+							style="font-size:12px; color:var(--orange); cursor:pointer; font-weight:600; text-decoration:none; white-space:nowrap;">
+							¿Olvidaste tu contraseña?
+						</a>
+					</div>
+
+					<button class="btn" id="btnLogin" type="submit">Entrar</button>
+
+					<div class="access-links-box">
+						<button type="button" class="access-link-card access-link-card--primary" id="linkCrearCuenta">
+							<span class="access-link-icon">+</span>
+							<span class="access-link-content">
+								<strong>Crear cuenta</strong>
+								<small>Regístrate por primera vez en la plataforma</small>
+							</span>
+						</button>
+
+						<button type="button" class="access-link-card access-link-card--secondary"
+							id="linkConsultarCuenta">
+							<span class="access-link-icon">DNI</span>
+							<span class="access-link-content">
+								<strong>Consultar por DNI</strong>
+								<small>Verifica si ya tienes una cuenta registrada</small>
+							</span>
+						</button>
+					</div>
+				</form>
+
+				<!-- ══════════ RECUPERAR CONTRASEÑA ══════════ -->
+				<div id="panel-reset" class="form is-hidden" style="padding-top:4px;">
+
+					<button type="button" class="link-volver" id="btnVolverDesdeReset">
+						← Volver a iniciar sesión
+					</button>
+					<p class="register-title">Recuperar contraseña</p>
+
+					<!-- Indicador de pasos -->
+					<div class="step-indicator">
+						<div class="step-dot" id="dot1"></div>
+						<div class="step-dot" id="dot2"></div>
+						<div class="step-dot" id="dot3"></div>
+					</div>
+
+					<!-- PASO 1: Ingresar correo -->
+					<div class="reset-step active" id="resetStep1">
+						<div class="row">
+							<div class="field">
+								<label for="resetCorreo">Correo electrónico registrado</label>
+								<input id="resetCorreo" type="email" autocomplete="email" placeholder="tu@correo.com" />
+							</div>
+						</div>
+						<p class="reset-info">Te enviaremos un código de 8 caracteres al correo asociado a tu cuenta.
+						</p>
+						<div class="reset-error" id="errStep1"></div>
+						<button class="btn" id="btnEnviarCodigo" type="button">Enviar código</button>
+					</div>
+
+					<!-- PASO 2: Ingresar código -->
+					<div class="reset-step" id="resetStep2">
+						<p class="reset-info" id="resetCorreoConfirm"></p>
+						<div class="row">
+							<div class="field">
+								<label for="resetCodigo">Código de verificación</label>
+								<input id="resetCodigo" type="text" maxlength="8" class="codigo-input"
+									placeholder="XXXXXXXX" autocomplete="off" />
+							</div>
+						</div>
+						<div class="reset-error" id="errStep2"></div>
+						<button class="btn" id="btnValidarCodigo" type="button">Verificar código</button>
+						<button class="btn-outline" id="btnReenviar" type="button">Reenviar código</button>
+					</div>
+
+					<!-- PASO 3: Nueva contraseña -->
+					<div class="reset-step" id="resetStep3">
+						<input type="hidden" id="resetCodigoValido" />
+						<div class="row">
+							<div class="field">
+								<div class="actions">
+									<label for="nuevaPassword">Nueva contraseña</label>
+									<button type="button" class="pw-toggle" data-target="nuevaPassword">Mostrar</button>
+								</div>
+								<input id="nuevaPassword" type="password" minlength="8" autocomplete="new-password"
+									placeholder="Mínimo 8 caracteres" />
+							</div>
+						</div>
+						<div class="row">
+							<div class="field">
+								<label for="confirmarPassword">Confirmar contraseña</label>
+								<input id="confirmarPassword" type="password" minlength="8" autocomplete="new-password"
+									placeholder="Repita la contraseña" />
+							</div>
+						</div>
+						<div class="reset-error" id="errStep3"></div>
+						<button class="btn" id="btnCambiarPassword" type="button">Cambiar contraseña</button>
+					</div>
+
+					<!-- PASO 4: Éxito -->
+					<div class="reset-step" id="resetStep4">
+						<div class="reset-success">
+							<div class="icon-ok">✅</div>
+							<p><strong>¡Contraseña actualizada!</strong><br>Ya puedes iniciar sesión con tu nueva
+								contraseña.</p>
+						</div>
+						<button class="btn" id="btnIrALogin" type="button" style="margin-top:16px;">Ir a iniciar
+							sesión</button>
+					</div>
+
+				</div>
+
+				<!-- ══════════ REGISTRO ══════════ -->
+				<form id="panel-register" role="tabpanel" aria-labelledby="tab-register" class="form is-hidden"
+					novalidate th:object="${registro}">
+					<input type="hidden" name="redirect" th:value="${redirect}">
+
+					<button type="button" class="link-volver" id="btnVolver">
+						← Volver a iniciar sesión
+					</button>
+					<p class="register-title">Crear cuenta nueva</p>
+
+					<div class="row two">
+						<div class="field">
+							<label for="firstName">Nombres</label>
+							<input id="firstName" th:field="*{nombres}" autocomplete="given-name" required />
+						</div>
+						<div class="field">
+							<label for="lastNamePat">Apellido paterno</label>
+							<input id="lastNamePat" th:field="*{apellidoPaterno}" autocomplete="family-name" required />
+						</div>
+					</div>
+					<div class="row two">
+						<div class="field">
+							<label for="lastNameMat">Apellido materno</label>
+							<input id="lastNameMat" th:field="*{apellidoMaterno}" required />
+						</div>
+						<div class="field">
+							<label for="dni">DNI</label>
+							<input id="dni" th:field="*{dni}" inputmode="numeric" pattern="^\\d{8}$" maxlength="8"
+								required autocomplete="off" />
+						</div>
+					</div>
+					<div class="row two">
+						<div class="field">
+							<label for="sexo">Sexo</label>
+							<select id="sexo" th:field="*{sexo}" required>
+								<option value="" disabled selected th:if="*{sexo} == null">Selecciona</option>
+								<option value="F">Femenino</option>
+								<option value="M">Masculino</option>
+								<option value="O">Otro</option>
+								<option value="N">Prefiero no decir</option>
+							</select>
+						</div>
+						<div class="field">
+							<label for="cargo">Cargo</label>
+							<select id="cargo" th:field="*{cargoId}" required>
+								<option value="" disabled selected th:if="*{cargoId} == null">Selecciona tu cargo
+								</option>
+								<option th:each="c : ${cargos}" th:value="${c.idCargo}" th:text="${c.descripcion}">
+								</option>
+							</select>
+						</div>
+					</div>
+					<div class="row two">
+						<div class="field">
+							<label for="email">Correo electrónico</label>
+							<input id="email" th:field="*{correo}" type="email" autocomplete="email" required />
+						</div>
+						<div class="field">
+							<label for="phone">Teléfono</label>
+							<input id="phone" th:field="*{telefono}" inputmode="numeric" pattern="^\\d{9}$"
+								maxlength="9" placeholder="9 dígitos" required autocomplete="tel" />
+						</div>
+					</div>
+					<div class="row two">
+						<div class="field">
+							<label for="departamento">Departamento</label>
+							<select id="departamento" th:field="*{departamentoId}" required>
+								<option value="" disabled selected>Cargando...</option>
+							</select>
+						</div>
+						<div class="field">
+							<label for="provincia">Provincia</label>
+							<select id="provincia" th:field="*{provinciaId}" required disabled>
+								<option value="" disabled selected>Selecciona una provincia</option>
+							</select>
+						</div>
+					</div>
+					<div class="row">
+						<div class="field">
+							<label for="distrito">Distrito</label>
+							<select id="distrito" th:field="*{distritoId}" required disabled>
+								<option value="" disabled selected>Selecciona un distrito</option>
+							</select>
+						</div>
+					</div>
+					<div class="row two">
+						<div class="field">
+							<div class="actions">
+								<label for="reg-password">Contraseña</label>
+								<button type="button" class="pw-toggle" data-target="reg-password">Mostrar</button>
+							</div>
+							<input id="reg-password" th:field="*{password}" type="password" minlength="8"
+								autocomplete="new-password" required placeholder="Mínimo 8 caracteres" />
+						</div>
+						<div class="field">
+							<label for="confirm">Confirmar contraseña</label>
+							<input id="confirm" name="confirm" type="password" minlength="8" autocomplete="new-password"
+								required placeholder="Repita la contraseña" />
+						</div>
+					</div>
+
+					<!-- Bloque 5: Política de privacidad -->
+					<div class="privacy-block">
+						<div class="privacy-title">
+							<svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+								stroke-width="2">
+								<path stroke-linecap="round" stroke-linejoin="round"
+									d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+							</svg>
+							Política de Privacidad
+						</div>
+						<div class="privacy-scroll">
+							Al crear una cuenta en la plataforma de capacitaciones <strong>AlamoCAPA</strong>,
+							administrada por <strong>CONAFOVICER – Oficina de Capacitaciones</strong>, usted autoriza
+							el tratamiento de sus datos personales con fines de gestión educativa, administrativa,
+							académica, comunicacional y de seguridad del sistema.
+							<br><br>
+							Los datos tratados pueden incluir información de identidad, contacto, ubicación, datos
+							laborales, académicos, comunicaciones vinculadas al proceso de capacitación y registros
+							técnicos de auditoría, conforme a lo detallado en la Política de Privacidad.
+							<br><br>
+							Sus datos podrán ser utilizados para gestionar su cuenta, validar su identidad, registrar
+							inscripciones, asistencias y resultados, emitir constancias, diplomas o certificados,
+							enviar comunicaciones relacionadas con los cursos, sincronizar su acceso con Moodle,
+							realizar seguimiento académico y generar reportes institucionales o regulatorios cuando
+							corresponda.
+							<br><br>
+							Asimismo, sus datos podrán ser compartidos con proveedores tecnológicos necesarios para
+							la operación de la plataforma, tales como servicios de alojamiento, correo electrónico,
+							verificación de identidad, plataformas educativas y herramientas de comunicación, bajo
+							condiciones de confidencialidad y seguridad.
+							<br><br>
+							Usted podrá ejercer sus derechos de acceso, rectificación, cancelación y oposición al
+							tratamiento de sus datos personales a través de los canales oficiales de CONAFOVICER,
+							conforme a la <strong>Ley N.° 29733 – Ley de Protección de Datos Personales</strong> y su
+							reglamento vigente.
+						</div>
+						<div class="privacy-check-row">
+							<input type="checkbox" id="chkPrivacidad" name="aceptaPrivacidad" />
+							<label for="chkPrivacidad">
+								He leído y acepto la
+								<a href="#"
+									onclick="document.getElementById('modalPrivacidad').classList.add('open'); return false;">
+									Política de Privacidad
+								</a>
+								y autorizo el uso de mis datos personales.
+							</label>
+						</div>
+						<div class="privacy-error" id="privacidadError">
+							⚠️ Debes aceptar la Política de Privacidad para continuar.
+						</div>
+					</div>
+
+					<button class="btn" id="btnRegistrar" type="submit">Crear cuenta</button>
+				</form>
+
+			</div>
+		</section>
+	</main>
+
+	<!-- ══════════════════════════════════════════════════════
+	     BOTÓN FLOTANTE — WHATSAPP
+	══════════════════════════════════════════════════════ -->
+	<a href="https://wa.me/906556407" target="_blank" rel="noopener" class="ph-btn ph-btn--wa"
+		aria-label="Escribir por WhatsApp">
+		<span class="ph-btn__icon" aria-hidden="true">
+			<svg viewBox="0 0 32 32" width="26" height="26" fill="currentColor">
+				<path
+					d="M16.01 3.2A12.7 12.7 0 0 0 5.1 22.43L3.6 28.8l6.52-1.44A12.72 12.72 0 1 0 16.01 3.2Zm0 23.1a10.34 10.34 0 0 1-5.27-1.44l-.38-.23-3.87.85.88-3.75-.25-.39A10.35 10.35 0 1 1 16 26.3Zm5.98-7.75c-.33-.17-1.96-.97-2.26-1.08-.3-.11-.52-.17-.74.17-.22.33-.85 1.08-1.04 1.3-.19.22-.38.25-.71.08-.33-.17-1.39-.51-2.65-1.63-.98-.87-1.64-1.95-1.83-2.28-.19-.33-.02-.51.14-.67.15-.15.33-.38.5-.57.17-.19.22-.33.33-.55.11-.22.06-.41-.03-.57-.08-.17-.74-1.79-1.02-2.45-.27-.64-.54-.55-.74-.56h-.63c-.22 0-.57.08-.87.41-.3.33-1.14 1.11-1.14 2.71s1.17 3.15 1.33 3.37c.17.22 2.3 3.51 5.57 4.92.78.34 1.39.54 1.86.69.78.25 1.49.21 2.05.13.63-.09 1.96-.8 2.24-1.58.28-.78.28-1.45.2-1.58-.08-.14-.3-.22-.63-.39Z" />
+			</svg>
+		</span>
+		<span class="ph-btn__text">WhatsApp</span>
+	</a>
+
+	<script>
+		// ── Navegación Login ↔ Registro ↔ Reset ──────────────────
+		const panelLogin = document.getElementById('panel-login');
+		const panelRegister = document.getElementById('panel-register');
+		const panelReset = document.getElementById('panel-reset');
+		const panelsWrap = document.getElementById('panelsWrap');
+
+		function setWrapHeightTo(el) {
+			if (!panelsWrap || !el) return;
+			panelsWrap.style.height = el.scrollHeight + 'px';
+		}
+
+		function mostrarPanel(show) {
+			[panelLogin, panelRegister, panelReset].forEach(p => {
+				p.classList.remove('is-active');
+				p.classList.add('is-hidden');
+			});
+			show.classList.remove('is-hidden');
+			show.classList.add('is-active');
+			setWrapHeightTo(show);
+		}
+
+		function mostrarRegistro() {mostrarPanel(panelRegister);}
+		function mostrarLogin() {mostrarPanel(panelLogin);}
+		function mostrarReset() {
+			resetearPanelReset();
+			mostrarPanel(panelReset);
+		}
+
+		document.getElementById('linkCrearCuenta').addEventListener('click', mostrarRegistro);
+		document.getElementById('btnVolver').addEventListener('click', mostrarLogin);
+		document.getElementById('linkOlvide').addEventListener('click', mostrarReset);
+		document.getElementById('btnVolverDesdeReset').addEventListener('click', mostrarLogin);
+		document.getElementById('btnIrALogin').addEventListener('click', mostrarLogin);
+
+		window.addEventListener('load', () => setWrapHeightTo(panelLogin));
+		window.addEventListener('resize', () => {
+			const active = document.querySelector('.form.is-active') || panelLogin;
+			setWrapHeightTo(active);
+		});
+
+		// ── Lógica recuperar contraseña ───────────────────────────
+		let resetCorreoGuardado = '';
+
+		function resetearPanelReset() {
+			resetCorreoGuardado = '';
+			document.getElementById('resetCorreo').value = '';
+			document.getElementById('resetCodigo').value = '';
+			document.getElementById('nuevaPassword').value = '';
+			document.getElementById('confirmarPassword').value = '';
+			['errStep1', 'errStep2', 'errStep3'].forEach(id => {
+				document.getElementById(id).textContent = '';
+				document.getElementById(id).classList.remove('show');
+			});
+			irAStep(1);
+		}
+
+		function irAStep(n) {
+			document.querySelectorAll('.reset-step').forEach(el => el.classList.remove('active'));
+			document.getElementById('resetStep' + n).classList.add('active');
+			['dot1', 'dot2', 'dot3'].forEach((id, i) => {
+				document.getElementById(id).classList.toggle('done', i < n - 1);
+			});
+			setWrapHeightTo(panelReset);
+		}
+
+		function mostrarError(id, msg) {
+			const el = document.getElementById(id);
+			el.textContent = '⚠️ ' + msg;
+			el.classList.add('show');
+		}
+		function limpiarError(id) {
+			const el = document.getElementById(id);
+			el.textContent = '';
+			el.classList.remove('show');
+		}
+
+		// Paso 1 → Enviar código
+		document.getElementById('btnEnviarCodigo').addEventListener('click', async () => {
+			limpiarError('errStep1');
+			const correo = document.getElementById('resetCorreo').value.trim();
+			if (!correo || !correo.includes('@')) {
+				mostrarError('errStep1', 'Ingresa un correo válido');
+				return;
+			}
+			const btn = document.getElementById('btnEnviarCodigo');
+			btn.disabled = true; btn.textContent = 'Enviando...';
+
+			const fd = new FormData();
+			fd.append('correo', correo);
+			const resp = await fetch('/api/password-reset/solicitar', {method: 'POST', body: fd});
+			const data = await resp.json();
+
+			btn.disabled = false; btn.textContent = 'Enviar código';
+			if (data.ok) {
+				resetCorreoGuardado = correo;
+				document.getElementById('resetCorreoConfirm').textContent =
+					'Enviamos el código a ' + correo + '. Revisa también tu carpeta de spam.';
+				irAStep(2);
+			} else {
+				mostrarError('errStep1', data.message || 'Error al enviar el código');
+			}
+		});
+
+		// Reenviar
+		document.getElementById('btnReenviar').addEventListener('click', () => irAStep(1));
+
+		// Paso 2 → Validar código
+		document.getElementById('btnValidarCodigo').addEventListener('click', async () => {
+			limpiarError('errStep2');
+			const codigo = document.getElementById('resetCodigo').value.trim().toUpperCase();
+			if (codigo.length < 8) {
+				mostrarError('errStep2', 'El código tiene 8 caracteres');
+				return;
+			}
+			const btn = document.getElementById('btnValidarCodigo');
+			btn.disabled = true; btn.textContent = 'Verificando...';
+
+			const fd = new FormData();
+			fd.append('codigo', codigo);
+			const resp = await fetch('/api/password-reset/validar', {method: 'POST', body: fd});
+			const data = await resp.json();
+
+			btn.disabled = false; btn.textContent = 'Verificar código';
+			if (data.ok) {
+				document.getElementById('resetCodigoValido').value = codigo;
+				irAStep(3);
+			} else {
+				mostrarError('errStep2', data.message || 'Código incorrecto');
+			}
+		});
+
+		// Auto-uppercase en el campo de código
+		document.getElementById('resetCodigo').addEventListener('input', function () {
+			const pos = this.selectionStart;
+			this.value = this.value.toUpperCase();
+			this.setSelectionRange(pos, pos);
+		});
+
+		// Paso 3 → Cambiar contraseña
+		document.getElementById('btnCambiarPassword').addEventListener('click', async () => {
+			limpiarError('errStep3');
+			const password = document.getElementById('nuevaPassword').value;
+			const confirmar = document.getElementById('confirmarPassword').value;
+			const codigo = document.getElementById('resetCodigoValido').value;
+
+			if (password.length < 8) {
+				mostrarError('errStep3', 'La contraseña debe tener mínimo 8 caracteres');
+				return;
+			}
+			if (password !== confirmar) {
+				mostrarError('errStep3', 'Las contraseñas no coinciden');
+				return;
+			}
+			const btn = document.getElementById('btnCambiarPassword');
+			btn.disabled = true; btn.textContent = 'Guardando...';
+
+			const fd = new FormData();
+			fd.append('codigo', codigo);
+			fd.append('password', password);
+			fd.append('confirmar', confirmar);
+			const resp = await fetch('/api/password-reset/cambiar', {method: 'POST', body: fd});
+			const data = await resp.json();
+
+			btn.disabled = false; btn.textContent = 'Cambiar contraseña';
+			if (data.ok) {
+				irAStep(4);
+			} else {
+				mostrarError('errStep3', data.message || 'Error al cambiar la contraseña');
+			}
+		});
+
+		// ── Mostrar/ocultar contraseña ────────────────────────────
+		document.querySelectorAll('.pw-toggle').forEach(btn => {
+			btn.addEventListener('click', () => {
+				const input = document.getElementById(btn.getAttribute('data-target'));
+				if (!input) return;
+				const now = input.type === 'password' ? 'text' : 'password';
+				input.type = now;
+				btn.textContent = now === 'password' ? 'Mostrar' : 'Ocultar';
+			});
+		});
+
+		// ── Submit LOGIN ──────────────────────────────────────────
+		panelLogin.addEventListener('submit', async (e) => {
+			e.preventDefault();
+			const btn = document.getElementById('btnLogin');
+			btn.disabled = true;
+			btn.textContent = 'Verificando...';
+
+			try {
+				const fd = new FormData(e.target);
+				const resp = await fetch('/api/login/auth', {method: 'POST', body: fd});
+				const data = await resp.json();
+
+				if (resp.ok && data.ok) {
+					window.location.href = data.redirect || '/cargarInicio';
+				} else if (data.bloqueado) {
+					iniciarCuentaRegresiva(btn, data.segundosRestantes || 300);
+				} else {
+					alert(data.message || 'No se pudo iniciar sesión');
+					btn.disabled = false;
+					btn.textContent = 'Entrar';
+				}
+			} catch (err) {
+				alert('Error de conexión');
+				btn.disabled = false;
+				btn.textContent = 'Entrar';
+			}
+		});
+
+		function iniciarCuentaRegresiva(btn, segundos) {
+			let restantes = segundos;
+			btn.disabled = true;
+			const interval = setInterval(() => {
+				const min = Math.floor(restantes / 60);
+				const seg = restantes % 60;
+				btn.textContent = `Bloqueado ${min}:${String(seg).padStart(2, '0')}`;
+				restantes--;
+				if (restantes < 0) {
+					clearInterval(interval);
+					btn.disabled = false;
+					btn.textContent = 'Entrar';
+				}
+			}, 1000);
+		}
+
+		// ── Submit REGISTRO (con validación de privacidad) ────────
+		document.getElementById('panel-register').addEventListener('submit', async (e) => {
+			e.preventDefault();
+
+			const chk = document.getElementById('chkPrivacidad');
+			const errDiv = document.getElementById('privacidadError');
+
+			// Validar política de privacidad
+			if (!chk.checked) {
+				errDiv.classList.add('show');
+				chk.closest('.privacy-block').scrollIntoView({behavior: 'smooth', block: 'center'});
+				return;
+			}
+			errDiv.classList.remove('show');
+
+			const btn = document.getElementById('btnRegistrar');
+			btn.disabled = true;
+			btn.textContent = 'Creando cuenta...';
+
+			try {
+				const fd = new FormData(e.target);
+				const resp = await fetch('/api/login/register', {method: 'POST', body: fd});
+				const data = await resp.json();
+				if (resp.ok && data.ok) {
+					window.location.href = data.redirect || '/cargarInicio';
+				} else {
+					alert(data.message || 'No se pudo registrar');
+					btn.disabled = false;
+					btn.textContent = 'Crear cuenta';
+				}
+			} catch (err) {
+				alert('Error de conexión');
+				btn.disabled = false;
+				btn.textContent = 'Crear cuenta';
+			}
+		});
+
+		// Limpiar error al marcar el checkbox
+		document.getElementById('chkPrivacidad').addEventListener('change', function () {
+			if (this.checked) {
+				document.getElementById('privacidadError').classList.remove('show');
+			}
+		});
+
+		// ── Ubigeo ───────────────────────────────────────────────
+		(function () {
+			const depSelect = document.getElementById('departamento');
+			const provSelect = document.getElementById('provincia');
+			const distSelect = document.getElementById('distrito');
+			if (!depSelect || !provSelect || !distSelect) return;
+
+			function setPlaceholder(select, text) {
+				select.innerHTML = '';
+				const opt = document.createElement('option');
+				opt.value = ''; opt.disabled = true; opt.selected = true;
+				opt.textContent = text;
+				select.appendChild(opt);
+			}
+
+			function setOptions(select, items, placeholder, mapFn) {
+				setPlaceholder(select, placeholder);
+				items.forEach(it => {
+					const {value, label} = mapFn(it);
+					const opt = document.createElement('option');
+					opt.value = value; opt.textContent = label;
+					select.appendChild(opt);
+				});
+			}
+
+			async function fetchJson(url) {
+				const resp = await fetch(url, {headers: {'Accept': 'application/json'}});
+				if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+				return resp.json();
+			}
+
+			async function loadDepartamentos() {
+				setPlaceholder(depSelect, 'Cargando departamentos...');
+				depSelect.disabled = true;
+				try {
+					const deps = await fetchJson('/api/ubigeo/public/departamentos');
+					setOptions(depSelect, deps, 'Selecciona un departamento',
+						d => ({value: d.idDepartamento, label: d.nombre || d.nombreDepartamento || '—'}));
+					depSelect.disabled = false;
+				} catch (e) {
+					setPlaceholder(depSelect, 'No se pudo cargar');
+					depSelect.disabled = true;
+				}
+			}
+
+			async function onDepChange() {
+				const depId = depSelect.value;
+				provSelect.disabled = true; distSelect.disabled = true;
+				setPlaceholder(provSelect, 'Cargando provincias...');
+				setPlaceholder(distSelect, 'Selecciona un distrito');
+				if (!depId) {setPlaceholder(provSelect, 'Selecciona una provincia'); return;}
+				try {
+					const provs = await fetchJson(`/api/ubigeo/public/departamentos/${depId}/provincias`);
+					setOptions(provSelect, provs, 'Selecciona una provincia',
+						p => ({value: p.idProvincia, label: p.nombreProvincia || p.nombre || '—'}));
+					provSelect.disabled = false;
+				} catch (e) {setPlaceholder(provSelect, 'No se pudo cargar');}
+			}
+
+			async function onProvChange() {
+				const provId = provSelect.value;
+				distSelect.disabled = true;
+				setPlaceholder(distSelect, 'Cargando distritos...');
+				if (!provId) {setPlaceholder(distSelect, 'Selecciona un distrito'); return;}
+				try {
+					const dists = await fetchJson(`/api/ubigeo/public/provincias/${provId}/distritos`);
+					setOptions(distSelect, dists, 'Selecciona un distrito',
+						d => ({value: d.idDistrito, label: d.nombreDistrito || d.nombre || '—'}));
+					distSelect.disabled = false;
+				} catch (e) {setPlaceholder(distSelect, 'No se pudo cargar');}
+			}
+
+			depSelect.addEventListener('change', onDepChange);
+			provSelect.addEventListener('change', onProvChange);
+
+			setPlaceholder(provSelect, 'Selecciona una provincia');
+			setPlaceholder(distSelect, 'Selecciona un distrito');
+			provSelect.disabled = true; distSelect.disabled = true;
+			loadDepartamentos();
+		})();
+	</script>
+
+	<!-- ══════════════════════════════════════════════════════
+         MODAL — CONSULTAR CUENTA POR DNI
+    ══════════════════════════════════════════════════════ -->
+	<div class="modal-overlay" id="modal-consultar">
+		<div class="modal-box" style="max-width:400px;">
+			<h2 style="display:flex; align-items:center; gap:10px;">
+				<span style="font-size:22px;">🔍</span> Consultar mi cuenta
+			</h2>
+			<p style="font-size:13px; color:rgba(24,44,92,.65); margin:0 0 20px; line-height:1.55;">
+				Ingresa tu número de DNI y verificamos si tienes una cuenta registrada en el sistema de capacitaciones.
+			</p>
+
+			<!-- Input DNI -->
+			<div class="input-group" style="margin-bottom:4px;">
+				<label class="label" for="consultaDni">Número de DNI</label>
+				<input type="text" id="consultaDni" class="input" placeholder="Ej: 12345678" maxlength="8"
+					inputmode="numeric" autocomplete="off"
+					style="text-align:center; font-size:18px; font-weight:700; letter-spacing:3px;" />
+			</div>
+
+			<!-- Resultado -->
+			<div id="consultaResult" hidden
+				style="border-radius:12px; padding:14px 16px; font-size:13px; line-height:1.6; margin-top:14px;">
+			</div>
+
+			<!-- Acciones -->
+			<div style="display:flex; flex-direction:column; gap:8px; margin-top:18px;">
+				<button class="btn" id="btnConsultar" type="button">Consultar</button>
+				<button class="btn-outline" id="btnCerrarConsulta" type="button">Cerrar</button>
+			</div>
+		</div>
+	</div>
+
+	<!-- JS Consultar cuenta -->
+	<script>
+		(function () {
+			const linkConsultar = document.getElementById('linkConsultarCuenta');
+			const modalConsultar = document.getElementById('modal-consultar');
+			const btnCerrar = document.getElementById('btnCerrarConsulta');
+			const btnConsultar = document.getElementById('btnConsultar');
+			const inputDni = document.getElementById('consultaDni');
+			const resultBox = document.getElementById('consultaResult');
+
+			function abrirModal() {
+				inputDni.value = '';
+				resultBox.hidden = true;
+				resultBox.innerHTML = '';
+				modalConsultar.classList.add('open');
+				setTimeout(() => inputDni.focus(), 120);
+			}
+
+			function cerrarModal() {
+				modalConsultar.classList.remove('open');
+			}
+
+			function mostrarResultado(bg, border, color, html) {
+				resultBox.style.background = bg;
+				resultBox.style.border = '1px solid ' + border;
+				resultBox.style.color = color;
+				resultBox.innerHTML = html;
+				resultBox.hidden = false;
+			}
+
+			linkConsultar?.addEventListener('click', abrirModal);
+			btnCerrar?.addEventListener('click', cerrarModal);
+
+			modalConsultar?.addEventListener('click', (e) => {
+				if (e.target === modalConsultar) cerrarModal();
+			});
+
+			document.addEventListener('keydown', (e) => {
+				if (e.key === 'Escape' && modalConsultar?.classList.contains('open')) cerrarModal();
+			});
+
+			inputDni?.addEventListener('input', () => {
+				inputDni.value = inputDni.value.replace(/\D/g, '').slice(0, 8);
+			});
+
+			inputDni?.addEventListener('keydown', (e) => {
+				if (e.key === 'Enter') btnConsultar?.click();
+			});
+
+			btnConsultar?.addEventListener('click', async () => {
+				const dni = inputDni.value.trim();
+
+				if (!/^\d{8}$/.test(dni)) {
+					mostrarResultado('#fef2f2', '#fecaca', '#991b1b',
+						'⚠️ Ingresa un DNI válido de <strong>8 dígitos numéricos</strong>.');
+					inputDni.focus();
+					return;
+				}
+
+				btnConsultar.disabled = true;
+				btnConsultar.textContent = 'Consultando…';
+				resultBox.hidden = true;
+
+				try {
+					const res = await fetch(`/api/login/consultar-cuenta?dni=${encodeURIComponent(dni)}`);
+					const data = await res.json();
+
+					if (!data.tieneRegistro) {
+						// DNI no existe en el sistema
+						mostrarResultado('#fef2f2', '#fecaca', '#7f1d1d',
+							`<strong>❌ Sin registro</strong><br>` +
+							`No encontramos ningún registro con el DNI <strong>${dni}</strong> en nuestro sistema. ` +
+							`Puedes <a style="color:var(--orange);font-weight:600;cursor:pointer;" ` +
+							`onclick="document.getElementById('linkCrearCuenta').click()">crear una cuenta nueva</a>.`);
+
+					} else if (!data.tieneCuenta) {
+						// Persona registrada pero sin cuenta de acceso
+						const saludo = data.nombre ? `, <strong>${data.nombre}</strong>` : '';
+						mostrarResultado('#fffbeb', '#fde68a', '#78350f',
+							`<strong>⚠️ Sin cuenta habilitada</strong><br>` +
+							`Hola${saludo}. Tienes un registro en el sistema pero tu cuenta aún no ha sido activada. ` +
+							`Comunícate con el equipo de capacitaciones para habilitarla.`);
+
+					} else if (!data.cuentaActiva) {
+						// Cuenta inactiva
+						const saludo = data.nombre ? `, <strong>${data.nombre}</strong>` : '';
+						mostrarResultado('#f1f5f9', '#cbd5e1', '#374151',
+							`<strong>🔒 Cuenta desactivada</strong><br>` +
+							`Hola${saludo}. Tu cuenta existe pero está desactivada temporalmente. ` +
+							`Contacta con el equipo de soporte para reactivarla.`);
+
+					} else {
+						// Cuenta activa — listo para ingresar
+						const saludo = data.nombre ? `, <strong>${data.nombre}</strong>` : '';
+						mostrarResultado('#ecfdf5', '#6ee7b7', '#065f46',
+							`<strong>✅ ¡Cuenta disponible!</strong><br>` +
+							`Hola${saludo}. Tu cuenta está lista. Ingresa con tu DNI ` +
+							`<strong>(${dni})</strong> como usuario y contraseña.`);
+					}
+
+				} catch (err) {
+					mostrarResultado('#fef2f2', '#fecaca', '#991b1b',
+						'⚠️ Error de conexión. Inténtalo nuevamente.');
+				} finally {
+					btnConsultar.disabled = false;
+					btnConsultar.textContent = 'Consultar';
+				}
+			});
+		})();
+	</script>
+
+</body>
+
+</html>

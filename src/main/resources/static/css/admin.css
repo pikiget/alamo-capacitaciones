@@ -1,0 +1,2399 @@
+:root {
+	/* Base UI */
+	--bg: #f2f5fb;
+	--surface: #ffffff;
+	--surface-2: #f6f8fc;
+	--text: #111827;
+	--muted: #6b7280;
+	--border: #e6eaf2;
+	--shadow: 0 10px 25px rgba(17, 24, 39, .06);
+
+	--radius: 16px;
+	--radius-sm: 12px;
+
+	/* ✅ Brand (similar a tu header) */
+	--cona-blue: #182C5C;
+	--cona-blue-2: #0f214a;
+	/* más oscuro */
+	--cona-orange: #E94F1C;
+
+	/* ✅ Accents suaves */
+	--primary: #0d6efd;
+	/* bootstrap ok */
+	--brand-soft: rgba(24, 44, 92, .08);
+	--brand-soft-2: rgba(24, 44, 92, .12);
+
+	/* ✅ Sidebar */
+	--sidebar-bg: var(--cona-blue);
+	--sidebar-border: rgba(255, 255, 255, .12);
+	--sidebar-text: rgba(255, 255, 255, .92);
+	--sidebar-muted: rgba(255, 255, 255, .72);
+	--sidebar-hover: rgba(255, 255, 255, .10);
+	--sidebar-active: rgba(255, 255, 255, .16);
+
+	/* ✅ Table header (azul oscuro) */
+	--thead-bg: var(--cona-blue-2);
+	--thead-text: rgba(255, 255, 255, .95);
+	--thead-border: rgba(255, 255, 255, .12);
+
+	/* ✅ Sticky acciones */
+	--actions-bg: rgb(240, 245, 247);
+	--actions-bg-hover: rgb(243, 251, 254);
+	--actions-border: #dfe6f2;
+
+	/* ✅ Orange micro-accent */
+	--accent-orange-soft: rgba(233, 79, 28, .12);
+	--accent-orange: var(--cona-orange);
+}
+
+
+/* =====================
+   BASE ADMIN
+   ===================== */
+.admin-body {
+	background: var(--bg);
+	color: var(--text);
+	font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.admin-head {
+	background: transparent;
+}
+
+.admin-head__icon {
+	width: 44px;
+	height: 44px;
+	border-radius: 14px;
+	background: var(--surface);
+	border: 1px solid var(--border);
+	display: grid;
+	place-items: center;
+	box-shadow: var(--shadow);
+}
+
+.admin-head__icon i {
+	font-size: 20px;
+	color: #334155;
+}
+
+.admin-head__title {
+	font-size: 1.2rem;
+	font-weight: 750;
+	letter-spacing: .2px;
+}
+
+.admin-head__subtitle {
+	color: var(--muted);
+	font-size: .9rem;
+}
+
+/* =====================
+   TABS STICKY
+   ===================== */
+.admin-tabs {
+	top: 0;
+	z-index: 10;
+	padding: .5rem 0;
+	backdrop-filter: blur(6px);
+	background: color-mix(in oklab, var(--bg) 85%, transparent);
+	border-bottom: 1px solid color-mix(in oklab, var(--border) 70%, transparent);
+}
+
+.admin-tabs__pills .nav-link {
+	border-radius: 999px;
+	font-weight: 600;
+	padding: .45rem .9rem;
+}
+
+.admin-tabs__pills .nav-link:not(.active) {
+	background: var(--surface);
+	border: 1px solid var(--border);
+	color: #334155;
+}
+
+.admin-tabs__pills .nav-link.active {
+	box-shadow: 0 8px 18px rgba(13, 110, 253, .18);
+}
+
+/* =====================
+   CARD
+   ===================== */
+.admin-card {
+	border: 2px solid rgba(24, 44, 92, .20);
+	border-radius: var(--radius);
+	box-shadow: var(--shadow);
+	overflow: hidden;
+	background: var(--surface);
+}
+
+
+.admin-card__header {
+	padding: 14px 16px;
+	background: var(--surface);
+	border-bottom: 1px solid var(--border);
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	flex-wrap: wrap;
+}
+
+.admin-card__kicker {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 2px;
+}
+
+.admin-card__title {
+	font-size: 1.1rem;
+	font-weight: 750;
+	letter-spacing: .2px;
+}
+
+.admin-card__head {
+	min-width: 260px;
+}
+
+.admin-card__hint {
+	margin-top: 4px;
+	max-width: 520px;
+}
+
+.admin-card__body {
+	background: var(--surface);
+	padding: 14px;
+}
+
+/* =====================
+   SEARCH + SELECTS
+   ===================== */
+.admin-search {
+	width: min(420px, 100%);
+}
+
+.admin-search .input-group-text {
+	background: var(--surface-2);
+	border-color: var(--border);
+}
+
+.admin-search .form-control {
+	border-color: var(--border);
+}
+
+.admin-select {
+	min-width: 160px;
+	border-color: var(--border);
+}
+
+/* =====================
+   TABLE AREA (GENERIC)
+   ===================== */
+.admin-tablebar {
+	padding: 8px 10px;
+	border: 1px solid var(--border);
+	border-radius: var(--radius-sm);
+	background: var(--surface-2);
+	margin-top: 10px;
+}
+
+.admin-tablewrap {
+	max-height: 62vh;
+	overflow: auto;
+	border-radius: var(--radius-sm);
+	border: 1px solid var(--border);
+	background: var(--surface);
+}
+
+.table {
+	margin-bottom: 0;
+}
+
+.table tbody td {
+	font-size: .9rem;
+	vertical-align: middle;
+}
+
+.table tbody tr:hover {
+	background: #f8fafc;
+}
+
+/* ⚠️ Importante:
+   Quitamos el header azul global para NO afectar otras tablas.
+   El estilo de cabecera se aplica SOLO a registros (.table-registros / #tabla-registros)
+*/
+
+/* =====================
+   BADGES + EMPTY
+   ===================== */
+.badge-estado {
+	padding: .35rem .7rem;
+	border-radius: 999px;
+	font-size: .75rem;
+}
+
+.empty-state {
+	text-align: center;
+	padding: 1.75rem 1rem;
+	color: var(--muted);
+	font-size: .92rem;
+}
+
+/* =========================================================
+   MODAL SEGUIMIENTO (manteniendo lo actual, sin duplicados)
+   ========================================================= */
+.input-icon {
+	position: relative;
+	width: 100%;
+}
+
+.input-icon i {
+	position: absolute;
+	left: 14px;
+	top: 50%;
+	transform: translateY(-50%);
+	font-size: 1rem;
+	color: #6b7280;
+	pointer-events: none;
+}
+
+.input-icon .input-fecha {
+	padding-left: 45px !important;
+	height: 45px;
+	background: #fff;
+	border-radius: 14px;
+	border: 1px solid #d1d5db;
+	font-size: .9rem;
+	transition: .2s ease;
+}
+
+.input-icon .input-fecha:hover {
+	border-color: #9ca3af;
+}
+
+.input-icon .input-fecha:focus {
+	border-color: #2563eb;
+	box-shadow: 0 0 0 2px rgba(37, 99, 235, .35);
+}
+
+.input-icon .input-fecha::placeholder {
+	color: #9ca3af;
+}
+
+.input-icon .input-fecha::-webkit-calendar-picker-indicator {
+	opacity: .4;
+	cursor: pointer;
+	filter: invert(40%);
+}
+
+.input-icon .input-fecha::-webkit-calendar-picker-indicator:hover {
+	opacity: .75;
+}
+
+.modal-seguimiento-dialog {
+	max-width: 920px;
+}
+
+/* una sola definición */
+
+.modal-seguimiento {
+	border: none;
+	border-radius: 20px;
+	overflow: hidden;
+	box-shadow: 0 22px 55px rgba(0, 0, 0, .25);
+	animation: fadeIn .2s ease-out;
+	max-height: 90vh;
+	display: flex;
+	flex-direction: column;
+}
+
+@keyframes fadeIn {
+	from {
+		transform: scale(.97);
+		opacity: 0;
+	}
+
+	to {
+		transform: scale(1);
+		opacity: 1;
+	}
+}
+
+.modal-seguimiento__header {
+	background: #182C5C;
+	color: #fff;
+	padding: 16px 24px;
+	position: sticky;
+	top: 0;
+	z-index: 5;
+}
+
+.modal-seguimiento__header .modal-title {
+	font-weight: 600;
+	display: flex;
+	align-items: center;
+}
+
+.modal-seguimiento__header .btn-close {
+	filter: invert(1);
+	opacity: .85;
+}
+
+.modal-seguimiento__header .btn-close:hover {
+	opacity: 1;
+}
+
+.modal-seguimiento__body {
+	background: #f9fafb;
+	padding: 18px 22px;
+	overflow: auto;
+}
+
+.modal-seguimiento__footer {
+	background: #f9fafb;
+	padding: 16px 24px;
+	border-top: 1px solid rgba(229, 231, 235, .8);
+	position: sticky;
+	bottom: 0;
+	z-index: 5;
+}
+
+/* Inputs del modal: más sobrios, más “sistema” */
+.modal-seguimiento .form-control,
+.modal-seguimiento .form-select {
+	border-radius: 12px;
+	border-color: #d1d5db;
+	padding: 0 14px;
+	background: #fff;
+	transition: .2s;
+	height: 44px;
+	font-size: .9rem;
+}
+
+.modal-seguimiento textarea.form-control {
+	border-radius: 12px;
+	min-height: 92px;
+	padding: 10px 14px;
+	height: auto;
+}
+
+
+.modal-seguimiento textarea.form-control {
+	border-radius: 16px;
+	height: auto;
+	min-height: 80px;
+}
+
+.modal-seguimiento .form-control:hover,
+.modal-seguimiento .form-select:hover {
+	border-color: #9ca3af;
+}
+
+.modal-seguimiento .form-control:focus,
+.modal-seguimiento .form-select:focus {
+	border-color: #2563eb;
+	box-shadow: 0 0 0 2px rgba(37, 99, 235, .35);
+}
+
+.modal-seguimiento .form-label {
+	font-size: .75rem;
+	text-transform: uppercase;
+	color: #6b7280;
+	font-weight: 600;
+	letter-spacing: .06em;
+}
+
+.checks-grid {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 6px 16px;
+	margin-top: 4px;
+}
+
+.check-item {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	cursor: pointer;
+	font-size: .85rem;
+	color: #374151;
+	transition: .2s;
+}
+
+.check-item:hover {
+	color: #111827;
+	transform: translateX(2px);
+}
+
+.check-item input[type="checkbox"] {
+	accent-color: #2563eb;
+	width: 18px;
+	height: 18px;
+}
+
+#btnGuardarSeguimiento {
+	border-radius: 999px;
+	padding-inline: 20px;
+	font-weight: 600;
+	display: inline-flex;
+	align-items: center;
+	gap: .35rem;
+	background: linear-gradient(135deg, rgb(236, 99, 53), rgb(205, 67, 20));
+	border: none;
+	transition: .2s ease;
+}
+
+#btnGuardarSeguimiento:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 8px 18px rgba(0, 0, 0, .2);
+}
+
+#btnGuardarSeguimiento::before {
+	content: none !important;
+}
+
+/* una sola regla */
+
+.seg-section {
+	background: #fff;
+	border: 1px solid rgba(229, 231, 235, .9);
+	border-radius: 16px;
+	padding: 14px 14px;
+	margin-bottom: 12px;
+	box-shadow: 0 12px 28px rgba(17, 24, 39, .06);
+}
+
+.seg-section__head {
+	margin-bottom: 10px;
+}
+
+.seg-section__title {
+	font-weight: 800;
+	color: #111827;
+	display: flex;
+	align-items: center;
+}
+
+.seg-section__sub {
+	color: #6b7280;
+	font-size: .86rem;
+	margin-top: 2px;
+}
+
+.seg-readonly[disabled],
+.modal-seguimiento input[disabled].form-control {
+	background: #f8fafc !important;
+	border-color: #e5e7eb !important;
+	color: #111827;
+	opacity: 1;
+}
+
+.seg-inline {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+}
+
+.seg-inline>* {
+	flex: 1 1 auto;
+}
+
+.seg-inline button {
+	flex: 0 0 auto;
+	white-space: nowrap;
+	border-radius: 12px;
+	height: 45px;
+}
+
+.seg-checks {
+	padding: 10px;
+	border-radius: 14px;
+	border: 1px dashed #e5e7eb;
+	background: #fbfdff;
+}
+
+/* ===== Botón estilo Gmail (rojo) ===== */
+.btn-gmail {
+	background-color: #EA4335;
+	border-color: #EA4335;
+	color: #fff;
+	font-size: .875rem;
+	padding: .375rem .75rem;
+}
+
+.btn-gmail:hover,
+.btn-gmail:focus {
+	background-color: #c5221f;
+	border-color: #c5221f;
+	color: #fff;
+}
+
+.btn-gmail:active {
+	background-color: #b31412;
+	border-color: #b31412;
+	color: #fff;
+}
+
+.btn-sm.btn-gmail {
+	font-size: .8125rem;
+	padding: .25rem .6rem;
+}
+
+/* ===== Panel de comunicaciones (SMS / Correo) ===== */
+.comm-panel {
+	border: 1px solid #e5e7eb;
+	border-radius: 12px;
+	overflow: hidden;
+}
+
+.comm-panel__header {
+	background: #f8fafc;
+	padding: 10px 14px 0;
+	border-bottom: 1px solid #e5e7eb;
+}
+
+.comm-panel__label {
+	display: block;
+	font-size: .72rem;
+	font-weight: 700;
+	color: #9ca3af;
+	text-transform: uppercase;
+	letter-spacing: .06em;
+	margin-bottom: 6px;
+}
+
+.comm-panel__tabs .nav-link {
+	font-size: .83rem;
+	padding: .35rem .9rem;
+	border-radius: 8px 8px 0 0;
+	color: #6b7280;
+	border: 1px solid transparent;
+}
+
+.comm-panel__tabs .nav-link.active {
+	color: #0d6efd;
+	background: #fff;
+	border-color: #e5e7eb #e5e7eb #fff;
+}
+
+.comm-panel__body {
+	padding: 14px;
+	background: #fff;
+}
+
+#seg_eventos .border {
+	border-color: #e5e7eb !important;
+	border-radius: 14px !important;
+	position: relative;
+	padding-left: 16px;
+}
+
+@media (max-width:576px) {
+	.seg-inline {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.seg-inline button {
+		width: 100%;
+	}
+
+	.checks-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* =====================
+   ADMIN SHELL (SIDEBAR)
+   ===================== */
+.admin-shell {
+	min-height: 100vh;
+	display: flex;
+}
+
+.admin-sidebar {
+	width: 270px;
+	flex: 0 0 270px;
+	background: var(--surface);
+	border-right: 1px solid var(--border);
+	padding: 16px;
+	position: sticky;
+	top: 0;
+	height: 100vh;
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.admin-sidebar__brand {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 10px;
+	border: 1px solid var(--border);
+	border-radius: 16px;
+	box-shadow: var(--shadow);
+}
+
+.admin-sidebar__logo {
+	width: 42px;
+	height: 42px;
+	border-radius: 14px;
+	background: linear-gradient(135deg, #0d6efd, #4f46e5);
+	color: #fff;
+	display: grid;
+	place-items: center;
+	font-weight: 800;
+}
+
+.admin-sidebar__title {
+	font-weight: 800;
+	letter-spacing: .2px;
+}
+
+.admin-sidebar__sub {
+	color: var(--muted);
+	font-size: .85rem;
+}
+
+.admin-sidebar__nav {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin-top: 6px;
+	flex: 1;
+	min-height: 0;
+	overflow-y: auto;
+}
+
+.admin-navitem {
+	width: 100%;
+	border: 1px solid transparent;
+	background: transparent;
+	text-align: left;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 10px 12px;
+	border-radius: 14px;
+	color: #334155;
+	font-weight: 650;
+	transition: .15s ease;
+}
+
+.admin-navitem i {
+	font-size: 1.05rem;
+	width: 22px;
+	text-align: center;
+	color: #334155;
+}
+
+.admin-navitem:hover {
+	background: var(--surface-2);
+	border-color: var(--border);
+}
+
+.admin-navitem--active {
+	background: rgba(13, 110, 253, .08);
+	border-color: rgba(13, 110, 253, .20);
+	color: #0b3d91;
+}
+
+.admin-navitem--active i {
+	color: #0b3d91;
+}
+
+.admin-navitem--danger {
+	color: #b42318;
+}
+
+.admin-navitem--danger i {
+	color: #b42318;
+}
+
+.admin-navitem--danger:hover {
+	background: rgba(244, 63, 94, .08);
+	border-color: rgba(244, 63, 94, .18);
+}
+
+.admin-sidebar__divider {
+	height: 1px;
+	background: var(--border);
+	margin: 8px 0;
+}
+
+.admin-sidebar__foot {
+	margin-top: auto;
+	padding: 10px 12px;
+	border-top: 1px dashed var(--border);
+}
+
+.admin-content {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+/* topbar móvil */
+.admin-topbar {
+	position: sticky;
+	top: 0;
+	z-index: 20;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	padding: 10px 12px;
+	background: color-mix(in oklab, var(--bg) 85%, transparent);
+	backdrop-filter: blur(8px);
+	border-bottom: 1px solid color-mix(in oklab, var(--border) 70%, transparent);
+}
+
+.admin-topbar__brand {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-width: 0;
+}
+
+.admin-topbar__logo {
+	width: 34px;
+	height: 34px;
+	border-radius: 12px;
+	background: linear-gradient(135deg, #0d6efd, #4f46e5);
+	color: #fff;
+	display: grid;
+	place-items: center;
+	font-weight: 800;
+	flex: 0 0 auto;
+}
+
+.admin-topbar__text {
+	min-width: 0;
+}
+
+.admin-topbar__title {
+	font-weight: 800;
+	line-height: 1.05;
+}
+
+.admin-topbar__sub {
+	color: var(--muted);
+	font-size: .82rem;
+}
+
+.admin-offcanvas .offcanvas-header {
+	border-bottom: 1px solid var(--border);
+}
+
+.admin-offcanvas .offcanvas-body {
+	padding: 12px;
+}
+
+/* =========================================================
+   REGISTROS / SEGUIMIENTO (toolbar + chips + tabla)
+   ========================================================= */
+
+/* Deja compatibilidad por si el markup trae admin-usersbar__* */
+.admin-usersbar__search {
+	width: 100%;
+}
+
+/* no rompe */
+.admin-usersbar__refresh {
+	flex: 0 0 auto;
+}
+
+.admin-usersbar__loader {
+	flex: 0 0 auto;
+}
+
+/* Header: 2 columnas en desktop */
+@media (min-width: 992px) {
+	.admin-card__header {
+		display: grid;
+		grid-template-columns: 1fr minmax(420px, 640px);
+		align-items: start;
+		gap: 16px;
+		flex-wrap: unset;
+	}
+
+	.admin-card__head {
+		min-width: 0;
+	}
+
+	.admin-toolbar {
+		width: 100%;
+		justify-self: end;
+	}
+}
+
+/* Toolbar */
+.admin-toolbar {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	width: min(640px, 100%);
+}
+
+.admin-toolbar__row {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	width: 100%;
+	justify-content: flex-end;
+}
+
+.admin-toolbar__row--search {
+	max-width: 560px;
+	/* ✅ mismo ancho que filtros */
+	margin-left: auto;
+	/* pegado a la derecha */
+	display: grid;
+	grid-template-columns: 1fr auto auto auto;
+	gap: 10px;
+	align-items: center;
+}
+
+.admin-toolbar__row--search .admin-search {
+	width: 100%;
+	max-width: none;
+	/* ✅ ahora manda la grilla */
+}
+
+/* Chips (scroll) - fuerza no-wrap aunque el HTML traiga flex-wrap */
+.admin-toolbar__row--chips {
+	margin-top: 2px;
+}
+
+#regActiveChips {
+	display: flex !important;
+	flex-wrap: nowrap !important;
+	gap: 8px;
+	overflow-x: auto;
+	overflow-y: hidden;
+	padding: 4px 2px;
+	max-width: 560px;
+	align-items: center;
+	max-height: 40px;
+	scrollbar-width: thin;
+	-webkit-mask-image: linear-gradient(to right, black 92%, transparent);
+	mask-image: linear-gradient(to right, black 92%, transparent);
+}
+
+#regActiveChips:empty {
+	display: none !important;
+}
+
+#regActiveChips::-webkit-scrollbar {
+	height: 8px;
+}
+
+#regActiveChips::-webkit-scrollbar-thumb {
+	background: rgba(17, 24, 39, .18);
+	border-radius: 999px;
+}
+
+#regActiveChips .chip {
+	flex: 0 0 auto;
+	white-space: nowrap;
+	background: var(--surface);
+	border: 1px solid var(--border);
+	box-shadow: 0 6px 14px rgba(0, 0, 0, .05);
+	padding: .28rem .6rem;
+	border-radius: 999px;
+	font-size: .78rem;
+}
+
+#regActiveChips .chip button {
+	border: 0;
+	background: transparent;
+	margin-left: 6px;
+	line-height: 1;
+	cursor: pointer;
+	opacity: .75;
+}
+
+#regActiveChips .chip button:hover {
+	opacity: 1;
+}
+
+/* Filtros principales (4) en 2x2 */
+.admin-toolbar__row--filters {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 10px;
+	max-width: 560px;
+	margin-left: auto;
+}
+
+.admin-toolbar__row--filters .admin-select {
+	width: 100%;
+	min-width: 0;
+}
+
+/* Responsive */
+@media (max-width:576px) {
+	.admin-toolbar__row--filters {
+		grid-template-columns: 1fr;
+		max-width: none;
+	}
+
+	.admin-toolbar__row--search {
+		flex-wrap: wrap;
+		justify-content: stretch;
+	}
+
+	.admin-toolbar__row--search .admin-search {
+		max-width: none;
+	}
+
+	#regActiveChips {
+		max-width: none;
+	}
+}
+
+/* Tabla registros: cabecera y alineación por columnas */
+.admin-tablewrap--registros {
+	max-height: 62vh;
+	overflow: auto;
+	border-radius: var(--radius-sm);
+	border: 1px solid var(--border);
+	background: var(--surface);
+}
+
+/* Cabecera: SOLO registros */
+.table-registros thead th,
+#tabla-registros thead th {
+	position: sticky;
+	top: 0;
+	z-index: 2;
+	background: var(--cona-blue);
+	color: var(--thead-text);
+	border-bottom: 1px solid var(--thead-border);
+	border-top: 0;
+	font-weight: 800;
+	font-size: .78rem;
+	text-transform: uppercase;
+	letter-spacing: .06em;
+	box-shadow: 0 1px 0 rgba(0, 0, 0, .10);
+}
+
+/* separadores suaves en header */
+.table-registros thead th+th {
+	border-left: 1px solid rgba(255, 255, 255, .06);
+}
+
+
+/* Celdas */
+.table-registros tbody td,
+#tabla-registros tbody td {
+	font-size: .9rem;
+	vertical-align: middle;
+	border-top: 1px solid rgba(229, 231, 235, .7);
+}
+
+.table-registros tbody tr:hover {
+	background: #f8fafc;
+}
+
+/* ✅ SOLO celdas (TD) alineadas por columnas (headers ya quedan centrados globalmente) */
+.table-registros td:nth-child(5),
+.table-registros td:nth-child(9),
+.table-registros td:nth-child(10) {
+	text-align: left;
+}
+
+.table-registros td:nth-child(1),
+.table-registros td:nth-child(2),
+.table-registros td:nth-child(3),
+.table-registros td:nth-child(4),
+.table-registros td:nth-child(6),
+.table-registros td:nth-child(7),
+.table-registros td:nth-child(8),
+.table-registros td:nth-child(11),
+.table-registros td:nth-child(12) {
+	text-align: center;
+}
+
+/* Headers centrados en todas las tablas (solo TH) */
+.table thead th {
+	text-align: center;
+}
+
+
+/* DNI tabular */
+.table-registros td:nth-child(3) {
+	font-variant-numeric: tabular-nums;
+}
+
+/* Acciones compactas */
+.btn-seguimiento,
+.btn-docs {
+	width: 44px;
+	height: 34px;
+	padding: 0;
+	border-radius: 12px;
+	display: inline-grid;
+	place-items: center;
+}
+
+.btn-seguimiento span,
+.btn-docs span {
+	display: none;
+}
+
+/* Semáforo suave */
+.row-semaforo-rojo {
+	background: rgba(220, 53, 69, .06);
+}
+
+.row-semaforo-amarillo {
+	background: rgba(255, 193, 7, .07);
+}
+
+.row-semaforo-verde {
+	background: rgba(25, 135, 84, .06);
+}
+
+/* Empty */
+#emptyState {
+	text-align: center;
+	padding: 1.75rem 1rem;
+	color: var(--muted);
+	font-size: .92rem;
+}
+
+
+/* ✅ Columna acciones sticky (SIEMPRE sólida + color propio) */
+.table-registros th:last-child,
+.table-registros td:last-child {
+	position: sticky;
+	right: 0;
+	z-index: 5;
+	/* un poco más alto que el row */
+	background: var(--actions-bg) !important;
+	border-left: 1px solid var(--actions-border);
+}
+
+/* ✅ el header de acciones también con color */
+.table-registros thead th:last-child {
+	background: var(--actions-bg) !important;
+	z-index: 6;
+}
+
+/* ✅ hover consistente */
+.table-registros tbody tr:hover td:last-child {
+	background: var(--actions-bg-hover) !important;
+}
+
+.table-registros thead th:last-child {
+	background: var(--surface);
+	z-index: 4;
+}
+
+/* ✅ Anchos mínimos para evitar quiebres feos (solo registros)*/
+
+#tabla-registros :is(th, td):nth-child(1) {
+	min-width: 35px;
+}
+
+/* # */
+#tabla-registros :is(th, td):nth-child(2) {
+	min-width: 35px;
+}
+
+/* DNI */
+#tabla-registros :is(th, td):nth-child(3) {
+	min-width: 110px;
+}
+
+/* Telefono */
+#tabla-registros :is(th, td):nth-child(4) {
+	min-width: 110px;
+}
+
+/* Correo */
+#tabla-registros :is(th, td):nth-child(5) {
+	min-width: 110px;
+}
+
+/* Aportante */
+#tabla-registros :is(th, td):nth-child(6) {
+	min-width: 110px;
+}
+
+/* Docs */
+#tabla-registros :is(th, td):nth-child(7) {
+	min-width: 120px;
+}
+
+/* Estado */
+#tabla-registros :is(th, td):nth-child(8) {
+	min-width: 110px;
+}
+
+/* Curso */
+#tabla-registros :is(th, td):nth-child(9) {
+	min-width: 150px;
+}
+
+/* Campaña */
+#tabla-registros :is(th, td):nth-child(10) {
+	min-width: 140px;
+}
+
+/* Fecha */
+#tabla-registros :is(th, td):nth-child(11) {
+	min-width: 150px;
+}
+
+/* Etapa */
+#tabla-registros :is(th, td):nth-child(12) {
+	min-width: 70px;
+}
+
+/* Acciones */
+
+/* ✅ Barra paginación compacta y abajo */
+.admin-tablebar--bottom {
+	margin-top: 10px;
+	margin-bottom: 0;
+	padding: 6px 8px;
+}
+
+/* Compacta los botones de paginación */
+#paginacion .page-link {
+	padding: .25rem .5rem;
+	border-radius: 10px;
+}
+
+#paginacion .page-item {
+	margin: 0 2px;
+}
+
+/* ✅ Acciones centradas (columna sticky incluida) */
+#tabla-registros td:last-child {
+	text-align: center !important;
+}
+
+#tabla-registros td:last-child .btn {
+	margin-inline: auto;
+	display: inline-grid;
+	/* ya calza con tu estilo */
+}
+
+/* =========================
+   ✅ ACCIONES STICKY (con semáforo suave, nunca transparente)
+   ========================= */
+
+/* Base */
+.table-registros th:last-child,
+.table-registros td:last-child {
+	position: sticky;
+	right: 0;
+	z-index: 5;
+	background: var(--actions-bg);
+	border-left: 1px solid var(--actions-border);
+}
+
+/* Header */
+.table-registros thead th:last-child {
+	background: var(--actions-bg);
+	z-index: 6;
+}
+
+/* ✅ Semáforo: overlay arriba del fondo base (SOLIDO) */
+.row-semaforo-rojo td:last-child {
+	background: linear-gradient(rgba(220, 53, 69, .17), rgba(220, 53, 69, .17)), var(--actions-bg) !important;
+}
+
+.row-semaforo-amarillo td:last-child {
+	background: linear-gradient(rgba(255, 193, 7, .18), rgba(255, 193, 7, .18)), var(--actions-bg) !important;
+}
+
+.row-semaforo-verde td:last-child {
+	background: linear-gradient(rgba(25, 135, 84, .17), rgba(25, 135, 84, .17)), var(--actions-bg) !important;
+}
+
+/* Hover: un poquito más marcado */
+.table-registros tbody tr:hover td:last-child {
+	background: linear-gradient(rgba(59, 130, 246, .05), rgba(59, 130, 246, .05)), var(--actions-bg-hover) !important;
+}
+
+/* Hover + semáforo (se combinan, no se pierden) */
+.table-registros tbody tr.row-semaforo-rojo:hover td:last-child {
+	background: linear-gradient(rgba(220, 53, 69, .21), rgba(220, 53, 69, .21)), var(--actions-bg-hover) !important;
+}
+
+.table-registros tbody tr.row-semaforo-amarillo:hover td:last-child {
+	background: linear-gradient(rgba(255, 193, 7, .22), rgba(255, 193, 7, .22)), var(--actions-bg-hover) !important;
+}
+
+.table-registros tbody tr.row-semaforo-verde:hover td:last-child {
+	background: linear-gradient(rgba(25, 135, 84, .21), rgba(25, 135, 84, .21)), var(--actions-bg-hover) !important;
+}
+
+
+/* =====================
+   SIDEBAR AZUL (DESKTOP)
+   ===================== */
+.admin-sidebar {
+	background: var(--sidebar-bg);
+	border-right: 1px solid rgba(0, 0, 0, .06);
+	/* sutil */
+}
+
+.admin-sidebar__brand {
+	background: rgba(255, 255, 255, .06);
+	border: 1px solid var(--sidebar-border);
+	box-shadow: 0 14px 28px rgba(0, 0, 0, .18);
+}
+
+.admin-sidebar__title {
+	color: #fff;
+}
+
+.admin-sidebar__sub {
+	color: var(--sidebar-muted);
+}
+
+.admin-sidebar__logo {
+	background: rgba(255, 255, 255, .14);
+	/* como tu header */
+	border: 1px solid rgba(255, 255, 255, .18);
+	box-shadow: 0 10px 22px rgba(0, 0, 0, .25);
+}
+
+/* Items */
+.admin-navitem {
+	color: var(--sidebar-text);
+}
+
+.admin-navitem i {
+	color: var(--sidebar-text);
+}
+
+.admin-navitem:hover {
+	background: var(--sidebar-hover);
+	border-color: var(--sidebar-border);
+}
+
+/* Activo */
+.admin-navitem--active {
+	background: var(--sidebar-active);
+	border-color: rgba(255, 255, 255, .28);
+	color: #fff;
+}
+
+.admin-navitem--active i {
+	color: #fff;
+}
+
+/* Divider + footer */
+.admin-sidebar__divider {
+	background: rgba(255, 255, 255, .14);
+}
+
+.admin-sidebar__foot {
+	border-top: 1px dashed rgba(255, 255, 255, .18);
+}
+
+.admin-sidebar__foot .text-muted,
+.admin-sidebar__foot {
+	color: var(--sidebar-muted) !important;
+}
+
+/* Danger en sidebar (sin rojo exagerado) */
+.admin-navitem--danger {
+	color: #ffd1d1;
+}
+
+.admin-navitem--danger i {
+	color: #ffd1d1;
+}
+
+.admin-navitem--danger:hover {
+	background: rgba(233, 79, 28, .16);
+	/* ✅ toque naranja */
+	border-color: rgba(233, 79, 28, .30);
+}
+
+
+/* =====================
+   OFFCANVAS FILTROS AVANZADOS
+   ===================== */
+
+#offcanvasRegFiltros {
+	--bs-offcanvas-bg: var(--surface);
+}
+
+/* Header azul CONA */
+#offcanvasRegFiltros .offcanvas-header {
+	background: linear-gradient(135deg,
+			var(--cona-blue),
+			var(--cona-blue-2));
+	color: #fff;
+	border-bottom: 0;
+}
+
+#offcanvasRegFiltros .offcanvas-title {
+	font-weight: 800;
+	letter-spacing: .2px;
+}
+
+#offcanvasRegFiltros .btn-close {
+	filter: invert(1);
+	opacity: .85;
+}
+
+/* Body */
+#offcanvasRegFiltros .offcanvas-body {
+	background: linear-gradient(180deg,
+			var(--surface) 0%,
+			var(--surface-2) 100%);
+}
+
+/* Accordion personalizado */
+#offcanvasRegFiltros .accordion-item {
+	border: 1px solid var(--border);
+	border-radius: 14px;
+	overflow: hidden;
+	margin-bottom: 10px;
+	background: #fff;
+}
+
+#offcanvasRegFiltros .accordion-button {
+	font-weight: 700;
+	font-size: .9rem;
+	color: var(--cona-blue-2);
+	background: #fff;
+}
+
+#offcanvasRegFiltros .accordion-button:not(.collapsed) {
+	background: var(--brand-soft);
+	color: var(--cona-blue);
+	box-shadow: none;
+}
+
+#offcanvasRegFiltros .accordion-button::after {
+	filter: saturate(0) brightness(.6);
+}
+
+#offcanvasRegFiltros .accordion-body {
+	background: #fff;
+}
+
+/* Labels más “sistema” */
+#offcanvasRegFiltros .form-label {
+	font-size: .72rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: .05em;
+}
+
+/* CTA aplicar */
+#btnRegApply {
+	background: linear-gradient(135deg, var(--cona-orange), #ff7849);
+	border: none;
+	font-weight: 800;
+	border-radius: 999px;
+	box-shadow: 0 10px 24px rgba(233, 79, 28, .35);
+}
+
+#btnRegApply:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 14px 32px rgba(233, 79, 28, .45);
+}
+
+/* Limpiar */
+#btnRegClear2 {
+	border-radius: 999px;
+	font-weight: 700;
+}
+
+/* =====================
+   PAGINACIÓN PERSONALIZADA
+   ===================== */
+
+.admin-tablebar {
+	background: linear-gradient(180deg,
+			var(--brand-soft),
+			var(--surface-2));
+	border: 1px solid color-mix(in oklab, var(--border) 70%, var(--cona-blue) 30%);
+	border-radius: var(--radius-sm);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6);
+}
+
+/* Botones */
+#paginacion .page-link {
+	border-radius: 10px;
+	font-weight: 700;
+	color: var(--cona-blue);
+	border-color: var(--border);
+}
+
+/* Activo */
+#paginacion .page-item.active .page-link {
+	background: var(--cona-blue);
+	border-color: var(--cona-blue);
+	color: #fff;
+	box-shadow: 0 6px 14px rgba(24, 44, 92, .35);
+}
+
+/* Hover */
+#paginacion .page-link:hover {
+	background: var(--accent-orange-soft);
+	color: var(--accent-orange);
+}
+
+/* =====================
+   CHIPS ACTIVOS (REGISTROS)
+   ===================== */
+
+#regActiveChips .chip {
+	background: linear-gradient(180deg,
+			#fff,
+			var(--surface-2));
+	border: 1px solid color-mix(in oklab, var(--border) 70%, var(--cona-blue) 30%);
+	box-shadow: 0 8px 18px rgba(17, 24, 39, .08);
+	font-weight: 700;
+	color: #1f2937;
+}
+
+/* X de cerrar */
+#regActiveChips .chip button {
+	color: var(--cona-blue);
+}
+
+#regActiveChips .chip button:hover {
+	color: var(--accent-orange);
+}
+
+#offcanvasRegFiltros::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 0;
+	bottom: 0;
+	width: 2px;
+}
+
+/* =========================================================
+   HEADER SUPERIOR (Registros): look “módulo”
+   ========================================================= */
+
+.admin-card__header--registros {
+	position: relative;
+	padding: 16px 16px 14px;
+	background:
+		radial-gradient(1200px 220px at 10% -20%, rgba(24, 44, 92, .10), transparent 60%),
+		linear-gradient(180deg, #ffffff 0%, var(--surface-2) 100%);
+	border-bottom: 1px solid color-mix(in oklab, var(--border) 70%, var(--cona-blue) 30%);
+}
+
+/* Barra-acento superior (súper “producto”) */
+.admin-card__header--registros::before {
+	content: "";
+	position: absolute;
+	inset: 0 0 auto 0;
+	height: 3px;
+}
+
+/* Título más “marca” */
+.admin-card__header--registros .admin-card__title {
+	font-size: 1.15rem;
+	font-weight: 900;
+	color: var(--cona-blue-2);
+	letter-spacing: .2px;
+}
+
+/* Hint más agradable */
+.admin-card__header--registros .admin-card__hint {
+	color: color-mix(in oklab, var(--muted) 85%, var(--cona-blue) 15%) !important;
+}
+
+/* “Cajita” para el bloque derecho (toolbar) */
+.admin-card__header--registros .admin-toolbar {
+	background: rgba(255, 255, 255, .7);
+	border-radius: 14px;
+	padding: 10px;
+	box-shadow: 0 10px 22px rgba(17, 24, 39, .06);
+}
+
+/* Search row: botones con estilo consistente */
+.admin-card__header--registros .admin-toolbar__row--search .btn {
+	border-radius: 12px;
+}
+
+/* input-group del search más “premium” */
+.admin-card__header--registros .admin-search .input-group-text {
+	background: rgba(24, 44, 92, .06);
+	border-color: color-mix(in oklab, var(--border) 70%, var(--cona-blue) 30%);
+}
+
+.admin-card__header--registros .admin-search .form-control {
+	border-color: color-mix(in oklab, var(--border) 70%, var(--cona-blue) 30%);
+}
+
+/* Filtros principales: “pill controls” */
+.admin-card__header--registros .admin-toolbar__row--filters .form-select {
+	border-radius: 12px;
+	border-color: color-mix(in oklab, var(--border) 70%, var(--cona-blue) 30%);
+	background-color: rgba(255, 255, 255, .9);
+}
+
+.admin-card__header--registros .admin-toolbar__row--filters .form-select:focus {
+	border-color: color-mix(in oklab, var(--cona-blue) 65%, #fff 35%);
+	box-shadow: 0 0 0 2px rgba(24, 44, 92, .18);
+}
+
+/* Chips: separador visual */
+.admin-card__header--registros .admin-toolbar__row--chips {
+	margin-top: 6px;
+	padding-top: 6px;
+	border-top: 1px dashed color-mix(in oklab, var(--border) 70%, var(--cona-blue) 30%);
+}
+
+/* =========================
+   HEADER “RESUMEN” DEL MODAL
+   ========================= */
+.seg-head {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 12px;
+	width: 100%;
+}
+
+.seg-head__title {
+	display: flex;
+	align-items: center;
+	font-weight: 900;
+	letter-spacing: .2px;
+}
+
+.seg-head__meta {
+	display: flex;
+	gap: 8px;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+}
+
+.seg-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: .28rem .6rem;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, .14);
+	border: 1px solid rgba(255, 255, 255, .20);
+	color: #fff;
+	font-size: .78rem;
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+.seg-pill--soft {
+	background: rgba(0, 0, 0, .12);
+}
+
+/* Link discreto */
+.seg-link {
+	color: rgba(24, 44, 92, .95);
+	font-weight: 700;
+	text-decoration: none;
+	padding: 0;
+}
+
+.seg-link:hover {
+	color: var(--cona-orange);
+}
+
+/* Paneles internos (docs, historial) */
+.seg-panel {
+	background: linear-gradient(180deg, #fff, var(--surface-2));
+	border: 1px solid color-mix(in oklab, var(--border) 70%, var(--cona-blue) 30%);
+	border-radius: 14px;
+	padding: 10px;
+}
+
+/* Secciones: un poquito más compactas */
+.seg-section {
+	padding: 12px 12px;
+	margin-bottom: 10px;
+}
+
+.seg-section__title {
+	font-size: .95rem;
+}
+
+/* Pills en móvil: que no reviente */
+@media (max-width:576px) {
+	.seg-head {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.seg-head__meta {
+		justify-content: flex-start;
+	}
+}
+
+/* =========================================================
+   ✅ PANEL DOCUMENTOS (modal + seguimiento integrado)
+   Limpio, ordenado, acciones diferenciadas sin recargar
+   ========================================================= */
+
+/* --- Contenedor general que ya usas (seguimiento integrado) --- */
+.seg-panel {
+	background: linear-gradient(180deg, #fff, var(--surface-2));
+	border: 1px solid color-mix(in oklab, var(--border) 70%, var(--cona-blue) 30%);
+	border-radius: 14px;
+	padding: 12px;
+}
+
+/* --- Bloque uploader (tu HTML: .border.rounded.p-3.mb-3) --- */
+#modalDocsAdminBody .border.rounded,
+#modalDocsUsuarioAdminBody .border.rounded,
+#segDocsBody .border.rounded {
+	border: 1px solid color-mix(in oklab, var(--border) 70%, var(--cona-blue) 30%) !important;
+	border-radius: 14px !important;
+	background: linear-gradient(180deg, #fff, var(--surface-2));
+	box-shadow: 0 10px 22px rgba(17, 24, 39, .06);
+}
+
+#modalDocsAdminBody .border.rounded strong,
+#modalDocsUsuarioAdminBody .border.rounded strong,
+#segDocsBody .border.rounded strong {
+	color: var(--cona-blue-2);
+}
+
+/* Botón subir: un toque más “acción principal”, sin exagerar */
+#modalDocsAdminBody #reg_btnSubirDoc,
+#modalDocsUsuarioAdminBody #usr_btnSubirDoc,
+#segDocsBody #seg_btnSubirDoc {
+	border-radius: 12px;
+	font-weight: 800;
+	border: none;
+	background: linear-gradient(135deg, var(--cona-blue), #1f4aa8);
+	box-shadow: 0 10px 20px rgba(24, 44, 92, .18);
+}
+
+#modalDocsAdminBody #reg_btnSubirDoc:hover,
+#modalDocsUsuarioAdminBody #usr_btnSubirDoc:hover,
+#segDocsBody #seg_btnSubirDoc:hover {
+	transform: translateY(-1px);
+	box-shadow: 0 14px 26px rgba(24, 44, 92, .22);
+}
+
+/* --- Filtros: compactos, alineados, “toolbar” suave --- */
+.docs-filters {
+	display: flex;
+	gap: 10px;
+	flex-wrap: wrap;
+	align-items: end;
+	margin-bottom: 10px;
+	padding: 10px;
+	border-radius: 14px;
+	border: 1px solid color-mix(in oklab, var(--border) 70%, var(--cona-blue) 30%);
+	background: rgba(255, 255, 255, .7);
+	box-shadow: 0 10px 22px rgba(17, 24, 39, .05);
+}
+
+.docs-filters .form-label {
+	font-size: .72rem;
+	font-weight: 800;
+	text-transform: uppercase;
+	letter-spacing: .05em;
+	color: color-mix(in oklab, var(--muted) 85%, var(--cona-blue) 15%);
+}
+
+.docs-filters .form-control,
+.docs-filters .form-select {
+	border-radius: 12px;
+	border-color: color-mix(in oklab, var(--border) 70%, var(--cona-blue) 30%);
+	background: rgba(255, 255, 255, .92);
+	height: 38px;
+	font-size: .86rem;
+}
+
+.docs-filters .form-control:focus,
+.docs-filters .form-select:focus {
+	border-color: color-mix(in oklab, var(--cona-blue) 65%, #fff 35%);
+	box-shadow: 0 0 0 2px rgba(24, 44, 92, .16);
+}
+
+/* botón limpiar: neutro */
+.docs-filters .btn {
+	border-radius: 12px;
+	font-weight: 800;
+}
+
+/* --- Lista: scroll limpio, borde suave --- */
+.docs-list {
+	max-height: 420px;
+	overflow: auto;
+	padding: 10px;
+	border-radius: 14px;
+	border: 1px solid color-mix(in oklab, var(--border) 70%, var(--cona-blue) 30%);
+	background: #fff;
+}
+
+.docs-list::-webkit-scrollbar {
+	width: 10px;
+}
+
+.docs-list::-webkit-scrollbar-thumb {
+	background: rgba(17, 24, 39, .14);
+	border-radius: 999px;
+	border: 2px solid #fff;
+}
+
+/* --- Cada documento: tarjeta compacta --- */
+.docs-list .doc-row {
+	border-bottom: 1px solid rgba(229, 231, 235, .85);
+	padding: 12px;
+	background: #fff;
+	transition: .15s ease;
+}
+
+.docs-list .doc-row:last-child {
+	border-bottom: none;
+}
+
+.docs-list .doc-row:hover {
+	background: linear-gradient(180deg, rgba(24, 44, 92, .04), rgba(233, 79, 28, .03));
+}
+
+/* Tipografía: título y meta (archivo/fecha) */
+.docs-list .doc-row strong {
+	color: var(--cona-blue-2);
+	letter-spacing: .1px;
+}
+
+.docs-list .doc-row small.text-muted {
+	display: inline-block;
+	margin-top: 2px;
+	font-size: .82rem;
+}
+
+/* Observación: más discreta */
+.docs-list .doc-row .text-muted small {
+	font-size: .80rem;
+}
+
+/* --- Columna de acciones (Ver / Descargar) más ordenada --- */
+.docs-list .doc-row>.d-flex>.d-flex.flex-column {
+	min-width: 132px;
+}
+
+.docs-list .doc-row .btn {
+	border-radius: 12px;
+	font-weight: 800;
+	font-size: .82rem;
+	padding: .38rem .65rem;
+}
+
+/* Botón VER: neutro elegante */
+.docs-list .doc-row .btn-ver-doc,
+.docs-list .doc-row .btn-outline-secondary {
+	border-color: rgba(24, 44, 92, .22);
+	color: var(--cona-blue-2);
+}
+
+.docs-list .doc-row .btn-ver-doc:hover,
+.docs-list .doc-row .btn-outline-secondary:hover {
+	background: rgba(24, 44, 92, .08);
+	border-color: rgba(24, 44, 92, .28);
+}
+
+/* Botón DESCARGAR: que se note “acción” sin ser chillón */
+.docs-list .doc-row a.btn-outline-primary {
+	border-color: rgba(233, 79, 28, .35);
+	color: #b73a14;
+}
+
+.docs-list .doc-row a.btn-outline-primary:hover {
+	background: rgba(233, 79, 28, .10);
+	border-color: rgba(233, 79, 28, .45);
+	color: #9a2f10;
+}
+
+/* --- Bloque especial: acciones boleta (Aprobar/Rechazar/Datos) --- */
+.docs-list .doc-row .btn-aprobar-boleta {
+	border: none;
+	border-radius: 12px;
+	font-weight: 900;
+	background: linear-gradient(135deg, #16a34a, #22c55e);
+	box-shadow: 0 10px 18px rgba(22, 163, 74, .18);
+}
+
+.docs-list .doc-row .btn-aprobar-boleta:hover {
+	transform: translateY(-1px);
+	box-shadow: 0 14px 24px rgba(22, 163, 74, .22);
+}
+
+.docs-list .doc-row .btn-rechazar-boleta {
+	border: none;
+	border-radius: 12px;
+	font-weight: 900;
+	background: linear-gradient(135deg, #dc2626, #ef4444);
+	box-shadow: 0 10px 18px rgba(220, 38, 38, .18);
+}
+
+.docs-list .doc-row .btn-rechazar-boleta:hover {
+	transform: translateY(-1px);
+	box-shadow: 0 14px 24px rgba(220, 38, 38, .22);
+}
+
+/* Datos boleta: “acción secundaria” con borde azul */
+.docs-list .doc-row .btn-boleta-dato {
+	border-radius: 12px;
+	font-weight: 900;
+	border-color: rgba(24, 44, 92, .22);
+	color: var(--cona-blue-2);
+}
+
+.docs-list .doc-row .btn-boleta-dato:hover {
+	background: rgba(24, 44, 92, .08);
+	border-color: rgba(24, 44, 92, .28);
+}
+
+/* --- Responsive: acciones en fila si falta espacio --- */
+@media (max-width: 576px) {
+	.docs-list .doc-row>.d-flex {
+		flex-direction: column;
+		gap: 10px;
+	}
+
+	.docs-list .doc-row>.d-flex>.d-flex.flex-column {
+		flex-direction: row !important;
+		width: 100%;
+		gap: 10px;
+	}
+
+	.docs-list .doc-row>.d-flex>.d-flex.flex-column .btn,
+	.docs-list .doc-row>.d-flex>.d-flex.flex-column a.btn {
+		flex: 1 1 auto;
+		width: 100%;
+	}
+}
+
+/* ===== FIX: uploader Docs alineado dentro del modal seguimiento ===== */
+#segDocsBody .form-select-sm,
+#segDocsBody .form-control-sm,
+#modalDocsAdminBody .form-select-sm,
+#modalDocsAdminBody .form-control-sm,
+#modalDocsUsuarioAdminBody .form-select-sm,
+#modalDocsUsuarioAdminBody .form-control-sm {
+	height: 38px !important;
+	padding: .25rem .5rem !important;
+	font-size: .86rem !important;
+	border-radius: 12px !important;
+}
+
+/* El file input necesita trato especial */
+#segDocsBody input[type="file"].form-control-sm,
+#modalDocsAdminBody input[type="file"].form-control-sm,
+#modalDocsUsuarioAdminBody input[type="file"].form-control-sm {
+	line-height: 2 !important;
+}
+
+/* =========================================================
+   MODAL USUARIO (encima del seguimiento) - look propio
+   ========================================================= */
+
+/* Tamaño */
+.modal-usuario-dialog {
+	max-width: 860px;
+	/* un poco menor que seguimiento para diferenciar */
+}
+
+/* Contenedor */
+.modal-usuario {
+	border: none;
+	border-radius: 22px;
+	overflow: hidden;
+	box-shadow: 0 26px 70px rgba(0, 0, 0, .35);
+	background:
+		radial-gradient(900px 240px at 15% -10%, rgba(233, 79, 28, .18), transparent 60%),
+		radial-gradient(900px 240px at 85% -10%, rgba(24, 44, 92, .22), transparent 60%),
+		#ffffff;
+	max-height: 92vh;
+	display: flex;
+	flex-direction: column;
+	transform: translateZ(0);
+}
+
+/* Header distinto del seguimiento */
+.modal-usuario__header {
+	position: sticky;
+	top: 0;
+	z-index: 5;
+	padding: 16px 22px;
+	color: #fff;
+	background: linear-gradient(135deg, var(--cona-blue), var(--cona-blue-2));
+}
+
+/* Barra acento naranja para sello propio */
+.modal-usuario__header::after {
+	content: "";
+	display: block;
+	height: 3px;
+	margin: 12px -22px -16px;
+	background: linear-gradient(90deg, var(--cona-orange), rgba(233, 79, 28, .25));
+}
+
+.modal-usuario__header .modal-title {
+	font-weight: 900;
+	letter-spacing: .2px;
+	display: flex;
+	align-items: center;
+}
+
+.modal-usuario__header .btn-close {
+	filter: invert(1);
+	opacity: .9;
+}
+
+.modal-usuario__header .btn-close:hover {
+	opacity: 1;
+}
+
+/* Body: fondo diferente al seguimiento */
+.modal-usuario__body {
+	padding: 16px 18px;
+	overflow: auto;
+	background: linear-gradient(180deg, rgba(246, 248, 252, .92), #ffffff);
+}
+
+/* Footer */
+.modal-usuario__footer {
+	position: sticky;
+	bottom: 0;
+	z-index: 5;
+	padding: 14px 18px;
+	background: linear-gradient(180deg, rgba(255, 255, 255, .88), rgba(246, 248, 252, .98));
+	border-top: 1px solid rgba(229, 231, 235, .85);
+}
+
+/* Tarjeta superior DNI/Estado */
+#modalUsuarioAdmin .usr-topcard {
+	border-radius: 16px;
+	padding: 12px 14px;
+	border: 1px solid color-mix(in oklab, var(--border) 70%, var(--cona-blue) 30%);
+	background:
+		radial-gradient(520px 160px at 10% 0%, rgba(24, 44, 92, .10), transparent 60%),
+		radial-gradient(520px 160px at 90% 0%, rgba(233, 79, 28, .10), transparent 60%),
+		#fff;
+	box-shadow: 0 12px 26px rgba(17, 24, 39, .06);
+}
+
+/* Inputs/selects con estilo propio (sin romper Bootstrap global) */
+#modalUsuarioAdmin .form-control,
+#modalUsuarioAdmin .form-select {
+	border-radius: 14px;
+	height: 42px;
+	font-size: .90rem;
+	border-color: color-mix(in oklab, var(--border) 70%, var(--cona-blue) 30%);
+	background: rgba(255, 255, 255, .96);
+	transition: .18s ease;
+}
+
+#modalUsuarioAdmin .form-control:focus,
+#modalUsuarioAdmin .form-select:focus {
+	border-color: color-mix(in oklab, var(--cona-blue) 65%, #fff 35%);
+	box-shadow: 0 0 0 2px rgba(24, 44, 92, .18);
+}
+
+/* Labels más “ficha” */
+#modalUsuarioAdmin .form-label {
+	font-size: .72rem;
+	font-weight: 900;
+	text-transform: uppercase;
+	letter-spacing: .06em;
+	color: color-mix(in oklab, var(--muted) 82%, var(--cona-blue) 18%);
+}
+
+/* Badge estado (si tu JS inyecta badges dentro) */
+#usr_estado_badge .badge {
+	border-radius: 999px;
+	font-weight: 900;
+	padding: .35rem .65rem;
+}
+
+/* Botón guardar: un sello distinto (no igual al seguimiento) */
+#usr_btnGuardar {
+	border: none;
+	border-radius: 14px;
+	font-weight: 900;
+	background: linear-gradient(135deg, var(--cona-orange), #ff7a49);
+	box-shadow: 0 12px 24px rgba(233, 79, 28, .26);
+}
+
+#usr_btnGuardar:hover {
+	transform: translateY(-1px);
+	box-shadow: 0 16px 30px rgba(233, 79, 28, .32);
+}
+
+/* Botón desactivar: serio, no chillón */
+#usr_btnToggleEstado {
+	border-radius: 14px;
+	font-weight: 900;
+}
+
+/* =========================================================
+   MODAL BOLETA DATO - misma estética “marca” (encima seguimiento)
+   ========================================================= */
+
+.modal-boleta-dialog {
+	max-width: 920px;
+	/* puede ser igual o un toque menor */
+}
+
+/* Contenedor (similar a modal-usuario pero “operativo”) */
+.modal-boleta {
+	border: none;
+	border-radius: 22px;
+	overflow: hidden;
+	box-shadow: 0 28px 75px rgba(0, 0, 0, .38);
+	background:
+		radial-gradient(900px 240px at 12% -10%, rgba(233, 79, 28, .16), transparent 60%),
+		radial-gradient(900px 240px at 88% -10%, rgba(24, 44, 92, .22), transparent 60%),
+		#ffffff;
+	max-height: 92vh;
+	display: flex;
+	flex-direction: column;
+	transform: translateZ(0);
+}
+
+/* Header: azul con acento naranja + meta */
+.modal-boleta__header {
+	position: sticky;
+	top: 0;
+	z-index: 6;
+	padding: 16px 22px;
+	color: #fff;
+	background: linear-gradient(135deg, var(--cona-blue), var(--cona-blue-2));
+}
+
+/* Línea acento */
+.modal-boleta__header::after {
+	content: "";
+	display: block;
+	height: 3px;
+	margin: 12px -22px -16px;
+	background: linear-gradient(90deg, var(--cona-orange), rgba(233, 79, 28, .25));
+}
+
+.modal-boleta__header .modal-title {
+	font-weight: 900;
+	letter-spacing: .2px;
+	display: flex;
+	align-items: center;
+}
+
+/* Meta (Documento/Cliente) en blanco suave */
+#modalBoletaDato #bd_meta {
+	color: rgba(255, 255, 255, .82) !important;
+}
+
+#modalBoletaDato #bd_meta span {
+	color: rgba(255, 255, 255, .95);
+}
+
+/* Close */
+.modal-boleta__header .btn-close {
+	filter: invert(1);
+	opacity: .9;
+}
+
+.modal-boleta__header .btn-close:hover {
+	opacity: 1;
+}
+
+/* Body: fondo “lienzo” */
+.modal-boleta__body {
+	padding: 16px 18px;
+	overflow: auto;
+	background: linear-gradient(180deg, rgba(246, 248, 252, .92), #ffffff);
+}
+
+/* Footer sticky */
+.modal-boleta__footer {
+	position: sticky;
+	bottom: 0;
+	z-index: 6;
+	padding: 14px 18px;
+	background: linear-gradient(180deg, rgba(255, 255, 255, .88), rgba(246, 248, 252, .98));
+	border-top: 1px solid rgba(229, 231, 235, .85);
+}
+
+/* Topcard: estado/origen/acciones */
+#modalBoletaDato .bd-topcard {
+	border-radius: 16px;
+	padding: 10px 12px;
+	border: 1px solid color-mix(in oklab, var(--border) 70%, var(--cona-blue) 30%);
+	background:
+		radial-gradient(520px 160px at 10% 0%, rgba(24, 44, 92, .10), transparent 60%),
+		radial-gradient(520px 160px at 90% 0%, rgba(233, 79, 28, .10), transparent 60%),
+		#fff;
+	box-shadow: 0 12px 26px rgba(17, 24, 39, .06);
+}
+
+/* Botones superiores pequeños: coherentes */
+#modalBoletaDato #bd_btnRefrescar,
+#modalBoletaDato #bd_btnLimpiar {
+	border-radius: 12px;
+	font-weight: 800;
+}
+
+/* Badge estado: más “chip” */
+#modalBoletaDato #bd_estadoBadge {
+	font-weight: 900;
+	letter-spacing: .2px;
+	padding: .35rem .7rem;
+	border-radius: 999px !important;
+}
+
+/* Inputs/selects dentro del modal boleta */
+#modalBoletaDato .form-control,
+#modalBoletaDato .form-select {
+	border-radius: 14px;
+	height: 42px;
+	font-size: .90rem;
+	border-color: color-mix(in oklab, var(--border) 70%, var(--cona-blue) 30%);
+	background: rgba(255, 255, 255, .96);
+	transition: .18s ease;
+}
+
+#modalBoletaDato textarea.form-control {
+	height: auto;
+	min-height: 80px;
+	padding: 10px 12px;
+	border-radius: 14px;
+}
+
+#modalBoletaDato .form-control:focus,
+#modalBoletaDato .form-select:focus {
+	border-color: color-mix(in oklab, var(--cona-blue) 65%, #fff 35%);
+	box-shadow: 0 0 0 2px rgba(24, 44, 92, .18);
+}
+
+/* Labels tipo “ficha” */
+#modalBoletaDato .form-label {
+	font-size: .72rem;
+	font-weight: 900;
+	text-transform: uppercase;
+	letter-spacing: .06em;
+	color: color-mix(in oklab, var(--muted) 82%, var(--cona-blue) 18%);
+}
+
+/* Secciones (Empresa / Boleta / Aporte / Laboral): tarjetas elegantes */
+#modalBoletaDato form>.border.rounded {
+	border: 1px solid color-mix(in oklab, var(--border) 70%, var(--cona-blue) 30%) !important;
+	border-radius: 16px !important;
+	background: linear-gradient(180deg, #fff, var(--surface-2));
+	box-shadow: 0 12px 26px rgba(17, 24, 39, .06);
+}
+
+/* Título de sección (icono + texto) */
+#modalBoletaDato form>.border.rounded .fw-semibold {
+	color: var(--cona-blue-2);
+	font-weight: 900;
+}
+
+/* Helper text */
+#modalBoletaDato .form-text {
+	color: color-mix(in oklab, var(--muted) 88%, var(--cona-blue) 12%);
+}
+
+/* Alertas dentro del modal: bordes suaves */
+#modalBoletaDato .alert {
+	border-radius: 16px;
+	border: 1px solid rgba(0, 0, 0, .06);
+}
+
+/* CTA Guardar datos: acento naranja (igual que usuario) */
+#modalBoletaDato #bd_btnGuardar {
+	border: none;
+	border-radius: 14px;
+	font-weight: 900;
+	background: linear-gradient(135deg, var(--cona-orange), #ff7a49);
+	box-shadow: 0 12px 24px rgba(233, 79, 28, .26);
+}
+
+#modalBoletaDato #bd_btnGuardar:hover {
+	transform: translateY(-1px);
+	box-shadow: 0 16px 30px rgba(233, 79, 28, .32);
+}
+
+/* El “last update” más legible */
+#modalBoletaDato #bd_lastUpdate {
+	color: color-mix(in oklab, var(--muted) 85%, var(--cona-blue) 15%);
+	font-weight: 700;
+}
+
+/* Responsive: header meta no se rompe */
+@media (max-width:576px) {
+	.modal-boleta__header {
+		padding: 14px 16px;
+	}
+
+	.modal-boleta__body {
+		padding: 14px 14px;
+	}
+
+	.modal-boleta__footer {
+		padding: 12px 14px;
+	}
+}
+
+
+/* IMPORTANTE - OCULTA CAMPO YA NO USADO POR CAPA*/
+.oculto-salvado-zoom {
+	display: none !important;
+}
+
+
+
+
+
+
+/* ===== BULK BAR compacta ===== */
+.bulkbar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	padding: 10px 12px;
+	border: 1px solid color-mix(in oklab, var(--border) 70%, var(--cona-blue) 30%);
+	background: linear-gradient(180deg, #fff, var(--surface-2));
+	border-radius: 14px;
+	box-shadow: 0 10px 22px rgba(17, 24, 39, .06);
+	margin-bottom: 10px;
+}
+
+.bulkbar__left,
+.bulkbar__right {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	flex-wrap: wrap;
+}
+
+.bulkbar__count {
+	display: inline-flex;
+	align-items: center;
+	padding: .25rem .6rem;
+	border-radius: 999px;
+	background: rgba(13, 110, 253, .10);
+	border: 1px solid rgba(13, 110, 253, .20);
+	font-weight: 800;
+	color: #0b3d91;
+	font-size: .82rem;
+}
+
+/* ===== Offcanvas de acciones masivas ===== */
+#offcanvasBulkActions {
+	--bs-offcanvas-bg: var(--surface);
+}
+
+#offcanvasBulkActions .offcanvas-header {
+	background: linear-gradient(135deg, var(--cona-blue), var(--cona-blue-2));
+	color: #fff;
+}
+
+#offcanvasBulkActions .btn-close {
+	filter: invert(1);
+	opacity: .9;
+}
+
+.bulk-actions__meta {
+	padding: 10px 12px;
+	border: 1px solid var(--border);
+	border-radius: 14px;
+	background: linear-gradient(180deg, #fff, var(--surface-2));
+}
+
+.bulk-actions__section {
+	padding: 12px;
+	border: 1px solid color-mix(in oklab, var(--border) 70%, var(--cona-blue) 30%);
+	border-radius: 14px;
+	background: #fff;
+	box-shadow: 0 10px 22px rgba(17, 24, 39, .05);
+	margin-bottom: 10px;
+}
+
+.bulk-actions__title {
+	font-weight: 900;
+	color: var(--cona-blue-2);
+	margin-bottom: 8px;
+	display: flex;
+	align-items: center;
+}
+
+.bulk-actions__footer {
+	margin-top: 10px;
+}
+
+
+/* ===================== MODAL BOLETA - DATOS RUC ===================== */
+
+.modal-boleta .form-label {
+	font-weight: 500;
+	margin-bottom: 0.35rem;
+}
+
+.modal-boleta .form-control,
+.modal-boleta .form-select {
+	border-radius: 0.7rem;
+}
+
+.modal-boleta .input-group .btn {
+	border-radius: 0 0.7rem 0.7rem 0;
+	white-space: nowrap;
+}
+
+.bd-ruc-sep {
+	margin: 1.1rem 0 1rem;
+	opacity: 0.12;
+}
+
+.bd-ruc-extra {
+	background: #f8fafc;
+	border: 1px solid rgba(13, 110, 253, 0.08);
+	border-radius: 0.9rem;
+	padding: 0.95rem 1rem;
+}
+
+.bd-ruc-extra .form-control {
+	background: #fff;
+}
+
+.bd-ruc-extra .form-label {
+	font-size: 0.88rem;
+}
+
+.bd-topcard {
+	background: #f8f9fa;
+	border: 1px solid rgba(0, 0, 0, 0.06);
+	border-radius: 0.9rem;
+	padding: 0.75rem 0.9rem;
+}
+
+.modal-boleta__body .border.rounded {
+	border-radius: 1rem !important;
+	border-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+@media (max-width: 768px) {
+	.bd-ruc-extra {
+		padding: 0.85rem;
+	}
+
+	.modal-boleta .input-group {
+		flex-wrap: nowrap;
+	}
+}
+

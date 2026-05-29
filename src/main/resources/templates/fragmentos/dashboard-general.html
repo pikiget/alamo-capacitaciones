@@ -1,0 +1,520 @@
+<!-- BLOQUE 1: DASHBOARD GENERAL -->
+<div th:fragment="dashboardGeneral" class="container-fluid dg-scope">
+	<!-- Header Bloque 1 -->
+	<header class="dashboard-header">
+		<h1><i class="fas fa-chart-line"></i> Dashboard General de Matriculados</h1>
+	</header>
+
+	<!-- Filtros Bloque 1 -->
+	<section class="filters-section">
+		<div class="card">
+			<div class="card-header">
+				<h5><i class="fas fa-filter"></i> Filtros Generales</h5>
+			</div>
+			<div class="card-body">
+				<div class="row g-3">
+					<div class="col-md-3">
+						<label for="filtroCampania1" class="form-label">Campaña</label>
+						<select id="filtroCampania1" class="form-select">
+							<option value="">Todas las campañas</option>
+						</select>
+					</div>
+					<div class="col-md-3">
+						<label for="filtroAnio1" class="form-label">Año</label>
+						<select id="filtroAnio1" class="form-select">
+							<option value="">Todos los años</option>
+						</select>
+					</div>
+					<div class="col-md-3">
+						<label for="filtroMes1" class="form-label">Mes</label>
+						<select id="filtroMes1" class="form-select">
+							<option value="">Todos los meses</option>
+							<option value="1">Enero</option>
+							<option value="2">Febrero</option>
+							<option value="3">Marzo</option>
+							<option value="4">Abril</option>
+							<option value="5">Mayo</option>
+							<option value="6">Junio</option>
+							<option value="7">Julio</option>
+							<option value="8">Agosto</option>
+							<option value="9">Septiembre</option>
+							<option value="10">Octubre</option>
+							<option value="11">Noviembre</option>
+							<option value="12">Diciembre</option>
+						</select>
+					</div>
+					<div class="col-md-3">
+						<label for="filtroCurso1" class="form-label">Curso</label>
+						<select id="filtroCurso1" class="form-select">
+							<option value="">Todos los cursos</option>
+						</select>
+					</div>
+				</div>
+				<div class="row mt-3">
+					<div class="col-12 text-end">
+						<button id="btnAplicarFiltros1" class="btn btn-primary">
+							<i class="fas fa-search"></i> Aplicar Filtros
+						</button>
+						<button id="btnLimpiarFiltros1" class="btn btn-secondary">
+							<i class="fas fa-eraser"></i> Limpiar
+						</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- KPIs Bloque 1 -->
+	<section class="kpis-section">
+		<div class="row g-3">
+			<div class="col-md-3">
+				<div class="kpi-card card-purple">
+					<div class="kpi-icon"><i class="fas fa-users"></i></div>
+					<div class="kpi-content">
+						<h6>MATRICULADOS</h6>
+						<h2 id="kpiMatriculados">0</h2>
+					</div>
+				</div>
+			</div>
+			<div class="col-md-3">
+				<div class="kpi-card card-success">
+					<div class="kpi-icon"><i class="fas fa-check-circle"></i></div>
+					<div class="kpi-content">
+						<h6>APROBADOS</h6>
+						<h2 id="kpiAprobados">0</h2>
+					</div>
+				</div>
+			</div>
+			<div class="col-md-3">
+				<div class="kpi-card card-warning">
+					<div class="kpi-icon"><i class="fas fa-times-circle"></i></div>
+					<div class="kpi-content">
+						<h6>DESAPROBADOS</h6>
+						<h2 id="kpiDesaprobados">0</h2>
+					</div>
+				</div>
+			</div>
+			<div class="col-md-3">
+				<div class="kpi-card card-info">
+					<div class="kpi-icon"><i class="fas fa-book"></i></div>
+					<div class="kpi-content">
+						<h6>CURSOS</h6>
+						<h2 id="kpiCursos1">0</h2>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Gráficos Bloque 1 -->
+	<section class="charts-section">
+		<div class="row g-3">
+			<div class="col-md-6">
+				<div class="card chart-card">
+					<div class="card-header"><h5><i class="fas fa-chart-bar"></i> Tendencia de Cursos</h5></div>
+					<div class="card-body"><canvas id="chartTendenciaCursos"></canvas></div>
+				</div>
+			</div>
+			<div class="col-md-6">
+				<div class="card chart-card">
+					<div class="card-header"><h5><i class="fas fa-calendar-alt"></i> Matriculados por Mes</h5></div>
+					<div class="card-body"><canvas id="chartMatriculadosMes"></canvas></div>
+				</div>
+			</div>
+			<div class="col-md-6">
+				<div class="card chart-card">
+					<div class="card-header"><h5><i class="fas fa-bullhorn"></i> Matriculados por Campaña</h5></div>
+					<div class="card-body"><canvas id="chartMatriculadosCampania"></canvas></div>
+				</div>
+			</div>
+			<div class="col-md-6">
+				<div class="card chart-card">
+					<div class="card-header"><h5><i class="fas fa-graduation-cap"></i> Estatus Académico por Curso</h5></div>
+					<div class="card-body"><canvas id="chartEstatusAcademicoCurso"></canvas></div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- BLOQUE 1: Agregar después de btnLimpiarFiltros1 -->
+	<button id="btnExportarGeneral" class="btn btn-success">
+	    <i class="fas fa-file-excel"></i> Exportar a Excel
+	</button>
+
+	<!-- BLOQUE 2: Agregar después de btnLimpiarFiltros2 -->
+	<button id="btnExportarRendimiento" class="btn btn-success">
+	    <i class="fas fa-file-excel"></i> Exportar a Excel
+	</button>
+
+	
+	<hr class="my-5" style="border: 2px solid #210672;">
+
+	<!-- BLOQUE 2: DASHBOARD RENDIMIENTO -->
+	<header class="dashboard-header" style="background: linear-gradient(135deg, #FF8F00 0%, #FFC107 100%);">
+		<h1><i class="fas fa-chart-area"></i> Dashboard de Rendimiento Académico</h1>
+	</header>
+
+	<!-- Filtros Bloque 2 -->
+	<section class="filters-section">
+		<div class="card">
+			<div class="card-header" style="background: linear-gradient(135deg, #FF8F00 0%, #FFC107 100%);">
+				<h5><i class="fas fa-filter"></i> Filtros Rendimiento</h5>
+			</div>
+			<div class="card-body">
+				<div class="row g-3">
+					<div class="col-md-3">
+						<label for="filtroCurso2" class="form-label">Curso</label>
+						<select id="filtroCurso2" class="form-select">
+							<option value="">Todos los cursos</option>
+						</select>
+					</div>
+					<div class="col-md-3">
+						<label for="filtroCampania2" class="form-label">Campaña</label>
+						<select id="filtroCampania2" class="form-select">
+							<option value="">Todas las campañas</option>
+						</select>
+					</div>
+					<div class="col-md-3">
+						<label for="filtroMes2" class="form-label">Mes</label>
+						<select id="filtroMes2" class="form-select">
+							<option value="">Todos los meses</option>
+							<option value="1">Enero</option>
+							<option value="2">Febrero</option>
+							<option value="3">Marzo</option>
+							<option value="4">Abril</option>
+							<option value="5">Mayo</option>
+							<option value="6">Junio</option>
+							<option value="7">Julio</option>
+							<option value="8">Agosto</option>
+							<option value="9">Septiembre</option>
+							<option value="10">Octubre</option>
+							<option value="11">Noviembre</option>
+							<option value="12">Diciembre</option>
+						</select>
+					</div>
+					<div class="col-md-3">
+						<label for="filtroDpi" class="form-label">DPI</label>
+						<select id="filtroDpi" class="form-select">
+							<option value="">Todos</option>
+							<option value="SI">Con DPI</option>
+							<option value="NO">Sin DPI</option>
+							<option value="NULL">Sin Información</option>
+						</select>
+					</div>
+				</div>
+				<div class="row mt-3">
+					<div class="col-12 text-end">
+						<button id="btnAplicarFiltros2" class="btn btn-primary">
+							<i class="fas fa-search"></i> Aplicar Filtros
+						</button>
+						<button id="btnLimpiarFiltros2" class="btn btn-secondary">
+							<i class="fas fa-eraser"></i> Limpiar
+						</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- KPIs Bloque 2 -->
+	<section class="kpis-section">
+		<div class="row g-3">
+			<div class="col-md-3">
+				<div class="kpi-card card-purple">
+					<div class="kpi-icon"><i class="fas fa-user-graduate"></i></div>
+					<div class="kpi-content">
+						<h6>ALUMNOS</h6>
+						<h2 id="kpiAlumnos">0</h2>
+					</div>
+				</div>
+			</div>
+			<div class="col-md-3">
+				<div class="kpi-card card-info">
+					<div class="kpi-icon"><i class="fas fa-phone"></i></div>
+					<div class="kpi-content">
+						<h6>LLAMADAS</h6>
+						<h2 id="kpiLlamadas">0</h2>
+					</div>
+				</div>
+			</div>
+			<div class="col-md-3">
+				<div class="kpi-card card-warning">
+					<div class="kpi-icon"><i class="fas fa-bullhorn"></i></div>
+					<div class="kpi-content">
+						<h6>CAMPAÑAS</h6>
+						<h2 id="kpiCampanias">0</h2>
+					</div>
+				</div>
+			</div>
+			<div class="col-md-3">
+				<div class="kpi-card card-success">
+					<div class="kpi-icon"><i class="fas fa-book-open"></i></div>
+					<div class="kpi-content">
+						<h6>CURSOS</h6>
+						<h2 id="kpiCursos2">0</h2>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Gráficos Bloque 2 -->
+	<section class="charts-section">
+		<div class="row g-3">
+			<div class="col-md-4">
+				<div class="card chart-card">
+					<div class="card-header"><h5><i class="fas fa-chart-pie"></i> Estatus Académico</h5></div>
+					<div class="card-body"><canvas id="chartEstatusAcademico"></canvas></div>
+				</div>
+			</div>
+			<div class="col-md-4">
+				<div class="card chart-card">
+					<div class="card-header"><h5><i class="fas fa-chart-pie"></i> Resumen DPI</h5></div>
+					<div class="card-body"><canvas id="chartResumenDpi"></canvas></div>
+				</div>
+			</div>
+			<div class="col-md-4">
+				<div class="card chart-card">
+					<div class="card-header"><h5><i class="fas fa-chart-pie"></i> Notas de Examen Final</h5></div>
+					<div class="card-body"><canvas id="chartNotasExamen"></canvas></div>
+				</div>
+			</div>
+			<div class="col-md-6">
+				<div class="card chart-card">
+					<div class="card-header"><h5><i class="fas fa-chart-bar"></i> Evolución DPI por Mes</h5></div>
+					<div class="card-body"><canvas id="chartEvolucionDpi"></canvas></div>
+				</div>
+			</div>
+			<div class="col-md-6">
+				<div class="card chart-card">
+					<div class="card-header"><h5><i class="fas fa-chart-bar"></i> Cantidad de Faltas por Mes</h5></div>
+					<div class="card-body"><canvas id="chartFaltasMes"></canvas></div>
+				</div>
+			</div>
+			<div class="col-md-12">
+				<div class="card chart-card">
+					<div class="card-header"><h5><i class="fas fa-chart-bar"></i> Llamadas por Mes</h5></div>
+					<div class="card-body"><canvas id="chartLlamadasMes"></canvas></div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Sesiones (8 tabs) -->
+	<section class="sesiones-section">
+		<h3 class="section-title"><i class="fas fa-calendar-check"></i> Análisis por Sesiones</h3>
+		<ul class="nav nav-tabs" id="sesionesTab" role="tablist">
+			<li class="nav-item" role="presentation">
+				<button class="nav-link active" id="sesion1-tab" data-bs-toggle="tab" data-bs-target="#sesion1" type="button">Sesión 1</button>
+			</li>
+			<li class="nav-item" role="presentation">
+				<button class="nav-link" id="sesion2-tab" data-bs-toggle="tab" data-bs-target="#sesion2" type="button">Sesión 2</button>
+			</li>
+			<li class="nav-item" role="presentation">
+				<button class="nav-link" id="sesion3-tab" data-bs-toggle="tab" data-bs-target="#sesion3" type="button">Sesión 3</button>
+			</li>
+			<li class="nav-item" role="presentation">
+				<button class="nav-link" id="sesion4-tab" data-bs-toggle="tab" data-bs-target="#sesion4" type="button">Sesión 4</button>
+			</li>
+			<li class="nav-item" role="presentation">
+				<button class="nav-link" id="sesion5-tab" data-bs-toggle="tab" data-bs-target="#sesion5" type="button">Sesión 5</button>
+			</li>
+			<li class="nav-item" role="presentation">
+				<button class="nav-link" id="sesion6-tab" data-bs-toggle="tab" data-bs-target="#sesion6" type="button">Sesión 6</button>
+			</li>
+			<li class="nav-item" role="presentation">
+				<button class="nav-link" id="sesion7-tab" data-bs-toggle="tab" data-bs-target="#sesion7" type="button">Sesión 7</button>
+			</li>
+			<li class="nav-item" role="presentation">
+				<button class="nav-link" id="sesion8-tab" data-bs-toggle="tab" data-bs-target="#sesion8" type="button">Sesión 8</button>
+			</li>
+		</ul>
+
+		<div class="tab-content" id="sesionesTabContent">
+			<!-- Sesión 1 -->
+			<div class="tab-pane fade show active" id="sesion1" role="tabpanel">
+				<div class="row g-3 mt-3">
+					<div class="col-md-4">
+						<div class="card">
+							<div class="card-header"><h6>Asistencias Sesión 1</h6></div>
+							<div class="card-body"><canvas id="chartAsistenciaS1"></canvas></div>
+						</div>
+					</div>
+					<div class="col-md-4">
+						<div class="card">
+							<div class="card-header"><h6>Condición de Llamada S1</h6></div>
+							<div class="card-body"><canvas id="chartCondicionS1"></canvas></div>
+						</div>
+					</div>
+					<div class="col-md-4">
+						<div class="card">
+							<div class="card-header"><h6>Observaciones S1</h6></div>
+							<div class="card-body"><div id="observacionesS1"></div></div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<!-- Sesión 2 -->
+			<div class="tab-pane fade" id="sesion2" role="tabpanel">
+				<div class="row g-3 mt-3">
+					<div class="col-md-4">
+						<div class="card">
+							<div class="card-header"><h6>Asistencias Sesión 2</h6></div>
+							<div class="card-body"><canvas id="chartAsistenciaS2"></canvas></div>
+						</div>
+					</div>
+					<div class="col-md-4">
+						<div class="card">
+							<div class="card-header"><h6>Condición de Llamada S2</h6></div>
+							<div class="card-body"><canvas id="chartCondicionS2"></canvas></div>
+						</div>
+					</div>
+					<div class="col-md-4">
+						<div class="card">
+							<div class="card-header"><h6>Observaciones S2</h6></div>
+							<div class="card-body"><div id="observacionesS2"></div></div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<!-- Sesión 3 -->
+			<div class="tab-pane fade" id="sesion3" role="tabpanel">
+				<div class="row g-3 mt-3">
+					<div class="col-md-4">
+						<div class="card">
+							<div class="card-header"><h6>Asistencias Sesión 3</h6></div>
+							<div class="card-body"><canvas id="chartAsistenciaS3"></canvas></div>
+						</div>
+					</div>
+					<div class="col-md-4">
+						<div class="card">
+							<div class="card-header"><h6>Condición de Llamada S3</h6></div>
+							<div class="card-body"><canvas id="chartCondicionS3"></canvas></div>
+						</div>
+					</div>
+					<div class="col-md-4">
+						<div class="card">
+							<div class="card-header"><h6>Observaciones S3</h6></div>
+							<div class="card-body"><div id="observacionesS3"></div></div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<!-- Sesión 4 -->
+			<div class="tab-pane fade" id="sesion4" role="tabpanel">
+				<div class="row g-3 mt-3">
+					<div class="col-md-4">
+						<div class="card">
+							<div class="card-header"><h6>Asistencias Sesión 4</h6></div>
+							<div class="card-body"><canvas id="chartAsistenciaS4"></canvas></div>
+						</div>
+					</div>
+					<div class="col-md-4">
+						<div class="card">
+							<div class="card-header"><h6>Condición de Llamada S4</h6></div>
+							<div class="card-body"><canvas id="chartCondicionS4"></canvas></div>
+						</div>
+					</div>
+					<div class="col-md-4">
+						<div class="card">
+							<div class="card-header"><h6>Observaciones S4</h6></div>
+							<div class="card-body"><div id="observacionesS4"></div></div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<!-- Sesión 5 -->
+			<div class="tab-pane fade" id="sesion5" role="tabpanel">
+				<div class="row g-3 mt-3">
+					<div class="col-md-4">
+						<div class="card">
+							<div class="card-header"><h6>Asistencias Sesión 5</h6></div>
+							<div class="card-body"><canvas id="chartAsistenciaS5"></canvas></div>
+						</div>
+					</div>
+					<div class="col-md-4">
+						<div class="card">
+							<div class="card-header"><h6>Condición de Llamada S5</h6></div>
+							<div class="card-body"><canvas id="chartCondicionS5"></canvas></div>
+						</div>
+					</div>
+					<div class="col-md-4">
+						<div class="card">
+							<div class="card-header"><h6>Observaciones S5</h6></div>
+							<div class="card-body"><div id="observacionesS5"></div></div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<!-- Sesión 6 -->
+			<div class="tab-pane fade" id="sesion6" role="tabpanel">
+				<div class="row g-3 mt-3">
+					<div class="col-md-4">
+						<div class="card">
+							<div class="card-header"><h6>Asistencias Sesión 6</h6></div>
+							<div class="card-body"><canvas id="chartAsistenciaS6"></canvas></div>
+						</div>
+					</div>
+					<div class="col-md-4">
+						<div class="card">
+							<div class="card-header"><h6>Condición de Llamada S6</h6></div>
+							<div class="card-body"><canvas id="chartCondicionS6"></canvas></div>
+						</div>
+					</div>
+					<div class="col-md-4">
+						<div class="card">
+							<div class="card-header"><h6>Observaciones S6</h6></div>
+							<div class="card-body"><div id="observacionesS6"></div></div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<!-- Sesión 7 -->
+			<div class="tab-pane fade" id="sesion7" role="tabpanel">
+				<div class="row g-3 mt-3">
+					<div class="col-md-4">
+						<div class="card">
+							<div class="card-header"><h6>Asistencias Sesión 7</h6></div>
+							<div class="card-body"><canvas id="chartAsistenciaS7"></canvas></div>
+						</div>
+					</div>
+					<div class="col-md-4">
+						<div class="card">
+							<div class="card-header"><h6>Condición de Llamada S7</h6></div>
+							<div class="card-body"><canvas id="chartCondicionS7"></canvas></div>
+						</div>
+					</div>
+					<div class="col-md-4">
+						<div class="card">
+							<div class="card-header"><h6>Observaciones S7</h6></div>
+							<div class="card-body"><div id="observacionesS7"></div></div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<!-- Sesión 8 -->
+			<div class="tab-pane fade" id="sesion8" role="tabpanel">
+				<div class="row g-3 mt-3">
+					<div class="col-md-4">
+						<div class="card">
+							<div class="card-header"><h6>Asistencias Sesión 8</h6></div>
+							<div class="card-body"><canvas id="chartAsistenciaS8"></canvas></div>
+						</div>
+					</div>
+					<div class="col-md-4">
+						<div class="card">
+							<div class="card-header"><h6>Condición de Llamada S8</h6></div>
+							<div class="card-body"><canvas id="chartCondicionS8"></canvas></div>
+						</div>
+					</div>
+					<div class="col-md-4">
+						<div class="card">
+							<div class="card-header"><h6>Observaciones S8</h6></div>
+							<div class="card-body"><div id="observacionesS8"></div></div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+</div>

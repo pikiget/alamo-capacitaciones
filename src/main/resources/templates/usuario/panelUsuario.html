@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Panel de usuario</title>
+
+	<!-- Fuente Google -->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+		rel="stylesheet">
+
+	<!-- Tu nuevo CSS -->
+	<link rel="stylesheet" th:href="@{/css/panelUsuario.css}" />
+</head>
+
+<body>
+	<div th:replace="fragmentos/cabecera :: mainHeader"></div>
+
+	<main class="wrap" aria-labelledby="ttl-panel">
+		<article class="card">
+			<!-- Header -->
+
+			<div class="card__body">
+				<!-- Resumen -->
+				<section class="grid grid-2" aria-label="Resumen del usuario">
+
+					<div class="panel">
+						<div class="panel__head">
+							<h2 class="panel__title">Tus datos</h2>
+							<p class="panel__hint">Haz clic en un dato para editarlo. Luego guarda los cambios.</p>
+						</div>
+
+						<!-- Mensajes -->
+						<p class="alert" th:if="${errorPerfil != null}" th:text="${errorPerfil}"></p>
+						<p class="notice notice--ok" th:if="${okPerfil != null}" th:text="${okPerfil}"></p>
+
+						<form id="perfilInlineForm" class="inline-form" th:action="@{/perfil/actualizar-inline}"
+							method="post">
+							<!-- CSRF si aplica -->
+							<!-- <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" /> -->
+
+							<div class="inline-grid">
+
+								<!-- CORREO solo lectura -->
+								<div class="inline-field is-readonly">
+									<div class="label">Correo</div>
+									<div class="inline-value" th:text="${usuario.correo}">—</div>
+								</div>
+
+								<label class="inline-field" data-field="dni">
+									<span class="label">DNI</span>
+									<input class="inline-input" type="text" name="dni" th:value="${cliente.dni}"
+										inputmode="numeric" maxlength="8" readonly />
+								</label>
+
+								<label class="inline-field" data-field="nombres">
+									<span class="label">Nombres</span>
+									<input class="inline-input" type="text" name="nombres" autocomplete="given-name"
+										th:value="${cliente.nombres}" maxlength="150" />
+								</label>
+
+								<label class="inline-field" data-field="apellidos">
+									<span class="label">Apellidos</span>
+									<input class="inline-input" type="text" name="apellidos" autocomplete="family-name"
+										th:value="${cliente.apellidos}" maxlength="150" />
+								</label>
+
+								<label class="inline-field" data-field="telefono">
+									<span class="label">Teléfono</span>
+									<input class="inline-input" type="tel" name="telefono" autocomplete="tel"
+										th:value="${cliente.telefono}" maxlength="50" />
+								</label>
+
+								<label class="inline-field" data-field="sexo">
+									<span class="label">Sexo</span>
+									<select class="inline-input" name="sexo">
+										<option value="" th:selected="${cliente.sexo == null}">—</option>
+										<option value="M" th:selected="${cliente.sexo == 'M'}">Masculino</option>
+										<option value="F" th:selected="${cliente.sexo == 'F'}">Femenino</option>
+									</select>
+								</label>
+
+								<label class="inline-field" data-field="fechaNacimiento">
+									<span class="label">Fecha nacimiento</span>
+									<input class="inline-input" type="date" name="fechaNacimiento"
+										th:value="${cliente.fechaNacimiento}" />
+								</label>
+
+								<div class="inline-field is-readonly">
+									<div class="label">Aportante</div>
+									<div class="inline-value">
+										<span class="pill"
+											th:classappend="${cliente.esAportante} ? ' pill--ok' : ' pill--muted'"
+											th:text="${cliente.esAportante} ? 'Sí' : 'No'">—</span>
+									</div>
+								</div>
+
+								<div id="perfilExtra" class="inline-extra" hidden>
+
+									<label class="inline-field span-2" data-field="direccion">
+										<span class="label">Dirección</span>
+										<input class="inline-input" type="text" name="direccion"
+											autocomplete="street-address" th:value="${cliente.direccion}"
+											maxlength="200" />
+									</label>
+
+									<label class="inline-field" data-field="nivelEducativo">
+										<span class="label">Nivel educativo</span>
+										<input class="inline-input" type="text" name="nivelEducativo"
+											th:value="${cliente.nivelEducativo}" maxlength="60" />
+									</label>
+
+									<div class="inline-field is-readonly">
+										<div class="label">Cargo</div>
+										<div class="inline-value"
+											th:text="${cliente.cargo != null} ? ${cliente.cargo.descripcion} : '—'">—
+										</div>
+									</div>
+
+									<label class="inline-field" data-field="estadoCivil">
+										<span class="label">Estado civil</span>
+										<input class="inline-input" type="text" name="estadoCivil"
+											th:value="${cliente.estadoCivil}" maxlength="30" />
+									</label>
+
+									<div class="inline-field is-readonly">
+										<div class="label">Departamento</div>
+										<div class="inline-value" th:text="${cliente.provincia != null and cliente.provincia.departamento != null} ?
+								                  ${cliente.provincia.departamento.nombreDepartamento} : '—'">—</div>
+									</div>
+
+									<div class="inline-field is-readonly">
+										<div class="label">Provincia</div>
+										<div class="inline-value"
+											th:text="${cliente.provincia != null} ? ${cliente.provincia.nombreProvincia} : '—'">
+											—</div>
+									</div>
+
+									<div class="inline-field is-readonly">
+										<div class="label">Distrito</div>
+										<div class="inline-value"
+											th:text="${cliente.distrito != null} ? ${cliente.distrito.nombreDistrito} : '—'">
+											—</div>
+									</div>
+
+								</div>
+
+							</div>
+
+							<div class="inline-actions" id="perfilInlineActions" hidden>
+
+								<button type="button" class="btn btn-outline btn-more" id="btnToggleExtra"
+									aria-expanded="false" aria-controls="perfilExtra">
+									Ver más datos
+								</button>
+
+								<button type="submit" class="btn btn-primary" id="btnPerfilGuardar">Guardar
+									cambios</button>
+							</div>
+						</form>
+					</div>
+
+					<!-- COLUMNA DERECHA -->
+					<div class="stack">
+						<!-- KPIs -->
+						<div class="panel">
+							<div class="panel__head">
+								<h2 class="panel__title">Tus inscripciones</h2>
+								<p class="panel__hint">Resumen rápido de tu avance.</p>
+							</div>
+
+							<div class="kpis">
+								<div class="kpi">
+									<div class="kpi__label">Total</div>
+									<div class="kpi__value" th:text="${totalInscripciones}">0</div>
+								</div>
+
+								<div class="kpi">
+									<div class="kpi__label">Aprobados</div>
+									<div class="kpi__value" th:text="${totalAprobados}">0</div>
+								</div>
+
+								<div class="kpi">
+									<div class="kpi__label">Actualización</div>
+									<div class="kpi__value kpi__value--small"
+										th:text="${#temporals.format(#temporals.createNow(), 'dd/MM/yyyy')}">01/01/2025
+									</div>
+								</div>
+							</div>
+
+							<p class="foot">
+								Aquí verás el estado de tus inscripciones y podrás hacer seguimiento a tus cursos.
+							</p>
+						</div>
+
+						<!-- TUS CURSOS (ahora pegado a inscripciones) -->
+						<section aria-label="Inscripciones" class="panel panel--section">
+							<div class="section-head">
+								<h2 class="section-title">Tus cursos</h2>
+								<p class="section-sub">Revisa tus inscripciones y su estado.</p>
+							</div>
+
+							<div th:if="${#lists.isEmpty(registros)}" class="notice notice--info">
+								<span>No tienes inscripciones registradas todavía. Inscríbete en un curso desde el
+									inicio.</span>
+							</div>
+
+							<div class="list" th:if="${!#lists.isEmpty(registros)}">
+								<article class="list-item" th:each="reg : ${registros}">
+									<div class="list-main">
+										<h3 class="list-title" th:text="${reg.cursoCampania.curso.nombreCurso}">Nombre
+											del curso</h3>
+										<p class="list-subtitle">
+											Campaña <span th:text="${reg.campania.codigoCampania}">CAP-2025-01</span> ·
+											<span th:text="${reg.campania.anio}">2025</span>
+										</p>
+										<p class="list-meta">
+											Inscrito el
+											<span
+												th:text="${#temporals.format(reg.dateCreate, 'dd/MM/yyyy HH:mm')}">01/01/2025
+												20:00</span>
+										</p>
+									</div>
+
+									<div class="list-side">
+										<span class="badge"
+											th:classappend="' badge--' + ${reg.estado.name().toLowerCase()}">
+											<span th:text="${reg.estado}">PRE_REGISTRADO</span>
+										</span>
+									</div>
+								</article>
+							</div>
+						</section>
+						
+						
+						<!-- CAMBIAR CONTRASEÑA -->
+						<section class="panel panel--section" aria-label="Cambiar contraseña">
+						    <div class="panel__head">
+						        <h2 class="panel__title">🔒 Cambiar contraseña</h2>
+						        <p class="panel__hint">Por seguridad, ingresa tu contraseña actual antes de crear una nueva.</p>
+						    </div>
+
+						    <div id="pwChange-idle">
+						        <button type="button" class="btn btn-outline" id="btnAbrirCambioPassword">
+						            Cambiar mi contraseña
+						        </button>
+						    </div>
+
+						    <div id="pwChange-form" hidden>
+
+						        <!-- Paso 1: contraseña actual + nueva -->
+						        <div id="pwStep1" class="pw-step">
+						            <div class="pw-field-wrap">
+						                <div class="pw-field">
+						                    <div class="pw-field-label-row">
+						                        <label class="label" for="pwActual">Contraseña actual</label>
+						                        <button type="button" class="pw-eye" data-target="pwActual">Mostrar</button>
+						                    </div>
+						                    <input class="inline-input" type="password" id="pwActual"
+						                        autocomplete="current-password" placeholder="Tu contraseña actual" />
+						                </div>
+						                <div class="pw-field">
+						                    <div class="pw-field-label-row">
+						                        <label class="label" for="pwNueva">Nueva contraseña</label>
+						                        <button type="button" class="pw-eye" data-target="pwNueva">Mostrar</button>
+						                    </div>
+						                    <input class="inline-input" type="password" id="pwNueva"
+						                        autocomplete="new-password" placeholder="Mínimo 8 caracteres" />
+						                </div>
+						                <div class="pw-field">
+						                    <label class="label" for="pwConfirmar">Confirmar nueva contraseña</label>
+						                    <input class="inline-input" type="password" id="pwConfirmar"
+						                        autocomplete="new-password" placeholder="Repite la nueva contraseña" />
+						                </div>
+						            </div>
+
+						            <div class="pw-error" id="pwError" hidden></div>
+
+						            <div class="pw-actions">
+						                <button type="button" class="btn" id="btnCancelarCambioPassword">Cancelar</button>
+						                <button type="button" class="btn btn-primary" id="btnGuardarPassword">
+						                    Guardar contraseña
+						                </button>
+						            </div>
+						        </div>
+
+						        <!-- Paso 2: éxito -->
+						        <div id="pwStep2" class="pw-step" hidden>
+						            <div class="notice notice--ok">
+						                ✅ Contraseña actualizada correctamente.
+						            </div>
+						            <div class="pw-actions" style="margin-top:10px;">
+						                <button type="button" class="btn btn-outline" id="btnPwVolver">Cerrar</button>
+						            </div>
+						        </div>
+
+						    </div>
+						</section>
+
+					</div>
+
+				</section>
+
+				<div class="divider" role="separator" aria-hidden="true"></div>
+
+				<!-- Documentos (sección principal, simple) -->
+				<section aria-label="Documentos">
+					<div class="section-head">
+						<h2 class="section-title">Documentos del usuario</h2>
+						<p class="section-sub">Sube archivos para completar tu registro y validaciones.</p>
+					</div>
+
+					<form method="get" th:action="@{/panel}" class="docs-form">
+						<label class="field-inline">
+							<span class="label">Tipo de documento</span>
+							<select name="tipoDocId" onchange="this.form.submit()">
+								<option th:each="td : ${tiposDocumento}" th:value="${td.idTipoDocumento}"
+									th:text="${td.descripcion}"
+									th:selected="${td.idTipoDocumento == tipoDocIdSeleccionado}">
+								</option>
+							</select>
+						</label>
+					</form>
+
+					<div class="docs-box" th:if="${tipoSeleccionado != null}">
+						<p class="foot" th:switch="${tipoSeleccionado.descripcion}">
+							<span th:case="'BOLETA DE PAGO'">Para validar tu condición de aportante al CONAFOVICER, sube
+								tu boleta de pago reciente.</span>
+							<span th:case="'DNI'">Sube una copia legible de tu DNI por ambos lados para validar tu
+								identidad.</span>
+							<span th:case="'CARNET DE AFILIADO FTCCP'">Adjunta tu carnet de afiliado a la FTCCP
+								vigente.</span>
+							<span th:case="'CARNET DE AFILIADO CONA'">Adjunta tu carnet de afiliado a CONAFOVICER / CONA
+								para validación.</span>
+							<span th:case="*">Sube el documento correspondiente al tipo seleccionado.</span>
+						</p>
+
+						<div class="doc-status" th:if="${documentoActual != null}">
+							<div class="doc-status__left">
+								<div class="doc-status__title">Documento cargado</div>
+								<div class="doc-status__meta">
+									Último archivo:
+									<span
+										th:text="${#temporals.format(documentoActual.dateCreate, 'dd/MM/yyyy HH:mm')}">01/01/2025
+										20:00</span>
+								</div>
+							</div>
+							<span class="pill pill--ok">OK</span>
+						</div>
+
+						<div class="notice notice--warn" th:if="${documentoActual == null}">
+							<span>Aún no has subido este tipo de documento. Súbelo para completar tu registro.</span>
+						</div>
+
+						<p class="alert" th:if="${errorDoc != null}" th:text="${errorDoc}"></p>
+						<p class="notice notice--ok" th:if="${okDoc != null}" th:text="${okDoc}"></p>
+
+						<form class="docs-form" th:action="@{/panel/usuario/subirDocumento}" method="post"
+							enctype="multipart/form-data">
+
+							<input type="hidden" name="tipoDocumentoId"
+								th:value="${tipoSeleccionado.idTipoDocumento}" />
+
+							<div class="docs-row">
+								<label class="field-inline">
+									<span class="label">Archivo (PDF, JPG, PNG)</span>
+									<input type="file" name="archivo" accept=".pdf,.jpg,.jpeg,.png" required />
+								</label>
+
+								<button class="btn btn-primary" type="submit">
+									Subir / actualizar
+									<span th:text="${tipoSeleccionado.descripcion}">documento</span>
+								</button>
+							</div>
+
+							<p class="docs-hint">
+								Si ya subiste un archivo antes para este tipo, la nueva versión será considerada la más
+								reciente para revisión.
+							</p>
+						</form>
+					</div>
+				</section>
+			</div>
+		</article>
+	</main>
+
+	<!-- Modal de documentos (IDs intactos) -->
+	<div id="modal-documentos" class="docs-modal" hidden>
+		<div class="docs-modal__backdrop"></div>
+
+		<div class="docs-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="docsModalTitle">
+			<header class="docs-modal__header">
+				<h2 id="docsModalTitle">Documentos cargados</h2>
+				<button type="button" class="docs-modal__close" id="btnCerrarDocs" aria-label="Cerrar">&times;</button>
+			</header>
+
+			<div class="docs-modal__body" id="docsModalBody">
+				<!-- Aquí se pinta la lista por JS -->
+			</div>
+		</div>
+	</div>
+
+	<script defer th:src="@{/js/panelUsuario.js}"></script>
+
+	<script>
+
+
+	</script>
+
+</body>
+
+</html>

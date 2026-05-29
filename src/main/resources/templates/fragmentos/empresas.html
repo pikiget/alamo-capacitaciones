@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- =====================================================================
+     FRAGMENTO: EMPRESAS
+     Uso: th:replace="~{fragmentos/empresas :: empresas}"
+     ===================================================================== -->
+<div th:fragment="empresas" id="empModulo">
+
+    <!-- ── Encabezado del módulo ── -->
+    <div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
+        <div>
+            <h5 class="mb-0 fw-semibold">
+                <i class="bi bi-building me-2 text-primary"></i>Empresas
+            </h5>
+            <p class="text-muted small mb-0 mt-1">Directorio consolidado de empresas empleadoras vinculadas a la plataforma.</p>
+        </div>
+        <button type="button" class="btn btn-sm btn-outline-secondary" id="empBtnRefrescar">
+            <i class="bi bi-arrow-clockwise me-1"></i> Refrescar
+        </button>
+    </div>
+
+    <!-- ── Cards resumen ── -->
+    <div class="row g-3 mb-3">
+        <div class="col-6 col-md-4 col-xl">
+            <div class="card border-0 bg-light h-100">
+                <div class="card-body py-2 px-3">
+                    <div class="small text-muted">Total Empresas</div>
+                    <div class="fs-4 fw-bold text-dark" id="empCardTotal">—</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-4 col-xl">
+            <div class="card border-0 bg-success bg-opacity-10 h-100">
+                <div class="card-body py-2 px-3">
+                    <div class="small text-muted">Con Teléfono</div>
+                    <div class="fs-4 fw-bold text-success" id="empCardTelefono">—</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-4 col-xl">
+            <div class="card border-0 bg-primary bg-opacity-10 h-100">
+                <div class="card-body py-2 px-3">
+                    <div class="small text-muted">Con Correo</div>
+                    <div class="fs-4 fw-bold text-primary" id="empCardCorreo">—</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-4 col-xl">
+            <div class="card border-0 bg-info bg-opacity-10 h-100">
+                <div class="card-body py-2 px-3">
+                    <div class="small text-muted">Con Representante</div>
+                    <div class="fs-4 fw-bold text-info" id="empCardRepresentante">—</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-4 col-xl">
+            <div class="card border-0 bg-warning bg-opacity-10 h-100">
+                <div class="card-body py-2 px-3">
+                    <div class="small text-muted">+10 Trabajadores</div>
+                    <div class="fs-4 fw-bold text-warning" id="empCardGrandesEmpleadores">—</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── Filtros en acordeón ── -->
+    <div class="accordion mb-3" id="empFiltrosAcc">
+        <div class="accordion-item border">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed py-2" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#empFiltrosBody">
+                    <i class="bi bi-funnel me-2"></i> Filtros
+                </button>
+            </h2>
+            <div id="empFiltrosBody" class="accordion-collapse collapse">
+                <div class="accordion-body py-3">
+                    <div class="row g-2 mb-2">
+                        <div class="col-md-4">
+                            <label class="form-label form-label-sm">Búsqueda libre</label>
+                            <input type="text" id="empFQ" class="form-control form-control-sm"
+                                   placeholder="RUC, nombre, teléfono, correo...">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label form-label-sm">RUC exacto</label>
+                            <input type="text" id="empFRuc" class="form-control form-control-sm"
+                                   placeholder="RUC exacto..." maxlength="11">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label form-label-sm">Departamento</label>
+                            <input type="text" id="empFDepartamento" class="form-control form-control-sm"
+                                   placeholder="Departamento...">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label form-label-sm">Provincia</label>
+                            <input type="text" id="empFProvincia" class="form-control form-control-sm"
+                                   placeholder="Provincia...">
+                        </div>
+                    </div>
+                    <div class="row g-2 mb-2">
+                        <div class="col-md-3">
+                            <label class="form-label form-label-sm">Distrito</label>
+                            <input type="text" id="empFDistrito" class="form-control form-control-sm"
+                                   placeholder="Distrito...">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label form-label-sm">Estado</label>
+                            <input type="text" id="empFEstado" class="form-control form-control-sm"
+                                   placeholder="Estado...">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label form-label-sm">Condición</label>
+                            <input type="text" id="empFCondicion" class="form-control form-control-sm"
+                                   placeholder="Condición...">
+                        </div>
+                    </div>
+                    <!-- Filtros rápidos -->
+                    <div class="d-flex flex-wrap gap-3 mb-3">
+                        <span class="text-muted small me-1 align-self-center">Filtros rápidos:</span>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="empFConTelefono">
+                            <label class="form-check-label small" for="empFConTelefono">Con teléfono</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="empFConCorreo">
+                            <label class="form-check-label small" for="empFConCorreo">Con correo</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="empFConRepresentante">
+                            <label class="form-check-label small" for="empFConRepresentante">Con representante</label>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="button" class="btn btn-sm btn-primary" id="empBtnBuscar">
+                            <i class="bi bi-search me-1"></i> Buscar
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-secondary" id="empBtnLimpiar">
+                            <i class="bi bi-x-circle me-1"></i> Limpiar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── Tabla paginada ── -->
+    <div class="d-flex align-items-center justify-content-between mb-2 flex-wrap gap-2">
+        <div class="small text-muted" id="empPagInfo">—</div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0" id="empTabla">
+            <thead class="table-light">
+                <tr>
+                    <th>RUC</th>
+                    <th>Empresa</th>
+                    <th>Contacto</th>
+                    <th>Estado</th>
+                    <th>Condición</th>
+                    <th>Ubicación</th>
+                    <th>Trabajadores</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody id="empTbody">
+                <tr>
+                    <td colspan="8" class="text-center text-muted py-4">
+                        <div class="spinner-border spinner-border-sm text-secondary me-2"></div>
+                        Cargando empresas...
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Paginación -->
+    <div class="d-flex align-items-center justify-content-end mt-3 flex-wrap gap-2">
+        <nav id="empPagNav">
+            <ul class="pagination pagination-sm mb-0">
+                <li class="page-item disabled" id="empPagPrev">
+                    <button class="page-link" type="button">
+                        <i class="bi bi-chevron-left"></i>
+                    </button>
+                </li>
+                <li class="page-item disabled" id="empPagNext">
+                    <button class="page-link" type="button">
+                        <i class="bi bi-chevron-right"></i>
+                    </button>
+                </li>
+            </ul>
+        </nav>
+    </div>
+
+
+    <!-- =========================================================
+         MODAL: DETALLE EMPRESA
+         ========================================================= -->
+    <div class="modal fade" id="empModalDetalle" tabindex="-1" aria-labelledby="empModalDetalleLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div>
+                        <h5 class="modal-title mb-0" id="empModalDetalleLabel">
+                            <i class="bi bi-building me-2"></i><span id="empModalNombre">—</span>
+                        </h5>
+                        <span class="badge bg-secondary mt-1" id="empModalRucBadge">—</span>
+                    </div>
+                    <button type="button" class="btn-close ms-auto" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+
+                    <!-- Nav tabs -->
+                    <ul class="nav nav-tabs mb-3" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="empTabResumen" type="button" role="tab"
+                                    data-bs-toggle="tab" data-bs-target="#empPanelResumen">
+                                <i class="bi bi-info-circle me-1"></i> Resumen
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="empTabTrabajadores" type="button" role="tab"
+                                    data-bs-toggle="tab" data-bs-target="#empPanelTrabajadores">
+                                <i class="bi bi-people me-1"></i> Trabajadores
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="empTabSeguimiento" type="button" role="tab"
+                                    data-bs-toggle="tab" data-bs-target="#empPanelSeguimiento">
+                                <i class="bi bi-journal-text me-1"></i> Seguimiento
+                            </button>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content">
+
+                        <!-- ── Tab: Resumen ── -->
+                        <div class="tab-pane fade show active" id="empPanelResumen" role="tabpanel">
+
+                            <!-- Completitud + botón editar -->
+                            <div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
+                                <div class="flex-grow-1 me-3">
+                                    <div class="d-flex align-items-center gap-2 mb-1">
+                                        <span class="small text-muted">Completitud del registro:</span>
+                                        <span class="small fw-semibold" id="empDetCompletitudPct">—</span>
+                                    </div>
+                                    <div class="progress" style="height:6px;">
+                                        <div class="progress-bar" role="progressbar"
+                                             id="empDetCompletitudBar" style="width:0%;"
+                                             aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                                <button type="button" class="btn btn-sm btn-outline-primary" id="empBtnEditarAbrir">
+                                    <i class="bi bi-pencil me-1"></i> Editar
+                                </button>
+                            </div>
+
+                            <!-- Campos: dos columnas -->
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="mb-2">
+                                        <div class="small text-muted">RUC</div>
+                                        <div class="fw-semibold" id="empDetRuc">—</div>
+                                    </div>
+                                    <div class="mb-2">
+                                        <div class="small text-muted">Nombre</div>
+                                        <div id="empDetNombre">—</div>
+                                    </div>
+                                    <div class="mb-2">
+                                        <div class="small text-muted">Nombre Comercial</div>
+                                        <div id="empDetNombreComercial">—</div>
+                                    </div>
+                                    <div class="mb-2">
+                                        <div class="small text-muted">Dirección</div>
+                                        <div id="empDetDireccion">—</div>
+                                    </div>
+                                    <div class="mb-2">
+                                        <div class="small text-muted">Estado</div>
+                                        <div id="empDetEstado">—</div>
+                                    </div>
+                                    <div class="mb-2">
+                                        <div class="small text-muted">Condición</div>
+                                        <div id="empDetCondicion">—</div>
+                                    </div>
+                                    <div class="mb-2">
+                                        <div class="small text-muted">Representante Legal</div>
+                                        <div id="empDetRepresentante">—</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-2">
+                                        <div class="small text-muted">Departamento</div>
+                                        <div id="empDetDepartamento">—</div>
+                                    </div>
+                                    <div class="mb-2">
+                                        <div class="small text-muted">Provincia</div>
+                                        <div id="empDetProvincia">—</div>
+                                    </div>
+                                    <div class="mb-2">
+                                        <div class="small text-muted">Distrito</div>
+                                        <div id="empDetDistrito">—</div>
+                                    </div>
+                                    <div class="mb-2">
+                                        <div class="small text-muted">Ubigeo</div>
+                                        <div id="empDetUbigeo">—</div>
+                                    </div>
+                                    <div class="mb-2">
+                                        <div class="small text-muted">Teléfono</div>
+                                        <div id="empDetTelefono">—</div>
+                                    </div>
+                                    <div class="mb-2">
+                                        <div class="small text-muted">Correo</div>
+                                        <div id="empDetCorreo">—</div>
+                                    </div>
+                                    <div class="mb-2">
+                                        <div class="small text-muted">Observación</div>
+                                        <div id="empDetObservacion">—</div>
+                                    </div>
+                                    <div class="mb-2">
+                                        <div class="small text-muted">Fecha Creación</div>
+                                        <div id="empDetFechaCreate">—</div>
+                                    </div>
+                                    <div class="mb-2">
+                                        <div class="small text-muted">Última Actualización</div>
+                                        <div id="empDetFechaUpdate">—</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        <!-- Página web -->
+                        <div class="row g-3 mt-0">
+                            <div class="col-12">
+                                <div class="small text-muted">Página web</div>
+                                <div id="empDetPaginaWeb">—</div>
+                            </div>
+                        </div>
+
+                        <!-- Acordeón Contactos -->
+                        <div class="accordion mt-3" id="empContactosAcc">
+                            <div class="accordion-item border">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed py-2" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#empContactosBody"
+                                            id="empContactosToggle">
+                                        <i class="bi bi-telephone me-2"></i> Contactos
+                                        <span class="badge bg-secondary ms-2" id="empContactosBadge">0</span>
+                                    </button>
+                                </h2>
+                                <div id="empContactosBody" class="accordion-collapse collapse">
+                                    <div class="accordion-body py-2">
+                                        <!-- Tabla de contactos -->
+                                        <div class="table-responsive mb-2">
+                                            <table class="table table-sm table-bordered align-middle mb-0">
+                                                <thead class="table-light">
+                                                    <tr>
+                                                        <th>Tipo</th>
+                                                        <th>Subtipo</th>
+                                                        <th>Valor</th>
+                                                        <th>Observación</th>
+                                                        <th></th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody id="empContactosTbody">
+                                                    <tr><td colspan="5" class="text-center text-muted py-2 small">Cargando...</td></tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        <!-- Form agregar contacto -->
+                                        <div class="border rounded p-2 bg-light">
+                                            <div class="small fw-semibold mb-2"><i class="bi bi-plus-circle me-1"></i>Agregar contacto</div>
+                                            <div class="row g-2">
+                                                <div class="col-md-3">
+                                                    <select class="form-select form-select-sm" id="empNuevoContactoTipo">
+                                                        <option value="">— Tipo —</option>
+                                                        <option value="TELEFONO">TELÉFONO</option>
+                                                        <option value="CORREO">CORREO</option>
+                                                        <option value="OTRO">OTRO</option>
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-3">
+                                                    <select class="form-select form-select-sm" id="empNuevoContactoSubtipo">
+                                                        <option value="">— Subtipo —</option>
+                                                        <option value="FIJO">FIJO</option>
+                                                        <option value="MOVIL">MÓVIL</option>
+                                                        <option value="PRINCIPAL">PRINCIPAL</option>
+                                                        <option value="RRHH">RRHH</option>
+                                                        <option value="OTRO">OTRO</option>
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <input type="text" class="form-control form-control-sm" id="empNuevoContactoValor"
+                                                           placeholder="Valor (teléfono, correo...)">
+                                                </div>
+                                                <div class="col-md-2">
+                                                    <button type="button" class="btn btn-sm btn-primary w-100" id="empNuevoContactoBtnAgregar">
+                                                        <i class="bi bi-plus"></i> Agregar
+                                                    </button>
+                                                </div>
+                                                <div class="col-12">
+                                                    <input type="text" class="form-control form-control-sm" id="empNuevoContactoObservacion"
+                                                           placeholder="Observación (opcional)">
+                                                </div>
+                                            </div>
+                                            <div class="alert alert-danger mt-2 d-none py-1 small" id="empContactoAlerta"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Acordeón Actividades económicas -->
+                        <div class="accordion mt-2" id="empActividadesAcc">
+                            <div class="accordion-item border">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed py-2" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#empActividadesBody"
+                                            id="empActividadesToggle">
+                                        <i class="bi bi-briefcase me-2"></i> Actividades económicas
+                                        <span class="badge bg-secondary ms-2" id="empActividadesBadge">0</span>
+                                    </button>
+                                </h2>
+                                <div id="empActividadesBody" class="accordion-collapse collapse">
+                                    <div class="accordion-body py-2">
+                                        <!-- Lista de actividades -->
+                                        <div id="empActividadesLista" class="mb-2">
+                                            <div class="text-muted small fst-italic">Cargando...</div>
+                                        </div>
+                                        <!-- Form agregar actividad -->
+                                        <div class="border rounded p-2 bg-light">
+                                            <div class="small fw-semibold mb-2"><i class="bi bi-plus-circle me-1"></i>Agregar actividad</div>
+                                            <div class="row g-2">
+                                                <div class="col-md-9">
+                                                    <input type="text" class="form-control form-control-sm" id="empNuevaActividadTexto"
+                                                           placeholder="Descripción de la actividad económica...">
+                                                </div>
+                                                <div class="col-md-3">
+                                                    <button type="button" class="btn btn-sm btn-primary w-100" id="empNuevaActividadBtnAgregar">
+                                                        <i class="bi bi-plus"></i> Agregar
+                                                    </button>
+                                                </div>
+                                                <div class="col-12">
+                                                    <input type="text" class="form-control form-control-sm" id="empNuevaActividadObservacion"
+                                                           placeholder="Observación (opcional)">
+                                                </div>
+                                            </div>
+                                            <div class="alert alert-danger mt-2 d-none py-1 small" id="empActividadAlerta"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        </div><!-- /empPanelResumen -->
+
+                        <!-- ── Tab: Trabajadores ── -->
+                        <div class="tab-pane fade" id="empPanelTrabajadores" role="tabpanel">
+                            <div class="table-responsive">
+                                <table class="table table-sm table-hover align-middle mb-0">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>DNI</th>
+                                            <th>Nombres</th>
+                                            <th>Apellidos</th>
+                                            <th>Teléfono</th>
+                                            <th class="text-center">Matrículas</th>
+                                            <th class="text-center text-success">Aprobados</th>
+                                            <th class="text-center text-danger">Desaprobados</th>
+                                            <th class="text-center text-muted">Sin resultado</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="empTrabajadoresTbody">
+                                        <tr>
+                                            <td colspan="8" class="text-center text-muted py-3">
+                                                Seleccione la pestaña para cargar trabajadores.
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div><!-- /empPanelTrabajadores -->
+
+                        <!-- ── Tab: Seguimiento ── -->
+                        <div class="tab-pane fade" id="empPanelSeguimiento" role="tabpanel">
+                            <div class="alert alert-info d-flex align-items-center gap-2 py-2 mb-3">
+                                <i class="bi bi-info-circle-fill"></i>
+                                <span>Seguimiento comercial disponible en una fase futura.</span>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label form-label-sm fw-semibold" for="empSeguimientoObs">
+                                    Observación
+                                </label>
+                                <textarea id="empSeguimientoObs" class="form-control form-control-sm"
+                                          rows="4" placeholder="Ingrese una observación sobre esta empresa..."></textarea>
+                            </div>
+                            <div class="d-flex justify-content-end">
+                                <button type="button" class="btn btn-sm btn-primary" id="empBtnSeguimientoGuardar">
+                                    <i class="bi bi-save me-1"></i> Guardar observación
+                                </button>
+                            </div>
+                        </div><!-- /empPanelSeguimiento -->
+
+                    </div><!-- /tab-content -->
+                </div><!-- /modal-body -->
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-sm btn-outline-danger me-auto" id="empBtnEliminarEmpresa">
+                        <i class="bi bi-trash me-1"></i> Eliminar empresa
+                    </button>
+                    <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div><!-- /empModalDetalle -->
+
+
+    <!-- =========================================================
+         MODAL: EDITAR EMPRESA
+         ========================================================= -->
+    <div class="modal fade" id="empModalEditar" tabindex="-1" aria-labelledby="empModalEditarLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div>
+                        <h5 class="modal-title mb-0" id="empModalEditarLabel">
+                            <i class="bi bi-pencil-square me-2"></i>Editar empresa
+                        </h5>
+                        <span class="badge bg-secondary mt-1" id="empEditRucBadge">—</span>
+                        <button type="button" class="btn btn-sm btn-outline-secondary mt-1" id="empEditBtnConsultarRuc">
+                            <i class="bi bi-search me-1"></i> Consultar RUC
+                        </button>
+                    </div>
+                    <button type="button" class="btn-close ms-auto" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="empEditIdEmpresa">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label form-label-sm" for="empEditNombre">Nombre</label>
+                            <input type="text" id="empEditNombre" class="form-control form-control-sm"
+                                   placeholder="Razón social...">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label form-label-sm" for="empEditNombreComercial">Nombre Comercial</label>
+                            <input type="text" id="empEditNombreComercial" class="form-control form-control-sm"
+                                   placeholder="Nombre comercial...">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label form-label-sm" for="empEditDireccion">Dirección</label>
+                            <input type="text" id="empEditDireccion" class="form-control form-control-sm"
+                                   placeholder="Dirección fiscal...">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label form-label-sm" for="empEditEstado">Estado</label>
+                            <input type="text" id="empEditEstado" class="form-control form-control-sm"
+                                   placeholder="ACTIVO / INACTIVO...">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label form-label-sm" for="empEditCondicion">Condición</label>
+                            <input type="text" id="empEditCondicion" class="form-control form-control-sm"
+                                   placeholder="HABIDO / NO HABIDO...">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label form-label-sm" for="empEditUbigeo">Ubigeo</label>
+                            <input type="text" id="empEditUbigeo" class="form-control form-control-sm"
+                                   placeholder="6 dígitos..." maxlength="6">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label form-label-sm" for="empEditDepartamento">Departamento</label>
+                            <input type="text" id="empEditDepartamento" class="form-control form-control-sm"
+                                   placeholder="Departamento...">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label form-label-sm" for="empEditProvincia">Provincia</label>
+                            <input type="text" id="empEditProvincia" class="form-control form-control-sm"
+                                   placeholder="Provincia...">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label form-label-sm" for="empEditDistrito">Distrito</label>
+                            <input type="text" id="empEditDistrito" class="form-control form-control-sm"
+                                   placeholder="Distrito...">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label form-label-sm" for="empEditTelefono">Teléfono</label>
+                            <input type="text" id="empEditTelefono" class="form-control form-control-sm"
+                                   placeholder="Teléfono...">
+                        </div>
+                        <div class="col-md-8">
+                            <label class="form-label form-label-sm" for="empEditCorreo">Correo</label>
+                            <input type="email" id="empEditCorreo" class="form-control form-control-sm"
+                                   placeholder="correo@empresa.com">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label form-label-sm" for="empEditRepresentante">Representante Legal</label>
+                            <input type="text" id="empEditRepresentante" class="form-control form-control-sm"
+                                   placeholder="Nombre del representante legal...">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label form-label-sm" for="empEditPaginaWeb">Página web</label>
+                            <input type="url" id="empEditPaginaWeb" class="form-control form-control-sm"
+                                   placeholder="https://www.empresa.com">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label form-label-sm" for="empEditObservacion">Observación</label>
+                            <input type="text" id="empEditObservacion" class="form-control form-control-sm"
+                                   placeholder="Observación interna...">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div class="alert alert-success d-none py-1 small w-100" id="empEditRucOk"></div>
+                    <div class="alert alert-danger d-none py-1 small w-100" id="empEditAlerta"></div>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">
+                        Cancelar
+                    </button>
+                    <button type="button" class="btn btn-sm btn-primary" id="empBtnEditarGuardar">
+                        <i class="bi bi-save me-1"></i> Guardar cambios
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div><!-- /empModalEditar -->
+
+
+    <!-- =========================================================
+         MODAL: EMPRESA DESDE BOLETA
+         ========================================================= -->
+    <div class="modal fade" id="empModalBoleta" tabindex="-1" aria-labelledby="empModalBoletaLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="empModalBoletaLabel">
+                        <i class="bi bi-receipt me-2"></i>Empresa detectada en boleta
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="empBoletaIdDocumento">
+
+                    <!-- Alerta dinámica -->
+                    <div id="empBoletaAlerta" class="alert d-none mb-3" role="alert"></div>
+
+                    <!-- RUC identificado -->
+                    <div class="mb-3">
+                        <span class="text-muted small">RUC identificado en la boleta:</span>
+                        <span class="ms-2 fw-semibold font-monospace" id="empBoletaRuc">—</span>
+                    </div>
+
+                    <!-- Datos extraídos de la boleta -->
+                    <h6 class="fw-semibold mb-2">
+                        <i class="bi bi-table me-1 text-secondary"></i>Datos de la boleta
+                    </h6>
+                    <div class="table-responsive mb-3">
+                        <table class="table table-sm table-bordered align-middle mb-0" id="empBoletaDatosTabla">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Campo</th>
+                                    <th>Valor</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="2" class="text-center text-muted py-2">Cargando datos...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Empresa existente (visible solo cuando ya existe en BD) -->
+                    <div id="empBoletaEmpresaExistenteSection" class="d-none">
+                        <h6 class="fw-semibold mb-2">
+                            <i class="bi bi-building-check me-1 text-primary"></i>Empresa existente en el sistema
+                        </h6>
+                        <div class="alert alert-primary py-2 small mb-3">
+                            Ya existe una empresa registrada con este RUC. Puede actualizar sus datos con la información más reciente de la boleta.
+                        </div>
+                    </div>
+
+                </div><!-- /modal-body -->
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button type="button" class="btn btn-success btn-sm" id="empBoletaBtnCrear">
+                        <i class="bi bi-plus-circle me-1"></i> Crear nueva empresa
+                    </button>
+                    <button type="button" class="btn btn-warning btn-sm d-none" id="empBoletaBtnActualizar">
+                        <i class="bi bi-arrow-repeat me-1"></i> Actualizar empresa existente
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div><!-- /empModalBoleta -->
+
+</div><!-- /empModulo -->
+
+</body>
+</html>

@@ -1,0 +1,81 @@
+<div class="container-xxl my-3" th:fragment="lstUsuarios">
+
+	<div class="admin-card card">
+		<div class="admin-card__header">
+			<div>
+				<div class="admin-card__kicker">
+					<span class="badge text-bg-primary">Admin</span>
+					<span class="text-muted ms-2">Gestión de usuarios</span>
+				</div>
+				<h2 class="admin-card__title mb-0">Usuarios</h2>
+			</div>
+
+			<div class="admin-card__actions flex-wrap">
+
+				<!-- FILA 1: filtros lado a lado -->
+				<div class="admin-usersbar__row admin-usersbar__row--filters">
+					<select id="userFilterEstado" class="form-select form-select-sm admin-select">
+						<option value="">Estado: Todos</option>
+						<option value="ACTIVO">Activo</option>
+						<option value="INACTIVO">Inactivo</option>
+					</select>
+
+					<select id="userFilterBoleta" class="form-select form-select-sm admin-select">
+						<option value="">Boleta: Todos</option>
+						<option value="SI">Con boleta</option>
+						<option value="NO">Sin boleta</option>
+					</select>
+				</div>
+
+				<!-- FILA 2: búsqueda debajo + refresh a la derecha -->
+				<div class="admin-usersbar__row admin-usersbar__row--search">
+					<div class="input-group input-group-sm admin-search admin-usersbar__search">
+						<span class="input-group-text"><i class="bi bi-search"></i></span>
+						<input id="userSearchInput" type="search" class="form-control"
+							placeholder="DNI / nombre / correo" />
+					</div>
+
+					<button id="btnUserRefresh" class="btn btn-sm btn-outline-secondary admin-usersbar__refresh"
+						title="Actualizar">
+						<i class="bi bi-arrow-clockwise"></i>
+					</button>
+
+					<div id="userLoader" class="d-flex align-items-center gap-2 d-none admin-usersbar__loader">
+						<div class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></div>
+					</div>
+				</div>
+
+			</div>
+		</div>
+
+		<div class="admin-card__body card-body">
+			<div class="table-responsive admin-tablewrap">
+				<table class="table table-hover mb-0 align-middle" id="tabla-usuarios">
+					<thead>
+						<tr>
+							<th>DNI</th>
+							<th>Usuario</th>
+							<th>Correo</th>
+							<th>Teléfono</th>
+							<th>Estado</th>
+							<th>Docs</th>
+							<th>Últ. actividad</th>
+							<th class="text-end" style="width: 290px;">Acciones</th>
+						</tr>
+					</thead>
+					<tbody id="tbody-usuarios"></tbody>
+				</table>
+			</div>
+
+			<div class="admin-tablebar">
+				<nav aria-label="Paginación usuarios">
+					<ul class="pagination pagination-sm mb-0 justify-content-center" id="userPaginacion"></ul>
+				</nav>
+			</div>
+			
+			<div id="userEmptyState" class="empty-state d-none">
+				No se encontraron usuarios para mostrar.
+			</div>
+		</div>
+	</div>
+</div>

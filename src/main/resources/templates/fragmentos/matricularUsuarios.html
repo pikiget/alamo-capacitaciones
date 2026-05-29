@@ -1,0 +1,247 @@
+<div class="container-xxl my-3" th:fragment="matricularUsuarios">
+    <section class="matriculas-panel">
+
+        <!-- Encabezado del módulo -->
+        <div class="matriculas-header">
+            <div>
+                <h2 class="matriculas-title">
+                    <i class="bi bi-journal-check me-2"></i>
+                    Matrículas
+                </h2>
+                <p class="matriculas-subtitle mb-0">
+                    Consulta, exportación y regularización de matrículas.
+                </p>
+            </div>
+        </div>
+
+        <!-- Tabs de navegación -->
+        <ul class="nav nav-tabs mb-3" id="matTabsNav" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" type="button" data-mat-tab="LISTADO">
+                    <i class="bi bi-table me-1"></i> Listado de matrículas
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" type="button" data-mat-tab="MANUAL">
+                    <i class="bi bi-journal-plus me-1"></i> Matrículas faltantes
+                </button>
+            </li>
+        </ul>
+
+        <!-- ================================================================ -->
+        <!-- TAB 1: LISTADO DE MATRÍCULAS                                     -->
+        <!-- ================================================================ -->
+        <div id="matPanelListado">
+
+            <!-- Filtros -->
+            <div class="matriculas-card mb-3">
+                <div class="matriculas-card__body">
+                    <div class="row g-3 align-items-end">
+
+                        <div class="col-12 col-md-3">
+                            <label for="matListFCampania" class="form-label matriculas-label">Campaña</label>
+                            <select id="matListFCampania" class="form-select form-select-sm">
+                                <option value="">Todas</option>
+                            </select>
+                        </div>
+
+                        <div class="col-12 col-md-3">
+                            <label for="matListFCurso" class="form-label matriculas-label">Curso</label>
+                            <select id="matListFCurso" class="form-select form-select-sm">
+                                <option value="">Todos</option>
+                            </select>
+                        </div>
+
+                        <div class="col-12 col-md-2">
+                            <label for="matListFGrupo" class="form-label matriculas-label">Grupo</label>
+                            <select id="matListFGrupo" class="form-select form-select-sm" disabled>
+                                <option value="">— Campaña primero —</option>
+                            </select>
+                        </div>
+
+                        <div class="col-12 col-md-2">
+                            <label for="matListFEstadoAcademico" class="form-label matriculas-label">Estado académico</label>
+                            <select id="matListFEstadoAcademico" class="form-select form-select-sm">
+                                <option value="">Todos</option>
+                                <option value="APROBADO">APROBADO</option>
+                                <option value="DESAPROBADO">DESAPROBADO</option>
+                                <option value="INDETERMINADO">INDETERMINADO</option>
+                            </select>
+                        </div>
+
+                        <div class="col-12 col-md-2">
+                            <label for="matListFBusqueda" class="form-label matriculas-label">Buscar</label>
+                            <input type="text" id="matListFBusqueda" class="form-control form-control-sm"
+                                   placeholder="DNI, nombre, teléfono…">
+                        </div>
+
+                    </div>
+
+                    <!-- Botones -->
+                    <div class="d-flex gap-2 mt-3 flex-wrap">
+                        <button type="button" id="matListBtnBuscar" class="btn btn-primary btn-sm">
+                            <i class="bi bi-search me-1"></i> Buscar
+                        </button>
+                        <button type="button" id="matListBtnLimpiar" class="btn btn-outline-secondary btn-sm">
+                            <i class="bi bi-eraser me-1"></i> Limpiar
+                        </button>
+                        <button type="button" id="matListBtnExportar" class="btn btn-outline-success btn-sm ms-auto">
+                            <i class="bi bi-file-earmark-excel me-1"></i> Descargar Excel
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Info paginación -->
+            <div class="d-flex justify-content-between align-items-center mb-2 px-1">
+                <span id="matListPagInfo" class="small text-muted"></span>
+                <ul id="matListPagNav" class="pagination pagination-sm mb-0"></ul>
+            </div>
+
+            <!-- Tabla -->
+            <div class="table-responsive">
+                <table class="table table-sm table-hover table-bordered mb-0 align-middle small">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>DNI</th>
+                            <th>Trabajador</th>
+                            <th>Teléfono</th>
+                            <th>Correo</th>
+                            <th>Campaña</th>
+                            <th>Curso</th>
+                            <th>Grupo</th>
+                            <th>Est. académico</th>
+                            <th>Fecha matrícula</th>
+                            <th class="text-center">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="matListTbody">
+                        <tr>
+                            <td colspan="10" class="text-center text-muted py-4">
+                                <span class="spinner-border spinner-border-sm me-2"></span>Cargando…
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Paginación inferior -->
+            <div class="d-flex justify-content-end mt-2">
+                <ul id="matListPagNavBottom" class="pagination pagination-sm mb-0"></ul>
+            </div>
+        </div><!-- /matPanelListado -->
+
+        <!-- ================================================================ -->
+        <!-- TAB 2: MATRÍCULAS FALTANTES                                      -->
+        <!-- ================================================================ -->
+        <div id="matPanelManual" class="d-none">
+
+            <div class="matriculas-card">
+                <div class="matriculas-card__body">
+                    <div class="matriculas-alert">
+                        <i class="bi bi-info-circle"></i>
+                        <div>
+                            <strong>Uso del módulo:</strong>
+                            Este espacio permite regularizar matrículas no cargadas correctamente desde procesos antiguos,
+                            reemplazando registros erróneos de campaña por una matrícula válida asociada a un curso.
+                        </div>
+                    </div>
+
+                    <form id="formMatriculas" class="matriculas-form" autocomplete="off">
+                        <div class="row g-3">
+                            <div class="col-12 col-lg-4">
+                                <label for="mat_campania" class="form-label matriculas-label">Campaña</label>
+                                <select id="mat_campania" class="form-select">
+                                    <option value="">Seleccione una campaña</option>
+                                </select>
+                            </div>
+
+                            <div class="col-12 col-lg-4">
+                                <label for="mat_curso" class="form-label matriculas-label">Curso</label>
+                                <select id="mat_curso" class="form-select" disabled>
+                                    <option value="">Seleccione primero una campaña</option>
+                                </select>
+                            </div>
+
+                            <div class="col-12 col-lg-4">
+                                <label for="mat_dni" class="form-label matriculas-label">DNI del usuario</label>
+                                <input type="text" id="mat_dni" class="form-control"
+                                       inputmode="numeric" maxlength="8"
+                                       placeholder="Ingrese DNI de 8 dígitos">
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mt-1">
+                            <div class="col-12 col-lg-8">
+                                <label for="mat_observacion" class="form-label matriculas-label">Observación</label>
+                                <input type="text" id="mat_observacion" class="form-control"
+                                       placeholder="Ejemplo: matrícula regularizada por inconsistencia en carga histórica">
+                            </div>
+
+                            <div class="col-12 col-lg-4">
+                                <label for="mat_estado_preview" class="form-label matriculas-label">Estado esperado</label>
+                                <input type="text" id="mat_estado_preview" class="form-control"
+                                       value="Pendiente de validación" disabled>
+                            </div>
+                        </div>
+
+                        <div class="matriculas-actions mt-4">
+                            <button type="button" id="btnMatriculasValidar" class="btn btn-outline-primary">
+                                <i class="bi bi-search me-1"></i> Validar
+                            </button>
+                            <button type="button" id="btnMatriculasLimpiar" class="btn btn-outline-secondary">
+                                <i class="bi bi-eraser me-1"></i> Limpiar
+                            </button>
+                            <button type="button" id="btnMatriculasGuardar" class="btn btn-primary" disabled>
+                                <i class="bi bi-save me-1"></i> Generar matrícula
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="matriculas-card mt-4">
+                <div class="matriculas-card__header">
+                    <h3 class="matriculas-section-title mb-0">
+                        <i class="bi bi-clock-history me-2"></i>
+                        Vista previa / resultado
+                    </h3>
+                </div>
+                <div class="matriculas-card__body">
+                    <div id="matriculasResultado" class="matriculas-empty">
+                        Aquí se mostrará la validación previa del DNI, campaña y curso,
+                        así como el resultado final del proceso.
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- /matPanelManual -->
+
+    </section><!-- /matriculas-panel -->
+
+    <!-- ====================================================================== -->
+    <!-- MODAL: Edición de matrícula                                             -->
+    <!-- ====================================================================== -->
+    <div class="modal fade" id="matModalEditar" tabindex="-1" aria-labelledby="matModalEditarLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="matModalEditarLabel">
+                        <i class="bi bi-pencil-square me-2"></i>Editar matrícula
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="matModalEditarBody">
+                    <!-- Contenido inyectado por JS -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary btn-sm" id="matModalEditarBtnGuardar">
+                        <i class="bi bi-save me-1"></i> Guardar cambios
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div><!-- /container -->

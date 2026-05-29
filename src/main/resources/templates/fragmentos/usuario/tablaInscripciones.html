@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+
+<body>
+
+	<th:block th:fragment="tablaCapeco(registros, matriculaPorRegistro)">
+		<div class="table-responsive">
+			<table class="table ins-table align-middle">
+				<thead>
+					<tr>
+						<th>Curso</th>
+						<th>Campaña</th>
+						<th>Fecha inscripción</th>
+						<th>Estado</th>
+						<th>Matrícula</th>
+					</tr>
+				</thead>
+
+				<tbody>
+					<tr th:each="reg : ${registros}">
+						<td th:text="${reg.cursoCampania.curso.nombreCurso}">
+							Nombre del curso
+						</td>
+
+						<td>
+							<span th:text="${reg.campania.codigoCampania}">CAP-2025</span>
+							<small class="text-muted d-block" th:text="${reg.campania.anio}">2025</small>
+						</td>
+
+						<td th:text="${#temporals.format(reg.dateCreate, 'dd/MM/yyyy')}">
+							01/01/2025
+						</td>
+
+						<td>
+							<span class="badge-estado" th:classappend="${reg.estado.name() == 'PRE_REGISTRADO'} ? ' badge-pre' :
+												  (${reg.estado.name() == 'APROBADO'} ? ' badge-aprobado' : ' badge-rechazado')" th:text="${reg.estado}">
+								PRE_REGISTRADO
+							</span>
+						</td>
+
+						<td>
+							<th:block th:with="mat=${matriculaPorRegistro[reg.idRegistro]}">
+								<span th:if="${mat != null and mat.isPresent()}" class="badge-estado" th:classappend="${mat.get().estado.name() == 'VIGENTE'} ? ' badge-vigente' :
+													  (${mat.get().estado.name() == 'CULMINADO'} ? ' badge-culminado' : ' badge-cancelado')"
+									th:text="${mat.get().estado}">
+									VIGENTE
+								</span>
+
+								<span th:unless="${mat != null and mat.isPresent()}" class="text-muted small">
+									—
+								</span>
+							</th:block>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</th:block>
+
+	<th:block th:fragment="tablaScorm(inscripciones)">
+		<div class="table-responsive">
+			<table class="table ins-table align-middle">
+				<thead>
+					<tr>
+						<th>Curso SCORM</th>
+						<th>Fecha inscripción</th>
+						<th>Habilitado hasta</th>
+						<th>Estado</th>
+						<th>Progreso</th>
+						<th>Aprobado</th>
+						<th>Finalización</th>
+					</tr>
+				</thead>
+
+				<tbody>
+					<tr th:each="ins : ${inscripciones}">
+						<td th:text="${ins.nombreCurso}">
+							Curso SCORM
+						</td>
+
+						<td
+							th:text="${ins.fechaInscripcion != null ? #temporals.format(ins.fechaInscripcion, 'dd/MM/yyyy') : '—'}">
+							01/01/2025
+						</td>
+
+						<td
+							th:text="${ins.fechaHabilitacionFin != null ? #temporals.format(ins.fechaHabilitacionFin, 'dd/MM/yyyy') : '—'}">
+							—
+						</td>
+
+						<td>
+							<span class="badge-estado" th:classappend="${ins.estado == 'ACTIVA'} ? ' badge-vigente' :
+												  (${ins.estado == 'EN_CURSO'} ? ' badge-pre' :
+												  (${ins.estado == 'COMPLETADA' or ins.estado == 'APROBADA'} ? ' badge-culminado' :
+												  (${ins.estado == 'VENCIDA'} ? ' badge-cancelado' : ' badge-rechazado')))" th:text="${ins.estado}">
+								ACTIVA
+							</span>
+						</td>
+
+						<td>
+							<div class="progress-cell">
+								<div class="progress progress-sm">
+									<div class="progress-bar"
+										th:style="'width:' + (${ins.progresoPorcentaje != null ? ins.progresoPorcentaje : 0}) + '%'">
+									</div>
+								</div>
+								<small
+									th:text="${ins.progresoPorcentaje != null ? ins.progresoPorcentaje + '%' : '0%'}">
+									0%
+								</small>
+							</div>
+						</td>
+
+						<td>
+							<span th:if="${ins.aprobado == true}" class="badge-estado badge-culminado">Sí</span>
+							<span th:unless="${ins.aprobado == true}" class="badge-estado badge-cancelado">No</span>
+						</td>
+
+						<td
+							th:text="${ins.fechaFinalizacion != null ? #temporals.format(ins.fechaFinalizacion, 'dd/MM/yyyy') : '—'}">
+							—
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</th:block>
+
+</body>
+
+</html>

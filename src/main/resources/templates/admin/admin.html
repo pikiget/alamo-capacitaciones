@@ -1,0 +1,1823 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<title>Panel Admin - CAPA</title>
+
+	<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+
+	<!-- Bootstrap 5 -->
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+	<!-- Icons -->
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+
+	<link rel="stylesheet" href="/css/admin.css" />
+
+
+	<link rel="preconnect" href="https://cdn.jsdelivr.net/" crossorigin>
+
+	<!-- Bootstrap 5 -->
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+	<!-- Icons -->
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+
+	<!-- Font Awesome -->
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+	<!-- Chart.js -->
+	<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+	<!-- Custom CSS -->
+	<link rel="stylesheet" th:href="@{/css/dashboard-general.css}">
+
+	<link rel="stylesheet" href="/css/admin.css" />
+	<link rel="stylesheet" th:href="@{/css/matricular-usuarios.css}">
+	<link rel="stylesheet" th:href="@{/css/bandeja-correo.css}">
+
+</head>
+
+<body class="admin-body">
+
+	<!-- ====== TOPBAR (solo en móvil) ====== -->
+	<header class="admin-topbar d-lg-none">
+		<button class="btn btn-outline-secondary btn-sm" type="button" data-bs-toggle="offcanvas"
+			data-bs-target="#adminSidebarOffcanvas" aria-controls="adminSidebarOffcanvas">
+			<i class="bi bi-list"></i>
+		</button>
+
+		<div class="admin-topbar__brand">
+			<div class="admin-topbar__logo">C</div>
+			<div class="admin-topbar__text">
+				<div class="admin-topbar__title">CAPA Admin</div>
+				<div class="admin-topbar__sub">Panel de administración</div>
+			</div>
+		</div>
+
+		<a class="btn btn-outline-danger btn-sm" th:href="@{/logout}">
+			<i class="bi bi-box-arrow-right"></i>
+		</a>
+	</header>
+
+	<div class="admin-shell">
+
+		<!-- ====== SIDEBAR DESKTOP ====== -->
+		<aside class="admin-sidebar d-none d-lg-flex">
+			<div class="admin-sidebar__brand">
+				<div class="admin-sidebar__logo">C</div>
+				<div class="admin-sidebar__brandText">
+					<div class="admin-sidebar__title">CAPA Admin</div>
+					<div class="admin-sidebar__sub">Gestión interna</div>
+				</div>
+			</div>
+
+			<nav class="admin-sidebar__nav" aria-label="Menú admin">
+				<!-- Importante: mantenemos IDs para que el JS actual funcione -->
+
+				<button id="btnRegistros" type="button" class="admin-navitem admin-navitem--active">
+					<i class="bi bi-clipboard-check"></i>
+					<span>Seguimiento</span>
+				</button>
+
+				<button id="btnGrupos" type="button" class="admin-navitem">
+					<i class="bi bi-collection"></i>
+					<span>Grupos</span>
+				</button>
+
+				<button id="btnImport" type="button" class="admin-navitem">
+					<i class="bi bi-upload"></i>
+					<span>Cargar registros</span>
+				</button>
+
+				<button id="btnUsuarios" type="button" class="admin-navitem">
+					<i class="bi bi-people"></i>
+					<span>Usuarios</span>
+				</button>
+
+				<!-- Botón AHORA NACION
+				<button id="btnReportes" type="button" class="admin-navitem">
+					<i class="bi bi-calendar-check"></i>
+					<span>Ahora Nacion</span>
+				</button>
+				-->
+				
+				<!-- Botón Asistencia -->
+				<button id="btnAsistencia" type="button" class="admin-navitem">
+					<i class="bi bi-calendar-check"></i>
+					<span>Asistencia</span>
+				</button>
+
+				<button id="btnDash" type="button" class="admin-navitem">
+					<i class="bi bi-bar-chart-fill"></i>
+					<span>Dashboard</span>
+				</button>
+
+				<button id="btnDocs" type="button" class="admin-navitem">
+					<i class="bi bi-folder2-open"></i>
+					<span>Documentos</span>
+				</button>
+
+
+				<button id="btnCertificacion" type="button" class="admin-navitem">
+					<i class="bi bi-patch-check"></i>
+					<span>Certificación</span>
+				</button>
+
+				<button id="btnGestionDocumental" type="button" class="admin-navitem">
+					<i class="bi bi-folder-symlink"></i>
+					<span>Gestión documental</span>
+				</button>
+
+				<button id="btnMatriculas" type="button" class="admin-navitem">
+					<i class="bi bi-journal-plus"></i>
+					<span>Matrículas</span>
+				</button>
+
+				<button id="btnEmpresas" type="button" class="admin-navitem">
+					<i class="bi bi-building"></i>
+					<span>Empresas</span>
+				</button>
+
+					<button id="btnScorm" type="button" class="admin-navitem">
+						<i class="bi bi-collection-play"></i>
+						<span>Cursos SCORM</span>
+					</button>
+
+					<button id="btnComunicaciones" type="button" class="admin-navitem">
+						<i class="bi bi-send-check"></i>
+						<span>Comunicaciones</span>
+					</button>
+
+					<button id="btnTareasAlamo" type="button" class="admin-navitem">
+						<i class="bi bi-list-task"></i>
+						<span>Tareas Álamo</span>
+					</button>
+
+				<div class="admin-sidebar__divider"></div>
+
+				<a class="admin-navitem admin-navitem--danger" th:href="@{/logout}">
+					<i class="bi bi-box-arrow-right"></i>
+					<span>Cerrar sesión</span>
+				</a>
+			</nav>
+
+			<div class="admin-sidebar__foot">
+				<div class="small text-muted">
+					<i class="bi bi-shield-lock me-1"></i> Acceso restringido
+				</div>
+			</div>
+		</aside>
+
+		<!-- ====== SIDEBAR MÓVIL (OFFCANVAS) ====== -->
+		<div class="offcanvas offcanvas-start admin-offcanvas d-lg-none" tabindex="-1" id="adminSidebarOffcanvas"
+			aria-labelledby="adminSidebarOffcanvasLabel">
+			<div class="offcanvas-header">
+				<h5 class="offcanvas-title" id="adminSidebarOffcanvasLabel">
+					<i class="bi bi-speedometer2 me-2"></i> CAPA Admin
+				</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+			</div>
+
+			<div class="offcanvas-body">
+				<nav class="admin-sidebar__nav" aria-label="Menú admin móvil">
+
+					<button id="btnRegistrosMobile" type="button" class="admin-navitem admin-navitem--active">
+						<i class="bi bi-clipboard-check"></i>
+						<span>Seguimiento</span>
+					</button>
+
+					<button id="btnGruposMobile" type="button" class="admin-navitem">
+						<i class="bi bi-collection"></i>
+						<span>Grupos</span>
+					</button>
+
+					<button id="btnImportMobile" type="button" class="admin-navitem">
+						<i class="bi bi-upload"></i>
+						<span>Cargar registros</span>
+					</button>
+
+					<button id="btnUsuariosMobile" type="button" class="admin-navitem">
+						<i class="bi bi-people"></i>
+						<span>Usuarios</span>
+					</button>
+
+					<!-- Botón AHORA NACION
+					<button id="btnReportesMobile" type="button" class="admin-navitem">
+						<i class="bi bi-bar-chart-line"></i>
+						<span>Ahora Nación</span>
+					</button>
+					-->
+					
+					<button id="btnAsistenciaMobile" type="button" class="admin-navitem">
+						<i class="bi bi-calendar-check"></i>
+						<span>Asistencia</span>
+					</button>
+
+					<button id="btnDashMobile" type="button" class="admin-navitem">
+						<i class="bi bi-bar-chart-fill"></i>
+						<span>Dashboard</span>
+					</button>
+
+					<button id="btnDocsMobile" type="button" class="admin-navitem">
+						<i class="bi bi-folder2-open"></i>
+						<span>Documentos</span>
+					</button>
+
+
+					<button id="btnCertificacionMobile" type="button" class="admin-navitem">
+						<i class="bi bi-patch-check"></i>
+						<span>Certificación</span>
+					</button>
+					<button id="btnGestionDocumentalMobile" type="button" class="admin-navitem">
+						<i class="bi bi-folder-symlink"></i>
+						<span>Gestión documental</span>
+					</button>
+
+					<button id="btnMatriculasMobile" type="button" class="admin-navitem">
+						<i class="bi bi-journal-plus"></i>
+						<span>Matrículas</span>
+					</button>
+
+					<button id="btnEmpresasMobile" type="button" class="admin-navitem">
+						<i class="bi bi-building"></i>
+						<span>Empresas</span>
+					</button>
+
+						<button id="btnScormMobile" type="button" class="admin-navitem">
+							<i class="bi bi-collection-play"></i>
+							<span>Cursos SCORM</span>
+						</button>
+
+						<button id="btnComunicacionesMobile" type="button" class="admin-navitem">
+							<i class="bi bi-send-check"></i>
+							<span>Comunicaciones</span>
+						</button>
+
+						<button id="btnTareasAlamoMobile" type="button" class="admin-navitem">
+							<i class="bi bi-list-task"></i>
+							<span>Tareas Álamo</span>
+						</button>
+
+					<div class="admin-sidebar__divider"></div>
+
+					<a class="admin-navitem admin-navitem--danger" th:href="@{/logout}">
+						<i class="bi bi-box-arrow-right"></i>
+						<span>Cerrar sesión</span>
+					</a>
+				</nav>
+			</div>
+		</div>
+
+		<!-- ====== CONTENT ====== -->
+		<main class="admin-content">
+			<div class="admin-content__inner container-xxl py-3 py-md-4">
+
+				<!-- Paneles -->
+				<section id="contenedorRegistros" class="admin-panel mt-3">
+					<div th:replace="~{fragmentos/listadoRegistros :: lstRegistros}"></div>
+				</section>
+
+				<section id="contenedorGrupos" class="admin-panel mt-3 d-none">
+					<div th:replace="~{fragmentos/listadoGrupos :: lstGrupos}"></div>
+				</section>
+
+				<section id="contenedorImport" class="admin-panel mt-3 d-none">
+					<div th:replace="~{fragmentos/importPreregistros :: importPreregistros}"></div>
+				</section>
+
+				<section id="contenedorUsuarios" class="admin-panel mt-3 d-none">
+					<div th:replace="~{fragmentos/listadoUsuarios :: lstUsuarios}"></div>
+				</section>
+
+				<!---->
+				<section id="contenedorReportes" class="admin-panel mt-3 d-none">
+					<div th:replace="~{fragmentos/listadoReportes :: lstReportes}"></div>
+				</section>
+				
+				
+				<section id="contenedorAsistencia" class="admin-panel mt-3 d-none">
+					<div th:replace="~{fragmentos/listadoAsistencias :: lstAsistencias}"></div>
+				</section>
+
+				<section id="contenedorDash" class="admin-panel mt-3 d-none">
+					<div th:replace="~{fragmentos/dashboard-general :: dashboardGeneral}"></div>
+				</section>
+
+				<section id="contenedorDocs" class="admin-panel mt-3 d-none">
+					<div th:replace="~{fragmentos/cargaDocumentos :: cargaDocumentos}"></div>
+				</section>
+
+
+				<section id="contenedorCertificacion" class="admin-panel mt-3 d-none">
+					<div th:replace="~{fragmentos/cargaCertificados :: cargaCertificacion}"></div>
+				</section>
+
+				<section id="contenedorGestionDocumental" class="admin-panel mt-3 d-none">
+					<div th:replace="~{fragmentos/gestionDocumental :: gestionDocumental}"></div>
+				</section>
+
+				<section id="contenedorMatriculas" class="admin-panel mt-3 d-none">
+					<div th:replace="~{fragmentos/matricularUsuarios :: matricularUsuarios}"></div>
+				</section>
+
+				<section id="contenedorEmpresas" class="admin-panel mt-3 d-none">
+					<div th:replace="~{fragmentos/empresas :: empresas}"></div>
+				</section>
+
+					<section id="contenedorScorm" class="admin-panel mt-3 d-none">
+						<div th:replace="~{fragmentos/scormAdmin :: scormAdmin}"></div>
+					</section>
+
+					<section id="contenedorComunicaciones" class="admin-panel mt-3 d-none">
+						<div th:replace="~{fragmentos/comunicaciones :: comunicaciones}"></div>
+					</section>
+
+					<section id="contenedorTareasAlamo" class="admin-panel mt-3 d-none">
+						<div th:replace="~{fragmentos/tareasAlamo :: tareasAlamo}"></div>
+					</section>
+
+			</div>
+		</main>
+
+	</div>
+
+	<!-- ===================== MODALES (los tuyos) ===================== -->
+
+	<!-- MODAL DE SEGUIMIENTO -->
+	<div class="modal fade" id="modalSeguimiento" tabindex="-1" aria-labelledby="modalSeguimientoLabel"
+		aria-hidden="true">
+		<div class="modal-dialog modal-dialog-centered modal-lg modal-seguimiento-dialog">
+			<div class="modal-content modal-seguimiento">
+				<div class="modal-header modal-seguimiento__header">
+					<h5 class="modal-title" id="modalSeguimientoLabel">
+						<i class="bi bi-clipboard-check me-2"></i>
+						Seguimiento del cliente
+					</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+				</div>
+
+				<div class="modal-body modal-seguimiento__body p-0">
+					<input type="hidden" id="seg_idRegistro">
+
+					<!-- ══ TABS PRINCIPALES DEL MODAL ══ -->
+					<ul class="nav nav-tabs seg-main-tabs px-3 pt-2 border-bottom" role="tablist" id="segMainTabs">
+						<li class="nav-item" role="presentation">
+							<button class="nav-link active fw-semibold"
+									id="segMainBtnSeg"
+									data-bs-toggle="tab"
+									data-bs-target="#segTabPaneSeg"
+									type="button"
+									role="tab">
+								<i class="bi bi-clipboard-check me-1"></i> Seguimiento
+							</button>
+						</li>
+
+						<li class="nav-item" role="presentation">
+							<button class="nav-link fw-semibold"
+									id="segMainBtnContacto"
+									data-bs-toggle="tab"
+									data-bs-target="#segTabPaneContacto"
+									type="button"
+									role="tab"
+									onclick="if(typeof BandejaCorreo!=='undefined') BandejaCorreo.recargarChats()">
+								<i class="bi bi-chat-left-dots me-1"></i> Contacto con el trabajador
+								<span class="bandeja-tab-badge d-none" id="segContactoBadge"></span>
+							</button>
+						</li>
+					</ul>
+
+					<div class="tab-content seg-main-tab-content">
+
+					<!-- ══ TAB 1: SEGUIMIENTO ══ -->
+					<div class="tab-pane fade show active" id="segTabPaneSeg" role="tabpanel">
+					<div class="px-3 py-2">
+
+					<!-- ===== SECCIÓN 1: DATOS DEL CLIENTE ===== -->
+					<div class="seg-section">
+						<div class="seg-section__head">
+							<div class="seg-section__title">
+								<i class="bi bi-person-badge me-2"></i> Datos del cliente
+							</div>
+						</div>
+
+						<div class="row g-3">
+							<div class="col-md-6">
+								<label class="form-label">Cliente</label>
+								<input type="text" id="seg_cliente" class="form-control seg-readonly" disabled>
+							</div>
+							<div class="col-md-6">
+								<label class="form-label">Correo</label>
+								<input type="text" id="seg_correo" class="form-control seg-readonly" disabled>
+							</div>
+
+							<div class="col-md-6">
+								<label class="form-label">DNI</label>
+								<input type="text" id="seg_dni" class="form-control seg-readonly" disabled>
+							</div>
+							<div class="col-md-6">
+								<label class="form-label">Teléfono</label>
+								<input type="text" id="seg_telefono" class="form-control seg-readonly" disabled>
+							</div>
+						</div>
+
+						<div class="d-flex justify-content-end mt-2">
+							<button type="button" class="btn btn-sm btn-link seg-link" id="btnEditarCliente">
+								<i class="bi bi-pencil-square me-1"></i> Editar datos
+							</button>
+						</div>
+
+					</div>
+
+					<!-- ===== SECCIÓN 2: ESTADO / SEGUIMIENTO ===== -->
+					<div class="seg-section">
+						<div class="seg-section__head">
+							<div class="seg-section__title">
+								<i class="bi bi-activity me-2"></i> Estado y seguimiento
+							</div>
+						</div>
+
+						<div class="row g-3">
+
+							<div class="col-12">
+								<div id="seg_dpi_prev_wrap" class="d-none">
+									<div class="alert alert-danger py-2 mb-0 d-flex align-items-center gap-2">
+										<i class="bi bi-exclamation-triangle-fill"></i>
+										<div>
+											<div class="fw-semibold">DPI previo detectado</div>
+											<div class="small" id="seg_dpi_prev_text">—</div>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<div class="col-md-6">
+								<label class="form-label">Etapa</label>
+								<div id="seg_etapa_badge"
+									class="form-control bg-light seg-readonly d-flex align-items-center">
+									—
+								</div>
+							</div>
+
+							<div class="col-md-6">
+								<label class="form-label">Semáforo</label>
+								<select id="seg_semaforo" class="form-select">
+									<option value="">—</option>
+									<option value="ROJO">ROJO</option>
+									<option value="AMARILLO">AMARILLO</option>
+									<option value="VERDE">VERDE</option>
+								</select>
+							</div>
+
+							<div class="col-md-6">
+								<label class="form-label">¿Es aportante?</label>
+								<select id="seg_es_aportante" class="form-select">
+									<option value="">—</option>
+									<option value="SI">SI</option>
+									<option value="NO">NO</option>
+								</select>
+							</div>
+
+							<div class="col-md-6">
+								<label class="form-label">Estado boleta</label>
+								<select id="seg_estado_boleta" class="form-select">
+									<option value="">—</option>
+									<option value="PENDIENTE">PENDIENTE</option>
+									<option value="SI_ENVIO">SI ENVIO</option>
+									<option value="NO_ENVIO">NO ENVIO</option>
+								</select>
+							</div>
+						</div>
+
+						<div class="col-12">
+							<label class="form-label">Observación</label>
+							<textarea id="seg_observacion" rows="3" class="form-control"></textarea>
+						</div>
+
+						<div class="d-flex justify-content-end mt-2">
+							<button type="button" class="btn btn-sm btn-link seg-link" id="btnSegVerDocs">
+								<i class="bi bi-folder2-open me-1"></i> Documentos
+							</button>
+						</div>
+
+						<!-- Panel integrado de documentos (dentro del modal seguimiento) -->
+						<div class="collapse mt-2" id="segDocsCollapse">
+							<div class="seg-panel">
+								<div class="d-flex justify-content-between align-items-center mb-2">
+									<div class="small text-muted">
+										<i class="bi bi-paperclip me-1"></i>
+										Documentos del cliente
+									</div>
+									<button type="button" class="btn btn-sm btn-outline-secondary"
+										id="btnSegDocsRefrescar">
+										<i class="bi bi-arrow-clockwise me-1"></i> Refrescar
+									</button>
+								</div>
+
+								<div id="segDocsBody">
+									<!-- Se llena por JS -->
+								</div>
+							</div>
+						</div>
+
+					</div>
+
+
+					<!-- ===== SECCIÓN 5: ACCIONES RÁPIDAS ===== -->
+					<div class="seg-section">
+						<div class="seg-section__head">
+							<div class="seg-section__title">
+								<i class="bi bi-lightning-charge me-2"></i> Acciones rápidas
+							</div>
+						</div>
+
+						<!-- Acciones de registro -->
+						<div class="row g-3">
+							<div class="col-md-6">
+								<label class="form-label mb-1">Registrar llamada</label>
+								<div class="seg-inline">
+									<select id="seg_llamada_resultado" class="form-select">
+										<option value="">Resultado...</option>
+										<option value="CONTESTO">CONTESTÓ</option>
+										<option value="NO_CONTESTO">NO CONTESTÓ</option>
+										<option value="NO_APLICA">NO APLICA</option>
+									</select>
+									<button type="button" class="btn btn-outline-primary" id="btnRegistrarLlamada">
+										<i class="bi bi-telephone me-1"></i> Registrar
+									</button>
+								</div>
+							</div>
+
+							<div class="col-md-6">
+								<label class="form-label mb-1">Registrar mensaje enviado</label>
+								<div class="seg-inline">
+									<select id="seg_msg_ref" class="form-select">
+										<option value="">Plantilla...</option>
+										<option value="NO_RESPONDIO_1">NO RESPONDIÓ</option>
+										<option value="RECORDATORIO_1">RECORDATORIÓ</option>
+									</select>
+									<button type="button" class="btn btn-outline-primary" id="btnRegistrarMensaje">
+										<i class="bi bi-whatsapp me-1"></i> Registrar
+									</button>
+								</div>
+							</div>
+						</div>
+
+						<!-- Nota rápida (compartida) -->
+						<div class="row g-3 mb-3">
+							<div class="col-12">
+								<label class="form-label mb-1">Nota rápida (opcional)</label>
+								<input type="text" id="seg_evento_nota" class="form-control"
+									placeholder="Ej: Indicó que trabaja en obra, recontactar mañana...">
+							</div>
+						</div>
+
+						<!-- ===== Panel de comunicaciones: SMS + Correo ===== -->
+						<div class="comm-panel mt-3">
+							<div class="comm-panel__header">
+								<span class="comm-panel__label">Enviar comunicación</span>
+								<ul class="nav nav-tabs comm-panel__tabs border-0" role="tablist">
+									<li class="nav-item" role="presentation">
+										<button class="nav-link active" data-bs-toggle="tab" data-bs-target="#commSms"
+											type="button" role="tab">
+											<i class="bi bi-chat-dots me-1"></i> SMS
+										</button>
+									</li>
+									<li class="nav-item" role="presentation">
+										<button class="nav-link" data-bs-toggle="tab" data-bs-target="#commCorreo"
+											type="button" role="tab">
+											<i class="bi bi-envelope me-1"></i> Correo
+										</button>
+									</li>
+								</ul>
+							</div>
+
+							<div class="tab-content comm-panel__body">
+
+								<!-- ===== SMS ===== -->
+								<div class="tab-pane fade show active" id="commSms" role="tabpanel">
+									<div class="row g-2">
+										<div class="col-12 col-md-5">
+											<label class="form-label mb-1 small text-muted">Plantilla</label>
+											<select id="seg_sms_plantilla" class="form-select form-select-sm">
+												<option value="">Plantilla…</option>
+												<option value="recordatorio">Recordatorio</option>
+												<option value="no_respondio">No respondió</option>
+												<option value="bienvenida">Bienvenida</option>
+											</select>
+										</div>
+										<div class="col-12">
+											<label class="form-label mb-1 small text-muted">Mensaje</label>
+											<textarea id="seg_sms_mensaje" class="form-control form-control-sm" rows="3"
+												placeholder="Escribe el mensaje…"></textarea>
+										</div>
+										<div class="col-12 d-flex justify-content-end">
+											<button type="button" class="btn btn-sm btn-success" id="btnEnviarSms">
+												<i class="bi bi-send me-1"></i> Enviar SMS
+											</button>
+										</div>
+									</div>
+								</div>
+
+								<!-- ===== Correo ===== -->
+								<div class="tab-pane fade" id="commCorreo" role="tabpanel">
+									<div class="row g-3">
+										<div class="col-md-6">
+											<label class="form-label mb-1">Tipo de proceso <span class="text-danger">*</span></label>
+											<select class="form-select form-select-sm" id="seg_correo_tipo_proceso">
+												<option value="">Selecciona...</option>
+												<option value="SOLICITUD_DOCUMENTOS">Solicitud de documentos</option>
+												<option value="ENVIO_ENLACE_ZOOM">Envío de enlace Zoom</option>
+												<option value="RECORDATORIO_NO_CONTESTO">Recordatorio - No contestó</option>
+												<option value="CONFIRMACION_PREINSCRIPCION">Confirmación de preinscripción</option>
+												<option value="SEGUIMIENTO_GENERAL">Seguimiento general</option>
+												<option value="OTRO">Otro</option>
+											</select>
+										</div>
+										<div class="col-md-6">
+											<label class="form-label mb-1">Asunto</label>
+											<input type="text" class="form-control" id="seg_correo_asunto"
+												placeholder="Ej: Confirmación de inscripción">
+										</div>
+										<div class="col-md-6">
+											<label class="form-label mb-1">Adjuntos</label>
+											<input type="file" class="form-control" id="seg_correo_files" multiple
+												accept="image/*,.pdf,.doc,.docx,.xls,.xlsx">
+										</div>
+										<div class="col-12">
+											<label class="form-label mb-1">Cuerpo</label>
+											<textarea class="form-control" id="seg_correo_cuerpo" rows="4"
+												placeholder="Escribe el mensaje del correo..."></textarea>
+										</div>
+										<div class="col-12 d-flex justify-content-end gap-2 align-items-center">
+											<small class="text-muted" id="seg_correo_tipo_hint" style="display:none">
+												<i class="bi bi-info-circle me-1"></i>Se creará una conversación en "Contacto"
+											</small>
+											<button type="button" class="btn btn-sm btn-gmail" id="btnRegistrarCorreo">
+												<i class="bi bi-send me-1"></i> Enviar correo
+											</button>
+										</div>
+									</div>
+								</div>
+
+							</div>
+						</div>
+						<hr class="my-3">
+
+						<!-- Historial operativo -->
+						<ul class="nav nav-pills gap-2" id="segHistTabs" role="tablist">
+							<li class="nav-item" role="presentation">
+								<button class="nav-link active" id="tabLlamadas" data-bs-toggle="pill"
+									data-bs-target="#paneLlamadas" type="button" role="tab">
+									<i class="bi bi-telephone me-1"></i> Llamadas
+								</button>
+							</li>
+							<li class="nav-item" role="presentation">
+								<button class="nav-link" id="tabMensajes" data-bs-toggle="pill"
+									data-bs-target="#paneMensajes" type="button" role="tab">
+									<i class="bi bi-whatsapp me-1"></i> Mensajes
+								</button>
+							</li>
+							<li class="nav-item" role="presentation">
+								<button class="nav-link" id="tabCorreos" data-bs-toggle="pill"
+									data-bs-target="#paneCorreos" type="button" role="tab">
+									<i class="bi bi-envelope me-1"></i> Correos
+								</button>
+							</li>
+							<li class="nav-item" role="presentation">
+								<button class="nav-link" id="tabSms" data-bs-toggle="pill" data-bs-target="#paneSms"
+									type="button" role="tab">
+									<i class="bi bi-chat-dots me-1"></i> SMS
+								</button>
+							</li>
+						</ul>
+
+						<div class="tab-content mt-3">
+							<!-- ===== Llamadas ===== -->
+							<div class="tab-pane fade show active" id="paneLlamadas" role="tabpanel">
+								<div class="d-flex justify-content-between align-items-center mb-2">
+									<div class="small text-muted">Historial de llamadas registradas.</div>
+
+									<div class="d-flex gap-2 align-items-center">
+										<button class="btn btn-sm btn-outline-secondary" type="button"
+											id="btnRefrescarLlamadas">
+											<i class="bi bi-arrow-clockwise me-1"></i> Actualizar
+										</button>
+
+										<button class="btn btn-sm btn-outline-primary" type="button"
+											data-bs-toggle="collapse" data-bs-target="#seg_llamadas_collapse"
+											aria-expanded="false" aria-controls="seg_llamadas_collapse"
+											id="btnToggleLlamadas">
+											<i class="bi bi-chevron-down"></i>
+											<span class="d-none d-sm-inline">Expandir</span>
+										</button>
+									</div>
+								</div>
+
+								<!-- Por defecto: COLAPSADO -->
+								<div class="collapse" id="seg_llamadas_collapse">
+									<div id="seg_llamadas_list" class="seg-panel"></div>
+								</div>
+							</div>
+
+
+							<!-- ===== Mensajes ===== -->
+							<div class="tab-pane fade" id="paneMensajes" role="tabpanel">
+								<div class="d-flex justify-content-between align-items-center mb-2">
+									<div class="small text-muted">Mensajes enviados y su estado de resultado.</div>
+
+									<div class="d-flex gap-2 align-items-center">
+										<button class="btn btn-sm btn-outline-secondary" type="button"
+											id="btnRefrescarMensajes">
+											<i class="bi bi-arrow-clockwise me-1"></i> Actualizar
+										</button>
+
+										<button class="btn btn-sm btn-outline-primary" type="button"
+											data-bs-toggle="collapse" data-bs-target="#seg_mensajes_collapse"
+											aria-expanded="false" aria-controls="seg_mensajes_collapse"
+											id="btnToggleMensajes">
+											<i class="bi bi-chevron-down"></i>
+											<span class="d-none d-sm-inline">Expandir</span>
+										</button>
+									</div>
+								</div>
+
+								<!-- Por defecto: COLAPSADO -->
+								<div class="collapse" id="seg_mensajes_collapse">
+									<div id="seg_mensajes_list" class="seg-panel"></div>
+								</div>
+							</div>
+
+							<!-- ===== Correos ===== -->
+							<div class="tab-pane fade" id="paneCorreos" role="tabpanel">
+								<div class="d-flex justify-content-between align-items-center mb-2">
+									<div class="small text-muted">Historial de correos enviados (SendGrid).</div>
+
+									<div class="d-flex gap-2 align-items-center">
+										<button class="btn btn-sm btn-outline-secondary" type="button"
+											id="btnRefrescarCorreos">
+											<i class="bi bi-arrow-clockwise me-1"></i> Actualizar
+										</button>
+
+										<button class="btn btn-sm btn-outline-primary" type="button"
+											data-bs-toggle="collapse" data-bs-target="#seg_correos_collapse"
+											aria-expanded="false" aria-controls="seg_correos_collapse"
+											id="btnToggleCorreos">
+											<i class="bi bi-chevron-down"></i>
+											<span class="d-none d-sm-inline">Expandir</span>
+										</button>
+									</div>
+								</div>
+
+								<!-- Por defecto: COLAPSADO -->
+								<div class="collapse" id="seg_correos_collapse">
+									<div id="seg_correos_list" class="seg-panel"></div>
+								</div>
+							</div>
+
+							<!-- ===== SMS ===== -->
+							<div class="tab-pane fade" id="paneSms" role="tabpanel">
+								<div class="d-flex justify-content-between align-items-center mb-2">
+									<div class="small text-muted">SMS enviados vía n8n y su estado de entrega.</div>
+									<button class="btn btn-sm btn-outline-secondary" type="button" id="btnRefrescarSms">
+										<i class="bi bi-arrow-clockwise me-1"></i> Actualizar
+									</button>
+								</div>
+								<div id="seg_sms_list" class="seg-panel"></div>
+							</div>
+
+						</div>
+					</div>
+
+					<!-- ===== SECCIÓN 3: CONTACTO / ACCIONES ===== -->
+					<div class="seg-section">
+						<div class="seg-section__head">
+							<div class="seg-section__title">
+								<i class="bi bi-telephone me-2"></i> Contacto y acciones
+							</div>
+						</div>
+
+						<div class="row g-3">
+							<div class="col-md-6">
+								<label class="form-label">Fecha llamada</label>
+								<div class="input-icon">
+									<i class="bi bi-calendar-event"></i>
+									<input type="datetime-local" id="seg_fecha_llamada"
+										class="form-control input-fecha">
+								</div>
+							</div>
+
+							<div class="col-md-6">
+								<label class="form-label">Condición llamada</label>
+								<select id="seg_condicion_llamada" class="form-select">
+									<option value="">Seleccione...</option>
+									<option value="CONTESTO">CONTESTÓ</option>
+									<option value="NO_APLICA">NO APLICA</option>
+									<option value="NO_CONTESTO">NO CONTESTÓ</option>
+									<option value="NO_CONTACTADO">NO CONTACTADO</option>
+								</select>
+							</div>
+
+							<div class="col-md-4">
+								<label class="form-label">Procedencia</label>
+								<select id="seg_procedencia" class="form-select">
+									<option value="INDETERMINADO">INDETERMINADO</option>
+									<option value="FB">FACEBOOK</option>
+									<option value="IG">INSTAGRAM</option>
+									<option value="WHATSAPP">WHATSAPP</option>
+									<option value="PLATAFORMA">PLATAFORMA</option>
+								</select>
+							</div>
+
+							<div class="col-md-8">
+								<label class="form-label d-block">Acciones</label>
+								<div class="checks-grid seg-checks">
+									<label class="check-item"><input type="checkbox"
+											id="seg_mensaje_enviado"><span>Mensaje enviado</span></label>
+									<label class="check-item"><input type="checkbox"
+											id="seg_mensaje_respondio"><span>Respondió mensaje</span></label>
+									<label class="check-item"><input type="checkbox"
+											id="seg_link_zoom_enviado"><span>Link Zoom enviado</span></label>
+									<label class="check-item"><input type="checkbox" id="seg_ingreso_zoom"><span>Ingresó
+											a Zoom</span></label>
+
+
+									<label class="check-item oculto-salvado-zoom">
+										<input type="checkbox" id="seg_salvado_zoom">
+										<span>Salvado en Zoom</span>
+									</label>
+
+
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- ===== SECCIÓN 4: CIERRE / OBSERVACIÓN ===== -->
+					<div class="seg-section">
+						<div class="seg-section__head">
+							<div class="seg-section__title">
+								<i class="bi bi-flag me-2"></i> Cierre del proceso
+							</div>
+						</div>
+
+						<div class="row g-3">
+							<div class="col-md-6">
+								<label class="form-label">Corte campaña</label>
+								<input type="text" id="seg_corte_campania" class="form-control">
+							</div>
+
+							<div class="col-md-6">
+								<label class="form-label">Condición final</label>
+								<select id="seg_condicion_final" class="form-select">
+									<option value="">Seleccione...</option>
+									<option value="MATRICULADO">MATRICULADO</option>
+									<option value="NO MATRICULADO">NO MATRICULADO</option>
+								</select>
+							</div>
+						</div>
+					</div>
+
+					<!-- ===== SECCIÓN 6: HISTORIAL (COLLAPSE) ===== -->
+					<div class="seg-section">
+						<div class="d-flex justify-content-between align-items-center">
+							<div>
+								<div class="seg-section__title">
+									<i class="bi bi-clock-history me-2"></i> Historial de eventos
+								</div>
+								<div class="text-muted small">Registro de contactos, proceso y acciones.</div>
+							</div>
+
+							<div class="d-flex gap-2 align-items-center">
+								<button type="button" class="btn btn-sm btn-outline-secondary" id="btnRefreshEventos">
+									<i class="bi bi-arrow-clockwise"></i>
+								</button>
+
+								<button class="btn btn-sm btn-outline-primary" type="button" data-bs-toggle="collapse"
+									data-bs-target="#seg_eventos_collapse" aria-expanded="false"
+									aria-controls="seg_eventos_collapse" id="btnToggleEventos">
+									<i class="bi bi-chevron-down"></i>
+									<span class="d-none d-sm-inline">Expandir</span>
+								</button>
+							</div>
+						</div>
+
+						<!-- Por defecto: COLAPSADO (sin 'show') -->
+						<div class="collapse mt-2" id="seg_eventos_collapse">
+							<div id="seg_eventos"></div>
+						</div>
+					</div>
+
+				</div><!-- /px-3 py-2 -->
+				</div><!-- /tab-pane TAB 1 -->
+
+					<!-- ══ TAB 2: CONTACTO CON EL TRABAJADOR ══ -->
+					<div class="tab-pane fade" id="segTabPaneContacto" role="tabpanel">
+					<div class="bandeja-tab-wrap">
+
+					<!-- Tabs de canal: Email | WhatsApp -->
+					<ul class="nav bandeja-nav px-3 pt-2" id="bandejaMainTabs" role="tablist">
+						<li class="nav-item" role="presentation">
+							<button class="nav-link active" id="bandejaTabEmail"
+								data-bs-toggle="tab" data-bs-target="#bandejaEmailPane"
+								type="button" role="tab"
+								onclick="BandejaCorreo.recargarChats()">
+								<i class="bi bi-envelope me-1"></i> Email
+							</button>
+						</li>
+						<li class="nav-item" role="presentation">
+							<button class="nav-link" id="bandejaTabWhatsapp"
+								type="button" role="tab" disabled title="Próximamente">
+								<i class="bi bi-whatsapp me-1"></i> WhatsApp
+								<span class="bandeja-soon-badge">Próximamente</span>
+							</button>
+						</li>
+					</ul>
+
+					<div class="tab-content">
+						<!-- ── EMAIL ── -->
+						<div class="tab-pane fade show active" id="bandejaEmailPane" role="tabpanel">
+							<div class="bandeja-email-wrap">
+
+								<!-- Toolbar -->
+								<div class="bandeja-toolbar">
+									<div class="bandeja-toolbar__group">
+										<div>
+											<div class="bandeja-toolbar__title">
+												<i class="bi bi-envelope-open me-1"></i> Conversaciones de correo
+											</div>
+										</div>
+									</div>
+
+									<div class="bandeja-toolbar__group">
+										<button class="btn btn-sm btn-outline-secondary bandeja-btn bandeja-btn-outline"
+												id="btnBandejaSincronizar"
+												onclick="BandejaCorreo.sincronizar()">
+											<i class="bi bi-arrow-clockwise me-1"></i> Actualizar
+										</button>
+									</div>
+								</div>
+
+								<!-- Cuerpo dos columnas -->
+								<div class="bandeja-body">
+									<!-- Columna izquierda: lista de chats -->
+									<div class="bandeja-list" id="bandejaListChats">
+										<div class="bandeja-empty">
+											<i class="bi bi-envelope-open" style="font-size:1.5rem;opacity:.3"></i>
+											<div>Abre un registro para ver sus conversaciones</div>
+										</div>
+									</div>
+
+									<!-- Columna derecha: detalle -->
+									<div class="bandeja-detail" id="bandejaDetalle">
+										<div class="bandeja-detail__placeholder">
+											<i class="bi bi-envelope"></i>
+											<span>Selecciona una conversación</span>
+										</div>
+									</div>
+								</div>
+
+							</div>
+						</div>
+
+						<!-- ── WHATSAPP placeholder ── -->
+						<div class="tab-pane fade" id="bandejaWhatsappPane" role="tabpanel">
+							<div class="text-center py-4 text-muted">
+								<i class="bi bi-whatsapp" style="font-size:2rem;opacity:.3"></i>
+								<p class="mt-2 small">La integración con WhatsApp estará disponible próximamente.</p>
+							</div>
+						</div>
+					</div>
+				</div><!-- /bandeja-tab-wrap -->
+				</div><!-- /tab-pane TAB 2 -->
+				</div><!-- /tab-content seg-main-tab-content -->
+				</div><!-- /modal-body -->
+
+				<div class="modal-footer modal-seguimiento__footer">
+					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+					<button type="button" class="btn btn-primary modal-seg-footer-guardar" id="btnGuardarSeguimiento">
+						<i class="bi bi-save2 me-1"></i>Guardar
+					</button>
+				</div>
+
+			</div>
+
+		</div>
+
+	</div>
+
+
+	<!-- MODAL MATRICULA (extra) -->
+	<div class="modal fade" id="modalMatricula" tabindex="-1" aria-hidden="true">
+		<div class="modal-dialog modal-dialog-centered">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h5 class="modal-title">
+						<i class="bi bi-card-checklist me-2"></i>Datos de matrícula
+					</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+				</div>
+
+				<div class="modal-body">
+					<div class="mb-2">
+						<label class="form-label">Código de matrícula <span class="text-danger">*</span></label>
+						<input type="text" id="mat_codigo" class="form-control" maxlength="50"
+							placeholder="Ej: MAT-2026-01" />
+						<div class="form-text">Obligatorio para cerrar como MATRICULADO.</div>
+					</div>
+
+					<div class="row g-2">
+						<div class="col-6">
+							<label class="form-label">Inicio de clase</label>
+							<input type="date" id="mat_inicio" class="form-control" />
+						</div>
+						<div class="col-6">
+							<label class="form-label">Término de clase</label>
+							<input type="date" id="mat_termino" class="form-control" />
+						</div>
+					</div>
+				</div>
+
+				<div class="modal-footer">
+					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+					<button type="button" class="btn btn-primary" id="btnConfirmarMatricula">
+						Confirmar matrícula
+					</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+	<!-- MODAL DOCUMENTOS ADMIN -->
+	<div class="modal fade" id="modalDocumentosAdmin" tabindex="-1" aria-hidden="true">
+		<div class="modal-dialog modal-dialog-centered modal-lg">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h5 class="modal-title">
+						<i class="bi bi-folder2-open me-2"></i>
+						Documentos del cliente
+					</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+				</div>
+				<div class="modal-body" id="modalDocsAdminBody"></div>
+			</div>
+		</div>
+	</div>
+
+	<!-- MODAL USUARIO -->
+	<div class="modal fade" id="modalUsuarioAdmin" tabindex="-1" aria-hidden="true">
+		<div class="modal-dialog modal-dialog-centered modal-lg modal-usuario-dialog">
+			<div class="modal-content modal-usuario">
+
+				<div class="modal-header modal-usuario__header">
+					<h5 class="modal-title"><i class="bi bi-person-badge me-2"></i>Usuario</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+				</div>
+
+				<div class="modal-body modal-usuario__body">
+					<input type="hidden" id="usr_idUsuario">
+					<input type="hidden" id="usr_idPersona">
+
+					<div class="usr-topcard d-flex justify-content-between align-items-start mb-3">
+						<div>
+							<div class="small text-muted">DNI</div>
+							<div class="fw-semibold" id="usr_dni_readonly">—</div>
+						</div>
+						<div class="text-end">
+							<div class="small text-muted">Estado</div>
+							<div id="usr_estado_badge">—</div>
+						</div>
+					</div>
+
+					<div class="row g-2">
+						<div class="col-md-6">
+							<label class="form-label">Nombres</label>
+							<input type="text" class="form-control" id="usr_nombres">
+						</div>
+						<div class="col-md-6">
+							<label class="form-label">Apellidos</label>
+							<input type="text" class="form-control" id="usr_apellidos">
+						</div>
+						<div class="col-md-6">
+							<label class="form-label">Correo</label>
+							<input type="email" class="form-control" id="usr_correo">
+						</div>
+						<div class="col-md-6">
+							<label class="form-label">Teléfono</label>
+							<input type="text" class="form-control" id="usr_telefono" inputmode="numeric">
+						</div>
+					</div>
+
+					<hr class="my-3">
+
+					<div class="row g-2">
+						<div class="col-md-4">
+							<label class="form-label">Sexo</label>
+							<select class="form-select" id="usr_sexo">
+								<option value="">—</option>
+								<option value="M">Masculino</option>
+								<option value="F">Femenino</option>
+							</select>
+						</div>
+
+						<div class="col-md-4">
+							<label class="form-label">Fecha nacimiento</label>
+							<input type="date" class="form-control" id="usr_fecha_nacimiento">
+						</div>
+
+						<div class="col-md-4">
+							<label class="form-label">Edad</label>
+							<input type="text" class="form-control" id="usr_edad" disabled>
+						</div>
+
+						<div class="col-md-4">
+							<label class="form-label">Estado civil</label>
+							<input type="text" class="form-control" id="usr_estado_civil" placeholder="Ej: Soltero(a)">
+						</div>
+
+						<div class="col-md-4">
+							<label class="form-label">Nivel educativo</label>
+							<input type="text" class="form-control" id="usr_nivel_educativo"
+								placeholder="Ej: Secundaria completa">
+						</div>
+
+						<div class="col-md-4">
+							<label class="form-label">Cargo</label>
+							<select class="form-select" id="usr_id_cargo">
+								<option value="">—</option>
+							</select>
+						</div>
+
+						<div class="col-12">
+							<label class="form-label">Dirección</label>
+							<input type="text" class="form-control" id="usr_direccion" placeholder="Dirección actual">
+						</div>
+
+						<div class="col-md-4">
+							<label class="form-label">Departamento</label>
+							<select class="form-select" id="usr_id_departamento">
+								<option value="">—</option>
+							</select>
+						</div>
+
+						<div class="col-md-4">
+							<label class="form-label">Provincia</label>
+							<select class="form-select" id="usr_id_provincia">
+								<option value="">—</option>
+							</select>
+						</div>
+
+						<div class="col-md-4">
+							<label class="form-label">Distrito</label>
+							<select class="form-select" id="usr_id_distrito">
+								<option value="">—</option>
+							</select>
+						</div>
+					</div>
+
+					<hr class="my-3">
+
+					<div class="row g-2">
+						<div class="col-md-6">
+							<div class="small text-muted">Última actualización</div>
+							<div id="usr_updatedAt">—</div>
+						</div>
+						<div class="col-md-6">
+							<div class="small text-muted">Actualizado por</div>
+							<div id="usr_updatedBy">—</div>
+						</div>
+					</div>
+
+					<div id="usr_msg" class="small mt-2"></div>
+				</div>
+
+				<div class="modal-footer modal-usuario__footer d-flex justify-content-between">
+					<button type="button" class="btn btn-outline-danger" id="usr_btnToggleEstado">
+						<i class="bi bi-slash-circle me-1"></i> Desactivar
+					</button>
+
+					<div class="d-flex gap-2">
+						<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+						<button type="button" class="btn btn-primary" id="usr_btnGuardar">
+							<i class="bi bi-save me-1"></i> Guardar cambios
+						</button>
+					</div>
+				</div>
+
+			</div>
+		</div>
+	</div>
+
+	<!-- MODAL DOCS USUARIO (FIX: agregamos body con el ID que usa tu JS) -->
+	<div class="modal fade" id="modalDocsUsuarioAdmin" tabindex="-1" aria-hidden="true">
+		<div class="modal-dialog modal-dialog-centered modal-lg">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h5 class="modal-title"><i class="bi bi-folder2-open me-2"></i>Documentos del usuario</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+				</div>
+				<div class="modal-body" id="modalDocsUsuarioAdminBody">
+					<!-- Se llena por JS -->
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+	<!-- MODAL PREVIEW DOCUMENTO (FULLSCREEN) -->
+	<div class="modal fade" id="modalPreviewDocumento" tabindex="-1" aria-hidden="true">
+		<div class="modal-dialog modal-fullscreen">
+			<div class="modal-content">
+				<div class="modal-header">
+					<div class="d-flex flex-column">
+						<h5 class="modal-title">
+							<i class="bi bi-eye me-2"></i> Vista previa
+						</h5>
+						<small class="text-muted" id="prevDocMeta">—</small>
+					</div>
+
+					<div class="d-flex gap-2 align-items-center">
+						<a class="btn btn-sm btn-outline-primary" id="prevDocDownload" href="#" target="_blank"
+							rel="noopener">
+							<i class="bi bi-download me-1"></i> Descargar
+						</a>
+						<a class="btn btn-sm btn-outline-secondary" id="prevDocOpen" href="#" target="_blank"
+							rel="noopener">
+							<i class="bi bi-box-arrow-up-right me-1"></i> Abrir
+						</a>
+						<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+					</div>
+				</div>
+
+				<div class="modal-body p-0" id="prevDocBody" style="background:#0b1220;">
+					<!-- iframe/img aquí -->
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- ===================== MODAL DATOS BOLETA ===================== -->
+	<div class="modal fade" id="modalBoletaDato" tabindex="-1" aria-labelledby="modalBoletaDatoLabel"
+		aria-hidden="true">
+		<div class="modal-dialog modal-dialog-centered modal-lg modal-boleta-dialog">
+			<div class="modal-content modal-boleta">
+
+				<div class="modal-header modal-boleta__header">
+					<div class="d-flex flex-column">
+						<h5 class="modal-title" id="modalBoletaDatoLabel">
+							<i class="bi bi-receipt-cutoff me-2"></i> Datos de boleta de pago
+						</h5>
+						<small class="text-muted" id="bd_meta">
+							Documento: <span id="bd_idDocumento_txt">—</span>
+							<span class="mx-2">•</span>
+							Cliente: <span id="bd_cliente_txt">—</span>
+						</small>
+					</div>
+
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+				</div>
+
+				<div class="modal-body modal-boleta__body">
+
+					<!-- Hidden refs -->
+					<input type="hidden" id="bd_idDocumento" />
+					<input type="hidden" id="bd_idPersona" />
+
+					<!-- Estado -->
+					<div class="bd-topcard d-flex flex-wrap gap-2 align-items-center mb-3">
+						<span class="badge rounded-pill bg-secondary" id="bd_estadoBadge">—</span>
+
+						<span class="small text-muted">
+							Origen: <strong id="bd_origen_txt">—</strong>
+						</span>
+
+						<span class="small text-muted" id="bd_confianza_wrap" style="display:none;">
+							<span class="mx-2">•</span>
+							Confianza IA: <strong id="bd_confianza_txt">—</strong>
+						</span>
+
+						<div class="ms-auto d-flex gap-2">
+							<button type="button" class="btn btn-sm btn-outline-secondary" id="bd_btnRefrescar">
+								<i class="bi bi-arrow-clockwise me-1"></i> Refrescar
+							</button>
+							<button type="button" class="btn btn-sm btn-outline-danger" id="bd_btnLimpiar">
+								<i class="bi bi-eraser me-1"></i> Limpiar
+							</button>
+						</div>
+					</div>
+
+					<!-- FORM -->
+					<form id="bd_form" autocomplete="off">
+						<!-- ===== Empresa ===== -->
+						<div class="border rounded p-3 mb-3">
+							<div class="d-flex align-items-center mb-2">
+								<div class="fw-semibold">
+									<i class="bi bi-building me-2"></i> Empresa
+								</div>
+								<div class="ms-auto small text-muted">Datos extraídos de la boleta y consulta RUC</div>
+							</div>
+
+							<div class="row g-3">
+								<div class="col-12">
+									<label class="form-label">Razón social / nombre de la empresa</label>
+									<input type="text" class="form-control" id="bd_empresa_nombre" maxlength="200"
+										placeholder="Ej.: Constructora XYZ S.A.C." />
+								</div>
+
+								<div class="col-md-5">
+									<label class="form-label">RUC</label>
+									<div class="input-group">
+										<input type="text" class="form-control" id="bd_empresa_ruc" maxlength="11"
+											inputmode="numeric" placeholder="11 dígitos" />
+										<button type="button" class="btn btn-outline-primary" id="bd_btnConsultarRuc">
+											<i class="bi bi-search me-1"></i> Consultar
+										</button>
+									</div>
+								</div>
+
+								<div class="col-md-7">
+									<label class="form-label">Dirección (opcional)</label>
+									<input type="text" class="form-control" id="bd_empresa_direccion" maxlength="250"
+										placeholder="Dirección que figure en la boleta o consulta RUC" />
+								</div>
+							</div>
+
+							<hr class="bd-ruc-sep">
+
+							<div class="bd-ruc-extra">
+								<div class="d-flex align-items-center mb-2">
+									<div class="fw-semibold small text-uppercase text-muted">
+										<i class="bi bi-search me-2"></i>Datos SUNAT / Consulta RUC
+									</div>
+									<div class="ms-auto small text-muted">Campos complementarios</div>
+								</div>
+
+								<div class="row g-3">
+									<div class="col-md-6">
+										<label class="form-label">Nombre comercial</label>
+										<input type="text" class="form-control" id="bd_empresa_nombre_comercial"
+											maxlength="200" placeholder="Ingresar nombre comercial" />
+									</div>
+
+									<div class="col-md-3">
+										<label class="form-label">Estado</label>
+										<input type="text" class="form-control" id="bd_empresa_estado" maxlength="50"
+											placeholder="Ingresar estado" />
+									</div>
+
+									<div class="col-md-3">
+										<label class="form-label">Condición</label>
+										<input type="text" class="form-control" id="bd_empresa_condicion" maxlength="50"
+											placeholder="Ingresar condición" />
+									</div>
+
+									<div class="col-md-4">
+										<label class="form-label">Departamento</label>
+										<input type="text" class="form-control" id="bd_empresa_departamento"
+											maxlength="100" placeholder="Ingresar departamento" />
+									</div>
+
+									<div class="col-md-4">
+										<label class="form-label">Provincia</label>
+										<input type="text" class="form-control" id="bd_empresa_provincia"
+											maxlength="100" placeholder="Ingresar provincia" />
+									</div>
+
+									<div class="col-md-4">
+										<label class="form-label">Distrito</label>
+										<input type="text" class="form-control" id="bd_empresa_distrito" maxlength="100"
+											placeholder="Ingresar distrito" />
+									</div>
+
+									<div class="col-md-3">
+										<label class="form-label">Ubigeo</label>
+										<input type="text" class="form-control" id="bd_empresa_ubigeo" maxlength="6"
+											inputmode="numeric" placeholder="150000" />
+									</div>
+
+									<div class="col-md-4">
+										<label class="form-label">Teléfono</label>
+										<input type="text" class="form-control" id="bd_empresa_telefono" maxlength="30"
+											placeholder="Ingresar teléfono de contacto" />
+									</div>
+
+									<div class="col-md-4">
+										<label class="form-label">Correo</label>
+										<input type="email" class="form-control" id="bd_empresa_correo" maxlength="150"
+											placeholder="correo@empresa.com" />
+									</div>
+
+									<div class="col-md-4">
+										<label class="form-label">Representante legal</label>
+										<input type="text" class="form-control" id="bd_empresa_representante_legal"
+											maxlength="200" placeholder="Nombre del representante legal" />
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<!-- ===== Boleta ===== -->
+						<div class="border rounded p-3 mb-3">
+							<div class="d-flex align-items-center mb-2">
+								<div class="fw-semibold">
+									<i class="bi bi-calendar2-week me-2"></i> Boleta
+								</div>
+							</div>
+
+							<div class="row g-3">
+								<div class="col-md-4">
+									<label class="form-label">Fecha de boleta</label>
+									<input type="date" class="form-control" id="bd_boleta_fecha" />
+								</div>
+
+								<div class="col-md-4">
+									<label class="form-label">Periodo inicio (opcional)</label>
+									<input type="date" class="form-control" id="bd_boleta_periodo_inicio" />
+								</div>
+
+								<div class="col-md-4">
+									<label class="form-label">Periodo fin (opcional)</label>
+									<input type="date" class="form-control" id="bd_boleta_periodo_fin" />
+								</div>
+							</div>
+						</div>
+
+						<!-- ===== Aporte ===== -->
+						<div class="border rounded p-3 mb-3">
+							<div class="d-flex align-items-center mb-2">
+								<div class="fw-semibold">
+									<i class="bi bi-cash-coin me-2"></i> Aporte
+								</div>
+								<div class="ms-auto small text-muted">Monto reportado</div>
+							</div>
+
+							<div class="row g-3">
+								<div class="col-md-6">
+									<label class="form-label">Monto aporte CONA</label>
+									<input type="number" class="form-control" id="bd_monto_aporte_cona" step="0.01"
+										min="0" placeholder="0.00" />
+									<div class="form-text">Si el monto es visible en la boleta.</div>
+								</div>
+							</div>
+						</div>
+
+						<!-- ===== Laboral ===== -->
+						<div class="border rounded p-3 mb-3">
+							<div class="d-flex align-items-center mb-2">
+								<div class="fw-semibold">
+									<i class="bi bi-person-workspace me-2"></i> Datos laborales
+								</div>
+								<div class="ms-auto small text-muted">Del trabajador</div>
+							</div>
+
+							<div class="row g-3">
+								<div class="col-md-8">
+									<label class="form-label">Cargo del trabajador</label>
+									<select class="form-select" id="bd_trabajador_cargo">
+										<option value="">— Seleccionar cargo —</option>
+										<option value="CAPATAZ">CAPATAZ</option>
+										<option value="MAESTRO">MAESTRO</option>
+										<option value="OFICIAL">OFICIAL</option>
+										<option value="OPERARIO">OPERARIO</option>
+										<option value="PEÓN">PEÓN</option>
+									</select>
+								</div>
+							</div>
+						</div>
+
+						<!-- ===== Observación ===== -->
+						<div class="mb-2">
+							<label class="form-label">Observación (opcional)</label>
+							<textarea class="form-control" id="bd_observacion" maxlength="255" rows="2"
+								placeholder="Notas internas (si es necesario)"></textarea>
+						</div>
+
+						<!-- Alertas -->
+						<div class="alert alert-warning mt-3 d-none" id="bd_alertWarn" role="alert"></div>
+						<div class="alert alert-danger mt-3 d-none" id="bd_alertError" role="alert"></div>
+						<div class="alert alert-success mt-3 d-none" id="bd_alertOk" role="alert"></div>
+
+					</form>
+				</div>
+
+				<div class="modal-footer modal-boleta__footer">
+					<div class="me-auto small text-muted" id="bd_lastUpdate">
+						—
+					</div>
+					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+					<button type="button" class="btn btn-outline-success" id="bd_btnRegistrarEmpresa"
+							title="Crea o actualiza la empresa en el directorio usando los datos guardados de esta boleta">
+						<i class="bi bi-building me-1"></i> Registrar empresa
+					</button>
+					<button type="button" class="btn btn-primary" id="bd_btnGuardar">
+						<i class="bi bi-save2 me-1"></i> Guardar datos
+					</button>
+				</div>
+
+			</div>
+		</div>
+	</div>
+
+	<!-- MODAL REGISTROS - usuarios -->
+	<div class="modal fade" id="modalCursosUsuarioAdmin" tabindex="-1" aria-hidden="true">
+		<div class="modal-dialog modal-dialog-centered modal-lg">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h5 class="modal-title"><i class="bi bi-journal-text me-2"></i>Inscripciones / Matrículas</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+				</div>
+				<div class="modal-body" id="modalCursosUsuarioAdminBody"></div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Modal: Buscar lote -->
+	<div class="modal fade" id="imp_modalLotes" tabindex="-1" aria-hidden="true">
+		<div class="modal-dialog modal-lg modal-dialog-scrollable">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h5 class="modal-title"><i class="bi bi-archive me-2"></i>Seleccionar lote</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+				</div>
+				<div class="modal-body">
+
+					<div class="row g-2 align-items-end mb-3">
+						<div class="col-12 col-md-8">
+							<label class="form-label">Buscar</label>
+							<input id="imp_loteSearch" type="text" class="form-control"
+								placeholder="Filtra por #lote, estado o fecha…">
+						</div>
+						<div class="col-12 col-md-4">
+							<button id="imp_btnRefreshLotes" type="button" class="btn btn-outline-secondary w-100">
+								<i class="bi bi-arrow-clockwise me-1"></i> Refrescar
+							</button>
+						</div>
+					</div>
+
+					<div class="table-responsive">
+						<table class="table table-sm table-hover align-middle">
+							<thead>
+								<tr>
+									<th>#</th>
+									<th>Fecha</th>
+									<th>Estado</th>
+									<th class="text-end">Filas</th>
+									<th class="text-end"></th>
+								</tr>
+							</thead>
+							<tbody id="imp_lotesTbody">
+								<tr>
+									<td colspan="5" class="text-muted">Cargando lotes…</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+
+				</div>
+				<div class="modal-footer">
+					<button class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Modal: Errores -->
+	<div class="modal fade" id="imp_modalErrores" tabindex="-1" aria-hidden="true">
+		<div class="modal-dialog modal-xl modal-dialog-scrollable">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h5 class="modal-title"><i class="bi bi-bug me-2"></i>Errores del lote</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+				</div>
+				<div class="modal-body">
+					<div class="table-responsive">
+						<table class="table table-sm table-hover align-middle">
+							<thead>
+								<tr>
+									<th>#</th>
+									<th>DNI</th>
+									<th>Campaña</th>
+									<th>Año</th>
+									<th>Curso</th>
+									<th>Procedencia</th>
+									<th>Error</th>
+								</tr>
+							</thead>
+							<tbody id="imp_tbodyErroresModal">
+								<tr>
+									<td colspan="7" class="text-muted">Sin datos.</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+				<div class="modal-footer">
+					<button class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Modal: Duplicados -->
+	<div class="modal fade" id="imp_modalDuplicados" tabindex="-1" aria-hidden="true">
+		<div class="modal-dialog modal-xl modal-dialog-scrollable">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h5 class="modal-title"><i class="bi bi-copy me-2"></i>Registros duplicados del lote</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+				</div>
+				<div class="modal-body">
+					<div class="alert alert-warning small mb-3">
+						Estos registros ya existen en el sistema para el mismo DNI y curso-campaña, o presentan otro
+						conflicto de duplicidad.
+					</div>
+					<div class="table-responsive">
+						<table class="table table-sm table-hover align-middle">
+							<thead>
+								<tr>
+									<th>#</th>
+									<th>DNI</th>
+									<th>Nombres</th>
+									<th>Apellidos</th>
+									<th>Campaña</th>
+									<th>Año</th>
+									<th>Curso</th>
+									<th>Motivo</th>
+								</tr>
+							</thead>
+							<tbody id="imp_tbodyDuplicadosModal">
+								<tr>
+									<td colspan="8" class="text-muted">Sin datos.</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+				<div class="modal-footer">
+					<button class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Modal: Confirmar procesado -->
+	<div class="modal fade" id="imp_modalConfirmar" tabindex="-1" aria-hidden="true">
+		<div class="modal-dialog">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h5 class="modal-title"><i class="bi bi-shield-check me-2"></i>Confirmar procesado</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+				</div>
+				<div class="modal-body">
+					<div class="mb-2">Vas a procesar el lote <strong id="imp_confLote">—</strong>.</div>
+					<div class="small text-muted mb-2">Revisa el resumen antes de confirmar:</div>
+					<div id="imp_confResumen" class="border rounded p-2 bg-light small">—</div>
+					<div class="alert alert-warning mt-3 mb-0 small">
+						Esta acción creará registros/seguimientos si corresponde. Si el lote ya fue procesado, podría
+						fallar o no crear nada.
+					</div>
+				</div>
+				<div class="modal-footer">
+					<button class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+					<button id="imp_btnConfirmarProcesar" class="btn btn-success">
+						<i class="bi bi-play-circle me-1"></i> Sí, procesar
+					</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Toast container: módulo Grupos -->
+	<div id="grpToastContainer" class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index:1200;"></div>
+
+	<!-- Modal: Confirmar rebalanceo forzado -->
+	<div class="modal fade" id="grpModalConfirmarForzado" tabindex="-1" aria-hidden="true">
+		<div class="modal-dialog">
+			<div class="modal-content">
+				<div class="modal-header bg-danger text-white">
+					<h5 class="modal-title">
+						<i class="bi bi-shuffle me-2"></i>Confirmar rebalanceo forzado
+					</h5>
+					<button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+						aria-label="Cerrar"></button>
+				</div>
+				<div class="modal-body">
+					<div class="mb-2">
+						Vas a redistribuir <strong>TODOS</strong> los registros (PRE_REGISTRADO) de:
+					</div>
+					<div class="border rounded p-2 bg-light fw-semibold mb-3" id="grpForzadoNombre">—</div>
+					<div class="alert alert-warning mb-0 small">
+						<i class="bi bi-exclamation-triangle me-1"></i>
+						Esta acción redistribuirá incluso registros con seguimiento iniciado,
+						lo que puede afectar la trazabilidad de responsabilidades del equipo.
+					</div>
+				</div>
+				<div class="modal-footer">
+					<button class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+					<button id="grpBtnConfirmarForzado" class="btn btn-danger">
+						<i class="bi bi-shuffle me-1"></i> Sí, forzar rebalanceo
+					</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- JS -->
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+	<script src="/js/admin-grupos.js" defer></script>
+	<script src="/js/admin-import.js" defer></script>
+	<script th:src="@{/js/bandeja-correo.js}" defer></script>
+	<script th:src="@{/js/admin.js}" defer></script>
+
+	<link rel="stylesheet" th:href="@{/css/admin-reportes.css}" />
+	<script src="/js/admin-reportes.js" defer></script>
+
+	<script src="/js/admin-docs.js" defer></script>
+	<script src="/js/admin-gestion-documental.js" defer></script>
+	<script th:src="@{/js/dashboard-general.js}"></script>
+	<script th:src="@{/js/cargaCertificados.js}"></script>
+	<script src="/js/admin-matriculas-manual.js"></script>
+	<script src="/js/admin-matriculas-listado.js"></script>
+	<script src="/js/admin-matriculas.js"></script>
+	<script src="/js/admin-empresas.js" defer></script>
+
+	<link rel="stylesheet" href="/css/admin-scorm.css">
+	<script src="/js/admin-scorm.js" defer></script>
+
+	<link rel="stylesheet" href="/css/comunicaciones.css">
+	<script src="/js/comunicaciones.js" defer></script>
+	<script src="/js/admin-tareas-alamo.js" defer></script>
+
+	<script>
+		(() => {
+			const collapseEl = document.getElementById("seg_eventos_collapse");
+			const btn = document.getElementById("btnToggleEventos");
+			if (!collapseEl || !btn) return;
+
+			const icon = btn.querySelector("i");
+			const label = btn.querySelector("span");
+
+			collapseEl.addEventListener("show.bs.collapse", () => {
+				if (icon) icon.className = "bi bi-chevron-up";
+				if (label) label.textContent = "Contraer";
+				btn.setAttribute("aria-expanded", "true");
+			});
+
+			collapseEl.addEventListener("hide.bs.collapse", () => {
+				if (icon) icon.className = "bi bi-chevron-down";
+				if (label) label.textContent = "Expandir";
+				btn.setAttribute("aria-expanded", "false");
+			});
+		})();
+	</script>
+
+	<script>
+		(() => {
+			function wireCollapseToggle(collapseId, btnId) {
+				const collapseEl = document.getElementById(collapseId);
+				const btn = document.getElementById(btnId);
+				if (!collapseEl || !btn) return;
+
+				const icon = btn.querySelector("i");
+				const label = btn.querySelector("span");
+
+				collapseEl.addEventListener("show.bs.collapse", () => {
+					if (icon) icon.className = "bi bi-chevron-up";
+					if (label) label.textContent = "Contraer";
+					btn.setAttribute("aria-expanded", "true");
+				});
+
+				collapseEl.addEventListener("hide.bs.collapse", () => {
+					if (icon) icon.className = "bi bi-chevron-down";
+					if (label) label.textContent = "Expandir";
+					btn.setAttribute("aria-expanded", "false");
+				});
+			}
+
+			// Ya existente (historial eventos)
+			wireCollapseToggle("seg_eventos_collapse", "btnToggleEventos");
+
+			// Nuevos
+			wireCollapseToggle("seg_llamadas_collapse", "btnToggleLlamadas");
+			wireCollapseToggle("seg_mensajes_collapse", "btnToggleMensajes");
+		})();
+	</script>
+
+
+	<script>
+		function calcEdad(fechaISO) {
+			if (!fechaISO) return "";
+			const d = new Date(fechaISO + "T00:00:00");
+			if (isNaN(d.getTime())) return "";
+			const hoy = new Date();
+			let edad = hoy.getFullYear() - d.getFullYear();
+			const m = hoy.getMonth() - d.getMonth();
+			if (m < 0 || (m === 0 && hoy.getDate() < d.getDate())) edad--;
+			return edad >= 0 ? String(edad) : "";
+		}
+	</script>
+
+</body>
+
+</html>

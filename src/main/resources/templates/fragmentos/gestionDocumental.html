@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<body>
+
+	<!-- =====================================================================
+     FRAGMENTO: GESTIÓN DOCUMENTAL
+     Uso: th:replace="~{fragmentos/gestionDocumental :: gestionDocumental}"
+     ===================================================================== -->
+	<div th:fragment="gestionDocumental" id="gdModulo">
+
+		<!-- ── Encabezado del módulo ── -->
+		<div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
+			<h5 class="mb-0 fw-semibold">
+				<i class="bi bi-folder2-open me-2 text-primary"></i>Gestión documental
+			</h5>
+			<button type="button" class="btn btn-sm btn-outline-secondary" id="gdBtnRefrescar">
+				<i class="bi bi-arrow-clockwise me-1"></i> Refrescar
+			</button>
+		</div>
+
+		<!-- ── Tabs principales ── -->
+		<ul class="nav nav-tabs mb-3" id="gdTabsNav" role="tablist">
+			<li class="nav-item" role="presentation">
+				<button class="nav-link active" id="gdTabDocBtn" type="button" role="tab" data-gd-tab="DOC">
+					<i class="bi bi-file-earmark-text me-1"></i> Documentos
+				</button>
+			</li>
+			<li class="nav-item" role="presentation">
+				<button class="nav-link" id="gdTabCertBtn" type="button" role="tab" data-gd-tab="CERT">
+					<i class="bi bi-patch-check me-1"></i> Certificados
+				</button>
+			</li>
+		</ul>
+
+		<!-- =========================================================
+         TAB: DOCUMENTOS
+         ========================================================= -->
+		<div id="gdPanelDoc">
+
+			<!-- Filtros en acordeón -->
+			<div class="accordion mb-3" id="gdDocFiltrosAcc">
+				<div class="accordion-item border">
+					<h2 class="accordion-header">
+						<button class="accordion-button collapsed py-2" type="button" data-bs-toggle="collapse"
+							data-bs-target="#gdDocFiltrosBody">
+							<i class="bi bi-funnel me-2"></i> Filtros
+						</button>
+					</h2>
+					<div id="gdDocFiltrosBody" class="accordion-collapse collapse">
+						<div class="accordion-body py-3">
+							<div class="row g-2 mb-2">
+								<div class="col-md-3">
+									<label class="form-label form-label-sm">Campaña</label>
+									<select id="gdDocFCampania" class="form-select form-select-sm">
+										<option value="">Todas</option>
+									</select>
+								</div>
+								<div class="col-md-3">
+									<label class="form-label form-label-sm">Curso</label>
+									<select id="gdDocFCurso" class="form-select form-select-sm">
+										<option value="">Todos</option>
+									</select>
+								</div>
+								<div class="col-md-3">
+									<label class="form-label form-label-sm">Grupo</label>
+									<select id="gdDocFGrupo" class="form-select form-select-sm">
+										<option value="">Todos</option>
+									</select>
+								</div>
+								<div class="col-md-3">
+									<label class="form-label form-label-sm">Estado registro</label>
+									<select id="gdDocFEstadoReg" class="form-select form-select-sm">
+										<option value="">Todos</option>
+										<option value="PRE_REGISTRADO">PRE_REGISTRADO</option>
+										<option value="APROBADO">APROBADO</option>
+										<option value="RECHAZADO">RECHAZADO</option>
+									</select>
+								</div>
+							</div>
+							<div class="row g-2 mb-2">
+								<div class="col-md-3">
+									<label class="form-label form-label-sm">Estado documental</label>
+									<select id="gdDocFEstadoDoc" class="form-select form-select-sm">
+										<option value="">Todos</option>
+										<option value="COMPLETO">COMPLETO</option>
+										<option value="INCOMPLETO">INCOMPLETO</option>
+										<option value="DNI_PARCIAL">DNI PARCIAL</option>
+										<option value="SIN_DOCUMENTOS">SIN DOCUMENTOS</option>
+									</select>
+								</div>
+								<div class="col-md-3">
+									<label class="form-label form-label-sm">Tipo faltante</label>
+									<select id="gdDocFTipoFaltante" class="form-select form-select-sm">
+										<option value="">Todos</option>
+										<option value="SIN_BOLETA">Sin boleta</option>
+										<option value="SIN_CARNET">Sin carnet</option>
+										<option value="SIN_DNI">Sin DNI completo</option>
+										<option value="SIN_DOCUMENTOS">Sin ningún documento</option>
+									</select>
+								</div>
+								<div class="col-md-3">
+									<label class="form-label form-label-sm">Fecha carga (desde)</label>
+									<input type="date" id="gdDocFFechaDesde" class="form-control form-control-sm">
+								</div>
+								<div class="col-md-3">
+									<label class="form-label form-label-sm">Fecha carga (hasta)</label>
+									<input type="date" id="gdDocFFechaHasta" class="form-control form-control-sm">
+								</div>
+							</div>
+							<div class="row g-2 mb-3">
+								<div class="col-md-5">
+									<label class="form-label form-label-sm">Buscar (DNI / nombre)</label>
+									<input type="text" id="gdDocFBusqueda" class="form-control form-control-sm"
+										placeholder="DNI o nombre...">
+								</div>
+								<div class="col-md-3">
+									<label class="form-label form-label-sm">Teléfono</label>
+									<input type="text" id="gdDocFTelefono" class="form-control form-control-sm"
+										placeholder="Teléfono...">
+								</div>
+							</div>
+							<!-- Filtros rápidos -->
+							<div class="d-flex flex-wrap gap-2 mb-2">
+								<span class="text-muted small me-1 align-self-center">Filtros rápidos:</span>
+								<button type="button" class="btn btn-sm btn-outline-success"
+									data-gd-doc-quick="COMPLETO">✓ Solo completos</button>
+								<button type="button" class="btn btn-sm btn-outline-danger"
+									data-gd-doc-quick="INCOMPLETO">✗ Solo incompletos</button>
+								<button type="button" class="btn btn-sm btn-outline-warning"
+									data-gd-doc-quick="DNI_PARCIAL">⚠ DNI parcial</button>
+								<button type="button" class="btn btn-sm btn-outline-secondary"
+									data-gd-doc-quick="SIN_DOCUMENTOS">Ø Sin documentos</button>
+							</div>
+							<div class="d-flex gap-2 flex-wrap">
+								<button type="button" class="btn btn-sm btn-primary" id="gdDocBtnBuscar">
+									<i class="bi bi-search me-1"></i> Buscar
+								</button>
+								<button type="button" class="btn btn-sm btn-outline-secondary" id="gdDocBtnLimpiar">
+									<i class="bi bi-x-circle me-1"></i> Limpiar
+								</button>
+								<button type="button" class="btn btn-sm btn-outline-success" id="gdDocBtnExportar">
+									<i class="bi bi-file-earmark-excel me-1"></i> Descargar Excel
+								</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Cards resumen -->
+			<div id="gdDocResumenCards" class="row g-3 mb-3">
+				<div class="col-6 col-md-3">
+					<div class="card border-0 bg-light h-100">
+						<div class="card-body py-2 px-3">
+							<div class="small text-muted">Total personas</div>
+							<div class="fs-4 fw-bold text-dark" id="gdDocCardTotal">—</div>
+						</div>
+					</div>
+				</div>
+				<div class="col-6 col-md-3">
+					<div class="card border-0 bg-success bg-opacity-10 h-100">
+						<div class="card-body py-2 px-3">
+							<div class="small text-muted">Completos</div>
+							<div class="fs-4 fw-bold text-success" id="gdDocCardCompletos">—</div>
+						</div>
+					</div>
+				</div>
+				<div class="col-6 col-md-3">
+					<div class="card border-0 bg-danger bg-opacity-10 h-100">
+						<div class="card-body py-2 px-3">
+							<div class="small text-muted">Incompletos</div>
+							<div class="fs-4 fw-bold text-danger" id="gdDocCardIncompletos">—</div>
+						</div>
+					</div>
+				</div>
+				<div class="col-6 col-md-3">
+					<div class="card border-0 bg-primary bg-opacity-10 h-100">
+						<div class="card-body py-2 px-3">
+							<div class="small text-muted">% Completitud</div>
+							<div class="fs-4 fw-bold text-primary" id="gdDocCardPct">—</div>
+						</div>
+					</div>
+				</div>
+				<div class="col-6 col-md-3">
+					<div class="card border-0 bg-light h-100">
+						<div class="card-body py-2 px-3">
+							<div class="small text-muted">DNI completo</div>
+							<div class="fs-5 fw-bold" id="gdDocCardDni">—</div>
+						</div>
+					</div>
+				</div>
+				<div class="col-6 col-md-3">
+					<div class="card border-0 bg-light h-100">
+						<div class="card-body py-2 px-3">
+							<div class="small text-muted">Con boleta</div>
+							<div class="fs-5 fw-bold" id="gdDocCardBoleta">—</div>
+						</div>
+					</div>
+				</div>
+				<div class="col-6 col-md-3">
+					<div class="card border-0 bg-light h-100">
+						<div class="card-body py-2 px-3">
+							<div class="small text-muted">Con carnet</div>
+							<div class="fs-5 fw-bold" id="gdDocCardCarnet">—</div>
+						</div>
+					</div>
+				</div>
+				<div class="col-6 col-md-3">
+					<div class="card border-0 bg-warning bg-opacity-10 h-100">
+						<div class="card-body py-2 px-3">
+							<div class="small text-muted">DNI parcial</div>
+							<div class="fs-5 fw-bold text-warning" id="gdDocCardDniParcial">—</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Tabla paginada -->
+			<div class="table-responsive">
+				<table class="table table-sm table-hover align-middle mb-0">
+					<thead class="table-light">
+						<tr>
+							<th>DNI</th>
+							<th>Trabajador</th>
+							<th>Teléfono</th>
+							<th>Boleta</th>
+							<th>Carnet CONA</th>
+							<th>DNI</th>
+							<th>Estado documental</th>
+							<th>Últ. carga</th>
+							<th></th>
+						</tr>
+					</thead>
+					<tbody id="gdDocTbody">
+						<tr>
+							<td colspan="9" class="text-center text-muted py-4">Cargando...</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<!-- Paginación documentos -->
+			<div class="d-flex align-items-center justify-content-between mt-3 flex-wrap gap-2">
+				<div class="small text-muted" id="gdDocPagInfo">—</div>
+				<nav>
+					<ul class="pagination pagination-sm mb-0" id="gdDocPagNav"></ul>
+				</nav>
+			</div>
+
+		</div><!-- /gdPanelDoc -->
+
+		<!-- =========================================================
+         TAB: CERTIFICADOS
+         ========================================================= -->
+		<div id="gdPanelCert" class="d-none">
+
+			<!-- Filtros en acordeón -->
+			<div class="accordion mb-3" id="gdCertFiltrosAcc">
+				<div class="accordion-item border">
+					<h2 class="accordion-header">
+						<button class="accordion-button collapsed py-2" type="button" data-bs-toggle="collapse"
+							data-bs-target="#gdCertFiltrosBody">
+							<i class="bi bi-funnel me-2"></i> Filtros
+						</button>
+					</h2>
+					<div id="gdCertFiltrosBody" class="accordion-collapse collapse">
+						<div class="accordion-body py-3">
+							<div class="row g-2 mb-2">
+								<div class="col-md-3">
+									<label class="form-label form-label-sm">Campaña</label>
+									<select id="gdCertFCampania" class="form-select form-select-sm">
+										<option value="">Todas</option>
+									</select>
+								</div>
+								<div class="col-md-3">
+									<label class="form-label form-label-sm">Curso</label>
+									<select id="gdCertFCurso" class="form-select form-select-sm">
+										<option value="">Todos</option>
+									</select>
+								</div>
+								<div class="col-md-2">
+									<label class="form-label form-label-sm">Grupo</label>
+									<select id="gdCertFGrupo" class="form-select form-select-sm">
+										<option value="">Todos</option>
+									</select>
+								</div>
+								<div class="col-md-2">
+									<label class="form-label form-label-sm">Tiene certificado</label>
+									<select id="gdCertFTiene" class="form-select form-select-sm">
+										<option value="">Todos</option>
+										<option value="SI">Sí</option>
+										<option value="NO">No</option>
+									</select>
+								</div>
+								<div class="col-md-2">
+									<label class="form-label form-label-sm">Estado académico</label>
+									<select id="gdCertFEstadoAcademico" class="form-select form-select-sm">
+										<option value="">Todos</option>
+										<option value="APROBADO">APROBADO</option>
+										<option value="DESAPROBADO">DESAPROBADO</option>
+										<option value="INDETERMINADO">INDETERMINADO</option>
+									</select>
+								</div>
+							</div>
+							<div class="row g-2 mb-3">
+								<div class="col-md-4">
+									<label class="form-label form-label-sm">Buscar (DNI / nombre)</label>
+									<input type="text" id="gdCertFBusqueda" class="form-control form-control-sm"
+										placeholder="DNI o nombre...">
+								</div>
+								<div class="col-md-3">
+									<label class="form-label form-label-sm">Fecha carga (desde)</label>
+									<input type="date" id="gdCertFFechaDesde" class="form-control form-control-sm">
+								</div>
+								<div class="col-md-3">
+									<label class="form-label form-label-sm">Fecha carga (hasta)</label>
+									<input type="date" id="gdCertFFechaHasta" class="form-control form-control-sm">
+								</div>
+							</div>
+							<div class="d-flex gap-2 flex-wrap">
+								<button type="button" class="btn btn-sm btn-primary" id="gdCertBtnBuscar">
+									<i class="bi bi-search me-1"></i> Buscar
+								</button>
+								<button type="button" class="btn btn-sm btn-outline-secondary" id="gdCertBtnLimpiar">
+									<i class="bi bi-x-circle me-1"></i> Limpiar
+								</button>
+								<button type="button" class="btn btn-sm btn-outline-success" id="gdCertBtnExportar">
+									<i class="bi bi-file-earmark-excel me-1"></i> Descargar Excel
+								</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Cards resumen certificados -->
+			<div id="gdCertResumenCards" class="row g-3 mb-3">
+				<div class="col-6 col-md-3">
+					<div class="card border-0 bg-light h-100">
+						<div class="card-body py-2 px-3">
+							<div class="small text-muted">Total matrículas</div>
+							<div class="fs-4 fw-bold text-dark" id="gdCertCardTotal">—</div>
+						</div>
+					</div>
+				</div>
+				<div class="col-6 col-md-3">
+					<div class="card border-0 bg-success bg-opacity-10 h-100">
+						<div class="card-body py-2 px-3">
+							<div class="small text-muted">Con certificado</div>
+							<div class="fs-4 fw-bold text-success" id="gdCertCardCon">—</div>
+						</div>
+					</div>
+				</div>
+				<div class="col-6 col-md-3">
+					<div class="card border-0 bg-danger bg-opacity-10 h-100">
+						<div class="card-body py-2 px-3">
+							<div class="small text-muted">Sin certificado</div>
+							<div class="fs-4 fw-bold text-danger" id="gdCertCardSin">—</div>
+						</div>
+					</div>
+				</div>
+				<div class="col-6 col-md-3">
+					<div class="card border-0 bg-primary bg-opacity-10 h-100">
+						<div class="card-body py-2 px-3">
+							<div class="small text-muted">% Avance (aprobados)</div>
+							<div class="fs-4 fw-bold text-primary" id="gdCertCardPct">—</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Tabla paginada -->
+			<div class="table-responsive">
+				<table class="table table-sm table-hover align-middle mb-0">
+					<thead class="table-light">
+						<tr>
+							<th>DNI</th>
+							<th>Trabajador</th>
+							<th>Campaña</th>
+							<th>Curso</th>
+							<th>Grupo</th>
+							<th>Estado académico</th>
+							<th>Certificado</th>
+							<th>Fuente</th>
+							<th>Fecha carga</th>
+							<th></th>
+						</tr>
+					</thead>
+					<tbody id="gdCertTbody">
+						<tr>
+							<td colspan="10" class="text-center text-muted py-4">Cargando...</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<!-- Paginación certificados -->
+			<div class="d-flex align-items-center justify-content-between mt-3 flex-wrap gap-2">
+				<div class="small text-muted" id="gdCertPagInfo">—</div>
+				<nav>
+					<ul class="pagination pagination-sm mb-0" id="gdCertPagNav"></ul>
+				</nav>
+			</div>
+
+		</div><!-- /gdPanelCert -->
+
+
+		<!-- =========================================================
+         MODAL: DETALLE DOCUMENTO (por persona)
+         ========================================================= -->
+		<div class="modal fade" id="gdModalDocDetalle" tabindex="-1" aria-labelledby="gdModalDocDetalleLabel"
+			aria-hidden="true">
+			<div class="modal-dialog modal-dialog-centered modal-lg">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h5 class="modal-title" id="gdModalDocDetalleLabel">
+							<i class="bi bi-person-lines-fill me-2"></i>Detalle documental
+						</h5>
+						<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+					</div>
+					<div class="modal-body" id="gdModalDocDetalleBody">
+						<div class="text-center py-4">
+							<div class="spinner-border spinner-border-sm text-secondary"></div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- =========================================================
+         MODAL: DETALLE CERTIFICADO (por matrícula)
+         ========================================================= -->
+		<div class="modal fade" id="gdModalCertDetalle" tabindex="-1" aria-labelledby="gdModalCertDetalleLabel"
+			aria-hidden="true">
+			<div class="modal-dialog modal-dialog-centered modal-lg">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h5 class="modal-title" id="gdModalCertDetalleLabel">
+							<i class="bi bi-patch-check me-2"></i>Detalle certificado
+						</h5>
+						<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+					</div>
+					<div class="modal-body" id="gdModalCertDetalleBody">
+						<div class="text-center py-4">
+							<div class="spinner-border spinner-border-sm text-secondary"></div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- =========================================================
+         MODAL: VISTA PREVIA DE ARCHIVO
+         ========================================================= -->
+		<div class="modal fade" id="gdModalPreview" tabindex="-1" aria-labelledby="gdModalPreviewLabel"
+			aria-hidden="true">
+			<div class="modal-dialog modal-dialog-centered modal-xl">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h5 class="modal-title" id="gdModalPreviewLabel">
+							<i class="bi bi-eye me-2"></i>Vista previa
+						</h5>
+						<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+					</div>
+					<div class="modal-body p-0" style="min-height:60vh;">
+						<iframe id="gdPreviewIframe" src="" style="width:100%;height:70vh;border:none;"></iframe>
+						<div id="gdPreviewNoSoporte" class="d-none text-center py-4 text-muted">
+							<i class="bi bi-file-earmark-x fs-1"></i>
+							<div class="mt-2">No es posible previsualizar este archivo en el navegador.</div>
+							<a id="gdPreviewDescargarLink" href="#" class="btn btn-sm btn-primary mt-2">
+								<i class="bi bi-download me-1"></i> Descargar
+							</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+	</div><!-- /gdModulo -->
+
+</body>
+
+</html>

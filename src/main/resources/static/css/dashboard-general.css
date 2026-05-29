@@ -1,0 +1,360 @@
+/* ==================== VARIABLES DE COLORES ==================== */
+.dg-scope {
+	--color-purple: #210672;
+	--color-light-blue: #BBDEFB;
+	--color-orange: #FF8F00;
+	--color-lavender: #AD7FE6;
+	--color-red: #DC3545;
+	--color-yellow: #FFC107;
+	--color-success: #28A745;
+	--color-info: #17A2B8;
+	--color-white: #FFFFFF;
+	--color-gray-light: #F8F9FA;
+	--color-gray-medium: #E9ECEF;
+	--color-gray-dark: #6C757D;
+	--color-dark: #212529;
+	--shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+	--shadow-md: 0 4px 8px rgba(0, 0, 0, 0.15);
+	--shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.2);
+
+	font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+	background-color: var(--color-gray-light);
+	color: var(--color-dark);
+}
+
+/* ==================== ESTILOS GENERALES ==================== */
+.dg-scope * {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* ==================== HEADER ==================== */
+.dg-scope .dashboard-header {
+	background: linear-gradient(135deg, var(--color-purple) 0%, var(--color-lavender) 100%);
+	color: var(--color-white);
+	padding: 2rem 1.5rem;
+	margin-bottom: 2rem;
+	border-radius: 0 0 20px 20px;
+	box-shadow: var(--shadow-md);
+}
+
+.dg-scope .dashboard-header h1 {
+	font-size: 2rem;
+	font-weight: 700;
+	margin: 0;
+}
+
+.dg-scope .dashboard-header i {
+	margin-right: 0.75rem;
+}
+
+/* ==================== SECCIÓN DE FILTROS ==================== */
+.dg-scope .filters-section {
+	margin-bottom: 2rem;
+}
+
+.dg-scope .filters-section .card {
+	border: none;
+	border-radius: 12px;
+	box-shadow: var(--shadow-sm);
+}
+
+.dg-scope .filters-section .card-header {
+	background: linear-gradient(135deg, var(--color-purple) 0%, var(--color-lavender) 100%);
+	color: var(--color-white);
+	border-radius: 12px 12px 0 0 !important;
+	padding: 1rem 1.5rem;
+	border: none;
+}
+
+.dg-scope .filters-section .card-header h5 {
+	margin: 0;
+	font-weight: 600;
+	font-size: 1.1rem;
+}
+
+.dg-scope .filters-section .card-body {
+	padding: 1.5rem;
+}
+
+.dg-scope .form-label {
+	font-weight: 600;
+	color: var(--color-purple);
+	margin-bottom: 0.5rem;
+}
+
+.dg-scope .form-select {
+	border: 2px solid var(--color-gray-medium);
+	border-radius: 8px;
+	padding: 0.6rem 1rem;
+	transition: all 0.3s ease;
+}
+
+.dg-scope .form-select:focus {
+	border-color: var(--color-purple);
+	box-shadow: 0 0 0 0.2rem rgba(33, 6, 114, 0.15);
+}
+
+.dg-scope .btn-primary {
+	background: linear-gradient(135deg, var(--color-purple) 0%, var(--color-lavender) 100%);
+	border: none;
+	padding: 0.6rem 1.5rem;
+	border-radius: 8px;
+	font-weight: 600;
+	transition: all 0.3s ease;
+}
+
+.dg-scope .btn-primary:hover {
+	transform: translateY(-2px);
+	box-shadow: var(--shadow-md);
+}
+
+.dg-scope .btn-secondary {
+	background-color: var(--color-gray-dark);
+	border: none;
+	padding: 0.6rem 1.5rem;
+	border-radius: 8px;
+	font-weight: 600;
+	transition: all 0.3s ease;
+}
+
+.dg-scope .btn-secondary:hover {
+	background-color: #5a6268;
+	transform: translateY(-2px);
+}
+
+/* ==================== KPIs CARDS ==================== */
+.dg-scope .kpis-section {
+	margin-bottom: 2rem;
+}
+
+.dg-scope .kpi-card {
+	background: var(--color-white);
+	border-radius: 12px;
+	padding: 1.5rem;
+	display: flex;
+	align-items: center;
+	gap: 1.5rem;
+	box-shadow: var(--shadow-sm);
+	transition: all 0.3s ease;
+	border: none;
+}
+
+.dg-scope .kpi-card:hover {
+	transform: translateY(-5px);
+	box-shadow: var(--shadow-lg);
+}
+
+.dg-scope .kpi-icon {
+	width: 70px;
+	height: 70px;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 2rem;
+}
+
+.dg-scope .card-purple .kpi-icon {
+	background: linear-gradient(135deg, var(--color-purple) 0%, var(--color-lavender) 100%);
+	color: var(--color-white);
+}
+
+.dg-scope .card-success .kpi-icon {
+	background: linear-gradient(135deg, var(--color-success) 0%, #5cb85c 100%);
+	color: var(--color-white);
+}
+
+.dg-scope .card-warning .kpi-icon {
+	background: linear-gradient(135deg, var(--color-orange) 0%, #ffa726 100%);
+	color: var(--color-white);
+}
+
+.dg-scope .card-info .kpi-icon {
+	background: linear-gradient(135deg, var(--color-light-blue) 0%, var(--color-info) 100%);
+	color: var(--color-white);
+}
+
+.dg-scope .kpi-content {
+	flex: 1;
+}
+
+.dg-scope .kpi-content h6 {
+	font-size: 0.85rem;
+	font-weight: 700;
+	color: var(--color-gray-dark);
+	margin: 0 0 0.5rem 0;
+	letter-spacing: 0.5px;
+}
+
+.dg-scope .kpi-content h2 {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin: 0;
+}
+
+.dg-scope .card-purple .kpi-content h2 {
+	color: var(--color-purple);
+}
+
+.dg-scope .card-success .kpi-content h2 {
+	color: var(--color-success);
+}
+
+.dg-scope .card-warning .kpi-content h2 {
+	color: var(--color-orange);
+}
+
+.dg-scope .card-info .kpi-content h2 {
+	color: var(--color-info);
+}
+
+/* ==================== CHARTS SECTION ==================== */
+.dg-scope .charts-section {
+	margin-bottom: 2rem;
+}
+
+.dg-scope .chart-card {
+	border: none;
+	border-radius: 12px;
+	box-shadow: var(--shadow-sm);
+	transition: all 0.3s ease;
+	height: 100%;
+}
+
+.dg-scope .chart-card:hover {
+	box-shadow: var(--shadow-md);
+}
+
+.dg-scope .chart-card .card-header {
+	background: linear-gradient(135deg, var(--color-purple) 0%, var(--color-lavender) 100%);
+	color: var(--color-white);
+	border-radius: 12px 12px 0 0 !important;
+	padding: 1rem 1.5rem;
+	border: none;
+}
+
+.dg-scope .chart-card .card-header h5 {
+	margin: 0;
+	font-weight: 600;
+	font-size: 1.05rem;
+}
+
+.dg-scope .chart-card .card-header i {
+	margin-right: 0.5rem;
+}
+
+.dg-scope .chart-card .card-body {
+	padding: 1.5rem;
+}
+
+.dg-scope .chart-card canvas {
+	max-height: 350px;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 768px) {
+
+	.dg-scope .dashboard-header h1 {
+		font-size: 1.5rem;
+	}
+
+	.dg-scope .kpi-card {
+		flex-direction: column;
+		text-align: center;
+	}
+
+	.dg-scope .kpi-content h2 {
+		font-size: 2rem;
+	}
+
+	.dg-scope .chart-card canvas {
+		max-height: 250px;
+	}
+}
+
+@media (max-width: 576px) {
+
+	.dg-scope .dashboard-header {
+		padding: 1.5rem 1rem;
+	}
+
+	.dg-scope .dashboard-header h1 {
+		font-size: 1.25rem;
+	}
+
+	.dg-scope .kpi-icon {
+		width: 60px;
+		height: 60px;
+		font-size: 1.5rem;
+	}
+
+	.dg-scope .kpi-content h2 {
+		font-size: 1.75rem;
+	}
+
+	.dg-scope .filters-section .card-body {
+		padding: 1rem;
+	}
+}
+
+/* ==================== ANIMACIONES ==================== */
+@keyframes fadeIn {
+	from {
+		opacity: 0;
+		transform: translateY(20px);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.dg-scope .kpi-card,
+.dg-scope .chart-card {
+	animation: fadeIn 0.5s ease-in-out;
+}
+
+/* ==================== LOADING SPINNER ==================== */
+.dg-scope .loading-spinner {
+	display: none;
+	position: fixed;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	z-index: 9999;
+}
+
+.dg-scope .loading-spinner.active {
+	display: block;
+}
+
+.dg-scope .spinner-border {
+	width: 3rem;
+	height: 3rem;
+	border-width: 0.3rem;
+	border-color: var(--color-purple);
+	border-right-color: transparent;
+}
+
+.dg-scope .btn-success {
+	background: linear-gradient(135deg, #28A745 0%, #5cb85c 100%);
+	border: none;
+	padding: 0.6rem 1.5rem;
+	border-radius: 8px;
+	font-weight: 600;
+	transition: all 0.3s ease;
+	color: white;
+}
+
+.dg-scope .btn-success:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+	background: linear-gradient(135deg, #5cb85c 0%, #28A745 100%);
+}
+
+.dg-scope .btn-success i {
+	margin-right: 0.5rem;
+}

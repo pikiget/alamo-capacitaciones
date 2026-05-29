@@ -1,0 +1,147 @@
+/* =====================================================================
+   admin-scorm.css  –  Módulo Cursos SCORM (Panel Admin)
+   ===================================================================== */
+
+/* ── Tabla ── */
+.scorm-table thead th {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+    white-space: nowrap;
+    color: #495057;
+}
+
+.scorm-table td {
+    font-size: 0.82rem;
+    vertical-align: middle;
+}
+
+.scorm-table td .text-truncate-sm {
+    max-width: 140px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    display: inline-block;
+}
+
+/* ── Badges de estado solicitud ── */
+.scorm-badge-PENDIENTE      { background-color: #ffc107; color: #000; }
+.scorm-badge-OBSERVADA      { background-color: #0dcaf0; color: #000; }
+.scorm-badge-APROBADA       { background-color: #198754; color: #fff; }
+.scorm-badge-RECHAZADA      { background-color: #dc3545; color: #fff; }
+.scorm-badge-ERROR_TECNICO  { background-color: #6f42c1; color: #fff; }
+
+/* ── Badges de estado inscripción ── */
+.scorm-badge-ACTIVA         { background-color: #0d6efd; color: #fff; }
+.scorm-badge-EN_CURSO       { background-color: #0dcaf0; color: #000; }
+.scorm-badge-COMPLETADA     { background-color: #198754; color: #fff; }
+.scorm-badge-APROBADA_INS   { background-color: #20c997; color: #fff; }
+.scorm-badge-DESAPROBADA    { background-color: #dc3545; color: #fff; }
+.scorm-badge-VENCIDA        { background-color: #6c757d; color: #fff; }
+.scorm-badge-ANULADA        { background-color: #343a40; color: #fff; }
+
+/* ── Badges de estado documental ── */
+.scorm-badge-doc-COMPLETOS  { background-color: #198754; color: #fff; }
+.scorm-badge-doc-PENDIENTES { background-color: #ffc107; color: #000; }
+.scorm-badge-doc-SIN        { background-color: #dc3545; color: #fff; }
+
+/* ── Row coloreada por estado solicitud ── */
+.scorm-row-PENDIENTE      { background-color: rgba(255, 193, 7, 0.05); }
+.scorm-row-ERROR_TECNICO  { background-color: rgba(111, 66, 193, 0.06); }
+
+/* ── Progreso compacto ── */
+.scorm-progreso {
+    width: 70px;
+    height: 6px;
+    border-radius: 4px;
+    background: #e9ecef;
+    overflow: hidden;
+    display: inline-block;
+    vertical-align: middle;
+}
+.scorm-progreso-bar {
+    height: 100%;
+    background: #0d6efd;
+    border-radius: 4px;
+    transition: width .3s;
+}
+
+/* ── Barra de acciones (botones) ── */
+.scorm-acciones {
+    display: flex;
+    gap: 4px;
+    justify-content: center;
+    flex-wrap: nowrap;
+}
+.scorm-acciones .btn {
+    white-space: nowrap;
+    font-size: 0.75rem;
+    padding: 2px 7px;
+}
+
+/* ── Modal detalle inscripción ── */
+.scorm-detalle-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem 1.5rem;
+}
+.scorm-detalle-item label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #6c757d;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+    margin-bottom: 2px;
+    display: block;
+}
+.scorm-detalle-item .value {
+    font-size: 0.875rem;
+    color: #212529;
+}
+
+/* ── Tabs internos ── */
+#scormTabs .nav-link {
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+/* ── Estado de error técnico (tooltip) ── */
+.scorm-error-icon {
+    cursor: help;
+    color: #6f42c1;
+}
+
+/* ── Paginación ── */
+#scormPagSolicitudes .page-link,
+#scormPagInscripciones .page-link {
+    font-size: 0.8rem;
+    padding: 3px 9px;
+}
+
+@media (max-width: 767px) {
+    .scorm-detalle-grid {
+        grid-template-columns: 1fr;
+    }
+    .scorm-acciones {
+        flex-wrap: wrap;
+    }
+}
+
+
+
+.scorm-cert-modal {
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.scorm-cert-preview {
+    width: 100%;
+    height: 75vh;
+    border: 0;
+    background: #f8f9fa;
+}
+
+.scorm-btn-certificado-generado {
+    white-space: nowrap;
+}

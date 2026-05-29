@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<body>
+
+	<!-- =====================================================================
+     FRAGMENTO: CURSOS SCORM (Admin)
+     Uso: th:replace="~{fragmentos/scormAdmin :: scormAdmin}"
+     ===================================================================== -->
+	<div th:fragment="scormAdmin" id="scormModulo">
+
+		<!-- ── Encabezado ── -->
+		<div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
+			<div>
+				<h5 class="mb-0 fw-semibold">
+					<i class="bi bi-collection-play me-2 text-primary"></i>Cursos SCORM
+				</h5>
+				<p class="text-muted small mb-0 mt-1">Gestión de solicitudes e inscripciones a cursos grabados SCORM.
+				</p>
+			</div>
+			<button type="button" class="btn btn-sm btn-outline-secondary" id="scormBtnRefrescar">
+				<i class="bi bi-arrow-clockwise me-1"></i> Refrescar
+			</button>
+		</div>
+
+		<!-- ── Tabs internos ── -->
+		<ul class="nav nav-tabs mb-3" id="scormTabs" role="tablist">
+			<li class="nav-item" role="presentation">
+				<button class="nav-link active" id="scormTabSolicitudesBtn" type="button" role="tab"
+					data-scorm-tab="solicitudes">
+					<i class="bi bi-inbox me-1"></i> Solicitudes
+					<span class="badge bg-secondary ms-1 d-none" id="scormBadgeSolicitudes">0</span>
+				</button>
+			</li>
+			<li class="nav-item" role="presentation">
+				<button class="nav-link" id="scormTabInscripcionesBtn" type="button" role="tab"
+					data-scorm-tab="inscripciones">
+					<i class="bi bi-person-check me-1"></i> Inscripciones
+					<span class="badge bg-secondary ms-1 d-none" id="scormBadgeInscripciones">0</span>
+				</button>
+			</li>
+		</ul>
+
+		<!-- ═══════════════ TAB SOLICITUDES ═══════════════ -->
+		<div id="scormPanelSolicitudes">
+
+			<!-- Filtros -->
+			<div class="row g-2 mb-3 align-items-end" id="scormFiltrosSolicitudes">
+				<div class="col-12 col-md-4">
+					<input type="text" class="form-control form-control-sm" id="scormBusquedaSolicitudes"
+						placeholder="Buscar por DNI, nombre, teléfono, correo…">
+				</div>
+				<div class="col-6 col-md-2">
+					<select class="form-select form-select-sm" id="scormFiltroEstadoSolicitud">
+						<option value="">Todos los estados</option>
+						<option value="PENDIENTE" selected>Pendiente</option>
+						<option value="OBSERVADA">Observada</option>
+						<option value="APROBADA">Aprobada</option>
+						<option value="RECHAZADA">Rechazada</option>
+						<option value="ERROR_TECNICO">Error técnico</option>
+					</select>
+				</div>
+				<div class="col-6 col-md-2">
+					<select class="form-select form-select-sm" id="scormFiltroCursoSolicitud">
+						<option value="">Todos los cursos</option>
+					</select>
+				</div>
+				<div class="col-6 col-md-2">
+					<select class="form-select form-select-sm" id="scormFiltroDocSolicitud">
+						<option value="">Estado documental</option>
+						<option value="DOCUMENTOS_COMPLETOS">Completos</option>
+						<option value="DOCUMENTOS_PENDIENTES">Pendientes</option>
+						<option value="SIN_DOCUMENTOS">Sin documentos</option>
+					</select>
+				</div>
+				<div class="col-6 col-md-2">
+					<button class="btn btn-sm btn-outline-secondary w-100" id="scormBtnLimpiarFiltrosSolicitudes">
+						<i class="bi bi-x-circle me-1"></i>Limpiar
+					</button>
+				</div>
+				<div class="col-6 col-md-3">
+					<label class="form-label mb-0 small text-muted">Desde</label>
+					<input type="date" class="form-control form-control-sm" id="scormFiltroFechaDesde">
+				</div>
+				<div class="col-6 col-md-3">
+					<label class="form-label mb-0 small text-muted">Hasta</label>
+					<input type="date" class="form-control form-control-sm" id="scormFiltroFechaHasta">
+				</div>
+			</div>
+
+			<!-- Tabla solicitudes -->
+			<div class="table-responsive">
+				<table class="table table-sm table-hover align-middle scorm-table" id="scormTablaSolicitudes">
+					<thead class="table-light">
+						<tr>
+							<th>Fecha</th>
+							<th>DNI</th>
+							<th>Usuario</th>
+							<th>Teléfono</th>
+							<th>Correo</th>
+							<th>Curso</th>
+							<th>Documentos</th>
+							<th>Estado</th>
+							<th>Resultado</th>
+							<th class="text-center">Acciones</th>
+						</tr>
+					</thead>
+					<tbody id="scormBodySolicitudes">
+						<tr>
+							<td colspan="10" class="text-center text-muted py-4">
+								<span class="spinner-border spinner-border-sm me-2"></span> Cargando solicitudes…
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<!-- Paginado solicitudes -->
+			<div class="d-flex justify-content-between align-items-center mt-2 flex-wrap gap-2">
+				<div class="text-muted small" id="scormInfoSolicitudes"></div>
+				<nav>
+					<ul class="pagination pagination-sm mb-0" id="scormPagSolicitudes"></ul>
+				</nav>
+			</div>
+		</div>
+
+		<!-- ═══════════════ TAB INSCRIPCIONES ═══════════════ -->
+		<div id="scormPanelInscripciones" class="d-none">
+
+			<!-- Filtros -->
+			<div class="row g-2 mb-3 align-items-end" id="scormFiltrosInscripciones">
+				<div class="col-12 col-md-4">
+					<input type="text" class="form-control form-control-sm" id="scormBusquedaInscripciones"
+						placeholder="Buscar por DNI, nombre, teléfono, correo…">
+				</div>
+				<div class="col-6 col-md-2">
+					<select class="form-select form-select-sm" id="scormFiltroEstadoInscripcion">
+						<option value="">Todos los estados</option>
+						<option value="ACTIVA">Activa</option>
+						<option value="EN_CURSO">En curso</option>
+						<option value="COMPLETADA">Completada</option>
+						<option value="APROBADA">Aprobada</option>
+						<option value="DESAPROBADA">Desaprobada</option>
+						<option value="VENCIDA">Vencida</option>
+						<option value="ANULADA">Anulada</option>
+					</select>
+				</div>
+				<div class="col-6 col-md-2">
+					<select class="form-select form-select-sm" id="scormFiltroCursoInscripcion">
+						<option value="">Todos los cursos</option>
+					</select>
+				</div>
+				<div class="col-6 col-md-2">
+					<button class="btn btn-sm btn-outline-secondary w-100" id="scormBtnLimpiarFiltrosInscripciones">
+						<i class="bi bi-x-circle me-1"></i>Limpiar
+					</button>
+				</div>
+				<div class="col-6 col-md-2">
+					<button class="btn btn-sm btn-primary w-100" id="scormBtnSyncInscripciones">
+						<i class="bi bi-arrow-repeat me-1"></i>Sincronizar tracking
+					</button>
+				</div>
+				<div class="col-6 col-md-3">
+					<label class="form-label mb-0 small text-muted">Desde</label>
+					<input type="date" class="form-control form-control-sm" id="scormFiltroInsFechaDesde">
+				</div>
+				<div class="col-6 col-md-3">
+					<label class="form-label mb-0 small text-muted">Hasta</label>
+					<input type="date" class="form-control form-control-sm" id="scormFiltroInsFechaHasta">
+				</div>
+			</div>
+
+			<!-- Tabla inscripciones -->
+			<div class="table-responsive">
+				<table class="table table-sm table-hover align-middle scorm-table" id="scormTablaInscripciones">
+					<thead class="table-light">
+						<tr>
+							<th>Fecha</th>
+							<th>DNI</th>
+							<th>Usuario</th>
+							<th>Teléfono</th>
+							<th>Correo</th>
+							<th>Curso</th>
+							<th>Estado</th>
+							<th>Habilitado hasta</th>
+							<th>Progreso</th>
+							<th>Aprobado</th>
+							<th class="text-center">Acciones</th>
+						</tr>
+					</thead>
+					<tbody id="scormBodyInscripciones">
+						<tr>
+							<td colspan="11" class="text-center text-muted py-4">
+								<span class="spinner-border spinner-border-sm me-2"></span> Cargando inscripciones…
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<!-- Paginado inscripciones -->
+			<div class="d-flex justify-content-between align-items-center mt-2 flex-wrap gap-2">
+				<div class="text-muted small" id="scormInfoInscripciones"></div>
+				<nav>
+					<ul class="pagination pagination-sm mb-0" id="scormPagInscripciones"></ul>
+				</nav>
+			</div>
+		</div>
+
+		<!-- ═══════════════ MODAL DETALLE INSCRIPCIÓN ═══════════════ -->
+		<div class="modal fade" id="scormModalDetalleInscripcion" tabindex="-1" aria-hidden="true">
+			<div class="modal-dialog modal-dialog-centered modal-lg">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h5 class="modal-title">
+							<i class="bi bi-person-check me-2 text-primary"></i>Detalle de inscripción SCORM
+						</h5>
+						<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+					</div>
+					<div class="modal-body" id="scormDetalleInscripcionBody">
+						<div class="text-center py-3">
+							<span class="spinner-border spinner-border-sm me-2"></span> Cargando…
+						</div>
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-outline-primary btn-sm" id="scormBtnSincronizarDetalle"
+							onclick="window.AdminScorm?.sincronizarDesdeModal?.()">
+							<i class="bi bi-arrow-repeat me-1"></i> Sincronizar con Moodle
+						</button>
+						<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+					</div>
+				</div>
+			</div>
+		</div>
+
+
+
+		<!-- ═══════════════ MODAL VISTA PREVIA CERTIFICADO SCORM ═══════════════ -->
+		<div class="modal fade" id="scormModalCertificado" tabindex="-1" aria-hidden="true">
+			<div class="modal-dialog modal-xl modal-dialog-centered">
+				<div class="modal-content scorm-cert-modal">
+					<div class="modal-header">
+						<div>
+							<h5 class="modal-title mb-0">
+								<i class="bi bi-file-earmark-pdf me-2 text-danger"></i>
+								Certificado SCORM
+							</h5>
+							<small class="text-muted" id="scormCertificadoCodigo">Vista previa del certificado
+								generado</small>
+						</div>
+						<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+					</div>
+
+					<div class="modal-body p-0">
+						<div id="scormCertificadoLoading" class="text-center py-4">
+							<span class="spinner-border spinner-border-sm me-2"></span>
+							Cargando certificado...
+						</div>
+
+						<iframe id="scormCertificadoPreview" class="scorm-cert-preview d-none"
+							title="Vista previa certificado SCORM"></iframe>
+					</div>
+
+					<div class="modal-footer">
+						<a id="scormBtnDescargarCertificado" href="#" target="_blank" class="btn btn-success btn-sm">
+							<i class="bi bi-download me-1"></i> Descargar certificado
+						</a>
+
+						<button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">
+							Cerrar
+						</button>
+					</div>
+				</div>
+			</div>
+		</div>
+
+
+	</div>
+
+</body>
+
+</html>

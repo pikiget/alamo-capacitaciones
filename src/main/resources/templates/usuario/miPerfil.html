@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Mi Perfil</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+		rel="stylesheet">
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+	<link rel="stylesheet" th:href="@{/css/panelUsuario.css}" />
+</head>
+
+<body>
+
+	<div class="panel-header">
+		<div class="container">
+			<div class="ph-inner">
+				<div class="ph-left">
+					<a href="/panel" class="ph-back">← Volver al portal</a>
+					<h1 class="ph-title">Mi Perfil</h1>
+					<p class="ph-desc">Gestiona tus datos personales y contraseña.</p>
+				</div>
+				<div class="ph-actions">
+					<a href="https://wa.me/906556407" target="_blank" rel="noopener" class="ph-btn ph-btn--wa">
+						<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24"
+							fill="currentColor">
+							<path
+								d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+						</svg>
+						Hablar con asesor
+					</a>
+					<a href="/logout" class="ph-btn ph-btn--logout">Cerrar sesión</a>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<main class="wrap" aria-labelledby="ttl-miperfil">
+		<article class="card">
+			<div class="card__body">
+
+				<!-- Foto de perfil -->
+				<div class="perfil-avatar-section">
+					<label class="avatar-wrap" id="avatarWrap" title="Haz clic para cambiar tu foto">
+						<img th:if="${tieneFoto}" id="avatarImg"
+							 src="/api/perfil/foto/ver"
+							 class="avatar-img" alt="Foto de perfil" />
+						<div th:unless="${tieneFoto}" id="avatarInitials"
+							 class="avatar-initials"
+							 th:text="${inicialFoto}">?</div>
+						<div class="avatar-overlay" id="avatarOverlay">
+							<span id="avatarOverlayContent">📷</span>
+						</div>
+						<input type="file" id="inputFotoPerfil"
+							   accept="image/jpeg,image/png,image/webp"
+							   class="avatar-file-input" />
+					</label>
+					<div class="avatar-meta">
+						<span class="avatar-meta-name"
+							  th:text="${cliente.nombres != null ? cliente.nombres : usuario.correo}">Nombre</span>
+						<span class="avatar-meta-hint">Haz clic en la foto para actualizarla · JPG, PNG o WebP · máx. 5 MB</span>
+					</div>
+				</div>
+
+				<!-- Completitud del perfil -->
+				<div class="completitud-bar panel">
+					<div class="panel__head">
+						<h2 class="panel__title">Completitud de tu perfil</h2>
+					</div>
+					<div class="d-flex align-items-center gap-2 mb-1">
+						<span class="label">Progreso</span>
+						<span class="pct" th:text="${completitud + '%'}">0%</span>
+					</div>
+					<div class="progress">
+						<div class="progress-bar" role="progressbar" th:style="'width:' + ${completitud} + '%'"
+							th:attr="aria-valuenow=${completitud}" aria-valuemin="0" aria-valuemax="100"></div>
+					</div>
+					<p class="foot" th:if="${completitud < 100}">
+						Completa todos tus datos para acceder a todos los beneficios de la plataforma.
+					</p>
+					<p class="notice notice--ok" th:if="${completitud == 100}">
+						✅ Tu perfil está completo.
+					</p>
+				</div>
+
+				<!-- Datos del perfil -->
+				<section class="panel" aria-label="Mis datos">
+					
+					<p class="alert" th:if="${errorPerfil != null}" th:text="${errorPerfil}"></p>
+					<p class="notice notice--ok" th:if="${okPerfil != null}" th:text="${okPerfil}"></p>
+
+					<form id="perfilInlineForm" class="inline-form form--view" th:action="@{/perfil/actualizar-inline}"
+						method="post">
+
+						<!-- Acciones del formulario -->
+						<div class="perfil-actions perfil-actions--top">
+							<!-- Botón Editar (visible en modo vista) -->
+							<button type="button" class="btn btn-primary js-view-only" id="btnEditarDatos">
+								✏️ Editar datos
+							</button>
+							<!-- Guardar + Cancelar (visible en modo edición) -->
+							<button type="submit" class="btn btn-primary js-edit-only" id="btnPerfilGuardar">
+								Guardar cambios
+							</button>
+							<button type="button" class="btn btn-outline js-edit-only" id="btnPerfilCancelar">
+								Cancelar
+							</button>
+						</div>
+						
+						<div class="inline-grid">
+
+							<!-- Correo -->
+							<label class="inline-field">
+								<span class="label">Correo</span>
+								<input class="inline-input editable-input" type="email" name="correo"
+									autocomplete="email" th:value="${usuario.correo}" maxlength="150" disabled />
+							</label>
+
+							<!-- DNI (siempre solo lectura) -->
+							<div class="inline-field is-readonly">
+								<div class="label">DNI</div>
+								<div class="inline-value" th:text="${cliente.dni}">—</div>
+								<input type="hidden" name="dni" th:value="${cliente.dni}" />
+							</div>
+
+							<!-- Nombres -->
+							<label class="inline-field">
+								<span class="label">Nombres</span>
+								<input class="inline-input editable-input" type="text" name="nombres"
+									autocomplete="given-name" th:value="${cliente.nombres}" maxlength="150" disabled />
+							</label>
+
+							<!-- Apellidos -->
+							<label class="inline-field">
+								<span class="label">Apellidos</span>
+								<input class="inline-input editable-input" type="text" name="apellidos"
+									autocomplete="family-name" th:value="${cliente.apellidos}" maxlength="150"
+									disabled />
+							</label>
+
+							<!-- Teléfono -->
+							<label class="inline-field">
+								<span class="label">Teléfono</span>
+								<input class="inline-input editable-input" type="tel" name="telefono" autocomplete="tel"
+									th:value="${cliente.telefono}" maxlength="50" disabled />
+							</label>
+
+							<!-- Sexo -->
+							<label class="inline-field">
+								<span class="label">Sexo</span>
+								<select class="inline-input editable-input" name="sexo" disabled>
+									<option value="" th:selected="${cliente.sexo == null}">—</option>
+									<option value="M" th:selected="${cliente.sexo == 'M'}">Masculino</option>
+									<option value="F" th:selected="${cliente.sexo == 'F'}">Femenino</option>
+								</select>
+							</label>
+
+							<!-- Fecha de nacimiento -->
+							<label class="inline-field">
+								<span class="label">Fecha nacimiento</span>
+								<input class="inline-input editable-input" type="date" name="fechaNacimiento"
+									th:value="${cliente.fechaNacimiento}" disabled />
+							</label>
+
+							<!-- Aportante (solo lectura) -->
+							<div class="inline-field is-readonly">
+								<div class="label">Aportante</div>
+								<div class="inline-value">
+									<span class="pill"
+										th:classappend="${cliente.esAportante} ? ' pill--ok' : ' pill--muted'"
+										th:text="${cliente.esAportante} ? 'Sí' : 'No'">—</span>
+								</div>
+							</div>
+
+							<!-- ── Sección extra (datos adicionales) ── -->
+							<div id="perfilExtra" class="inline-extra" hidden>
+
+								<!-- Dirección -->
+								<label class="inline-field span-2">
+									<span class="label">Dirección</span>
+									<input class="inline-input editable-input" type="text" name="direccion"
+										autocomplete="street-address" th:value="${cliente.direccion}" maxlength="200"
+										disabled />
+								</label>
+
+								<!-- Nivel educativo -->
+								<label class="inline-field">
+									<span class="label">Nivel educativo</span>
+									<input class="inline-input editable-input" type="text" name="nivelEducativo"
+										th:value="${cliente.nivelEducativo}" maxlength="60" disabled />
+								</label>
+
+								<!-- Cargo — vista -->
+								<div class="inline-field is-readonly js-view-only">
+									<div class="label">Cargo</div>
+									<div class="inline-value"
+										th:text="${cliente.cargo != null} ? ${cliente.cargo.descripcion} : '—'">—</div>
+								</div>
+								<!-- Cargo — edición -->
+								<label class="inline-field js-edit-only">
+									<span class="label">Cargo</span>
+									<select class="inline-input editable-input" name="cargoId" disabled>
+										<option value="">— Selecciona —</option>
+										<option th:each="c : ${cargos}" th:value="${c.idCargo}"
+											th:text="${c.descripcion}" th:selected="${c.idCargo == cargoId}"></option>
+									</select>
+								</label>
+
+								<!-- Estado civil -->
+								<label class="inline-field">
+									<span class="label">Estado civil</span>
+									<input class="inline-input editable-input" type="text" name="estadoCivil"
+										th:value="${cliente.estadoCivil}" maxlength="30" disabled />
+								</label>
+
+								<!-- Departamento — vista -->
+								<div class="inline-field is-readonly js-view-only">
+									<div class="label">Departamento</div>
+									<div class="inline-value" th:text="${cliente.provincia != null and cliente.provincia.departamento != null} ?
+                                                   ${cliente.provincia.departamento.nombreDepartamento} : '—'">—</div>
+								</div>
+								<!-- Departamento — edición -->
+								<label class="inline-field js-edit-only">
+									<span class="label">Departamento</span>
+									<select class="inline-input editable-input" id="pfDepartamento">
+										<option value="" disabled selected>Cargando...</option>
+									</select>
+								</label>
+
+								<!-- Provincia — vista -->
+								<div class="inline-field is-readonly js-view-only">
+									<div class="label">Provincia</div>
+									<div class="inline-value"
+										th:text="${cliente.provincia != null} ? ${cliente.provincia.nombreProvincia} : '—'">
+										—</div>
+								</div>
+								<!-- Provincia — edición -->
+								<label class="inline-field js-edit-only">
+									<span class="label">Provincia</span>
+									<select class="inline-input editable-input" id="pfProvincia" name="provinciaId"
+										disabled>
+										<option value="" disabled selected>Selecciona una provincia</option>
+									</select>
+								</label>
+
+								<!-- Distrito — vista -->
+								<div class="inline-field is-readonly js-view-only">
+									<div class="label">Distrito</div>
+									<div class="inline-value"
+										th:text="${cliente.distrito != null} ? ${cliente.distrito.nombreDistrito} : '—'">
+										—</div>
+								</div>
+								<!-- Distrito — edición -->
+								<label class="inline-field js-edit-only">
+									<span class="label">Distrito</span>
+									<select class="inline-input editable-input" id="pfDistrito" name="distritoId"
+										disabled>
+										<option value="" disabled selected>Selecciona un distrito</option>
+									</select>
+								</label>
+
+							</div>
+							<!-- fin inline-grid inner -->
+						</div>
+						<!-- fin inline-grid -->
+
+						<div class="perfil-extra-toggle-wrap">
+							<button type="button" class="btn-toggle-extra" id="btnToggleExtra" aria-expanded="false"
+								aria-controls="perfilExtra">
+								Ver más datos
+							</button>
+						</div>
+						
+					</form>
+				</section>
+
+				<div class="divider" role="separator" aria-hidden="true"></div>
+
+				<!-- Cambiar contraseña -->
+				<section class="panel panel--section" aria-label="Cambiar contraseña">
+					<div class="panel__head">
+						<h2 class="panel__title">Cambiar contraseña</h2>
+						<p class="panel__hint">Por seguridad, ingresa tu contraseña actual antes de crear una nueva.</p>
+					</div>
+
+					<div id="pwChange-idle">
+						<button type="button" class="btn btn-outline" id="btnAbrirCambioPassword">
+							Cambiar mi contraseña
+						</button>
+					</div>
+
+					<div id="pwChange-form" hidden>
+						<div id="pwStep1" class="pw-step">
+							<div class="pw-field-wrap">
+								<div class="pw-field">
+									<div class="pw-field-label-row">
+										<label class="label" for="pwActual">Contraseña actual</label>
+										<button type="button" class="pw-eye" data-target="pwActual">Mostrar</button>
+									</div>
+									<input class="inline-input" type="password" id="pwActual"
+										autocomplete="current-password" placeholder="Tu contraseña actual" />
+								</div>
+								<div class="pw-field">
+									<div class="pw-field-label-row">
+										<label class="label" for="pwNueva">Nueva contraseña</label>
+										<button type="button" class="pw-eye" data-target="pwNueva">Mostrar</button>
+									</div>
+									<input class="inline-input" type="password" id="pwNueva" autocomplete="new-password"
+										placeholder="Mínimo 8 caracteres" />
+								</div>
+								<div class="pw-field">
+									<label class="label" for="pwConfirmar">Confirmar nueva contraseña</label>
+									<input class="inline-input" type="password" id="pwConfirmar"
+										autocomplete="new-password" placeholder="Repite la nueva contraseña" />
+								</div>
+							</div>
+							<div class="pw-error" id="pwError" hidden></div>
+							<div class="pw-actions">
+								<button type="button" class="btn" id="btnCancelarCambioPassword">Cancelar</button>
+								<button type="button" class="btn btn-primary" id="btnGuardarPassword">
+									Guardar contraseña
+								</button>
+							</div>
+						</div>
+
+						<div id="pwStep2" class="pw-step" hidden>
+							<div class="notice notice--ok">
+								✅ Contraseña actualizada correctamente.
+							</div>
+							<div class="pw-actions" style="margin-top:10px;">
+								<button type="button" class="btn btn-outline" id="btnPwVolver">Cerrar</button>
+							</div>
+						</div>
+					</div>
+				</section>
+
+			</div>
+		</article>
+	</main>
+
+	<!-- IDs actuales para pre-selección de ubigeo (pasados desde el backend) -->
+	<div id="pfUbigeoData" th:attr="data-dep-id=${depId},data-prov-id=${provId},data-dist-id=${distId}" hidden></div>
+
+	<script defer th:src="@{/js/panelUsuario.js}"></script>
+</body>
+
+</html>

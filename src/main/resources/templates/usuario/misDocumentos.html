@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Mis Documentos</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+		rel="stylesheet">
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+	<style>
+		body {
+			font-family: 'Poppins', sans-serif;
+			background: #f4f6f9;
+			color: #0f172a;
+		}
+
+		/* ── Panel Header ── */
+		.panel-header {
+			background: #1a3a5c;
+			color: #fff;
+			padding: 1rem 0 1.5rem;
+		}
+
+		.ph-inner {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			gap: 16px;
+		}
+
+		.ph-left {
+			display: flex;
+			flex-direction: column;
+			gap: .3rem;
+			flex: 1;
+			min-width: 0;
+		}
+
+		.ph-back {
+			color: rgba(255, 255, 255, .72);
+			font-size: .82rem;
+			text-decoration: none;
+			font-weight: 500;
+			transition: color .15s;
+		}
+
+		.ph-back:hover {
+			color: #fff;
+		}
+
+		.ph-actions {
+			display: flex;
+			gap: 10px;
+			flex-wrap: wrap;
+		}
+
+		.ph-actions svg {
+			margin-right: 7.5px;
+		}
+
+		.ph-btn {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			padding: 9px 14px;
+			border-radius: 8px;
+			text-decoration: none;
+			font-size: 13px;
+			font-weight: 600;
+			border: 1px solid transparent;
+			transition: 0.2s ease;
+		}
+
+		@media (max-width: 576px) {
+			.ph-inner {
+				flex-direction: column;
+				align-items: flex-start;
+				gap: .75rem;
+			}
+
+			.ph-actions {
+				flex-direction: row;
+			}
+		}
+
+		.ph-btn--logout {
+			color: rgba(255, 255, 255, .8);
+			border: 1px solid rgba(255, 255, 255, .28);
+		}
+
+		.ph-btn--logout:hover {
+			background: rgba(255, 255, 255, .12);
+			color: #fff;
+		}
+
+		.ph-btn--wa {
+			background: #25d366;
+			color: #fff !important;
+			border: 1px solid #22c05e;
+		}
+
+		.ph-btn--wa:hover {
+			background: #1db954;
+			border-color: #1db954;
+		}
+
+		.ph-title {
+			font-size: 1.45rem;
+			font-weight: 700;
+			margin: 0;
+			line-height: 1.25;
+		}
+
+		.ph-desc {
+			font-size: .88rem;
+			margin: .3rem 0 0;
+			opacity: .8;
+		}
+
+		/* ── Banner ── */
+		.req-banner {
+			background: linear-gradient(135deg, #7c2d12, #991b1b);
+			border-radius: 14px;
+			padding: 1.1rem 1.4rem;
+			margin-bottom: 1.5rem;
+			border-left: 5px solid #fca5a5;
+		}
+
+		.req-banner-title {
+			font-size: .95rem;
+			font-weight: 700;
+			color: #fff;
+			margin: 0 0 .3rem;
+		}
+
+		.req-banner-body {
+			font-size: .82rem;
+			color: rgba(255, 255, 255, .9);
+			margin: 0;
+			line-height: 1.5;
+		}
+
+		.req-banner-body strong {
+			color: #fcd34d;
+		}
+
+		/* ── Tarjeta general ── */
+		.doc-card {
+			background: #fff;
+			border: 2px solid #e2e8f0;
+			border-radius: 16px;
+			box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
+			display: flex;
+			flex-direction: column;
+			height: 100%;
+			overflow: hidden;
+		}
+
+		.doc-card.is-loaded {
+			border-color: #86efac;
+		}
+
+		.doc-card.is-review {
+			border-color: #93c5fd;
+		}
+
+		.doc-card.is-rejected {
+			border-color: #fca5a5;
+		}
+
+		.doc-card-head {
+			padding: 1.2rem 1.3rem 1rem;
+			border-bottom: 1px solid #f1f5f9;
+		}
+
+		.doc-card-icon {
+			font-size: 2rem;
+			margin-bottom: .4rem;
+			line-height: 1;
+		}
+
+		.doc-card-title {
+			font-size: .97rem;
+			font-weight: 700;
+			color: #0f172a;
+			margin: 0 0 .3rem;
+			line-height: 1.35;
+		}
+
+		.doc-card-desc {
+			font-size: .8rem;
+			color: #64748b;
+			margin: 0;
+			line-height: 1.45;
+		}
+
+		.req-tag {
+			font-size: .62rem;
+			font-weight: 700;
+			text-transform: uppercase;
+			letter-spacing: .05em;
+			background: #fee2e2;
+			color: #991b1b;
+			border-radius: 4px;
+			padding: .1rem .4rem;
+			margin-left: .4rem;
+			vertical-align: middle;
+		}
+
+		/* ── Estado general ── */
+		.doc-card-status {
+			padding: .75rem 1.3rem;
+			border-bottom: 1px solid #f1f5f9;
+			background: #fff;
+		}
+
+		.status-ok,
+		.status-pending,
+		.status-review,
+		.status-rejected {
+			display: inline-flex;
+			align-items: center;
+			gap: .35rem;
+			border-radius: 8px;
+			padding: .3rem .8rem;
+			font-size: .78rem;
+			font-weight: 700;
+		}
+
+		.status-ok {
+			background: #f0fdf4;
+			border: 1.5px solid #86efac;
+			color: #15803d;
+		}
+
+		.status-pending {
+			background: #fffbeb;
+			border: 1.5px solid #fcd34d;
+			color: #92400e;
+		}
+
+		.status-review {
+			background: #eff6ff;
+			border: 1.5px solid #93c5fd;
+			color: #1d4ed8;
+		}
+
+		.status-rejected {
+			background: #fef2f2;
+			border: 1.5px solid #fca5a5;
+			color: #dc2626;
+		}
+
+		.status-date {
+			font-size: .73rem;
+			color: #94a3b8;
+			display: block;
+			margin-top: .25rem;
+			line-height: 1.4;
+		}
+
+		.status-obs {
+			font-size: .74rem;
+			color: #b91c1c;
+			background: #fef2f2;
+			border-radius: 6px;
+			padding: .35rem .6rem;
+			display: block;
+			margin-top: .4rem;
+			line-height: 1.4;
+		}
+
+		/* ── Body principal ── */
+		.doc-card-body {
+			padding: 1rem 1.3rem 1.2rem;
+			flex-grow: 1;
+			display: flex;
+			flex-direction: column;
+			background: #fff;
+		}
+
+		/* ── Botones ── */
+		.btn-upload {
+			background: #1a3a5c;
+			color: #fff;
+			border: none;
+			border-radius: 8px;
+			padding: .45rem 1rem;
+			font-size: .8rem;
+			font-weight: 600;
+			cursor: pointer;
+			white-space: nowrap;
+			transition: background .15s;
+		}
+
+		.btn-upload:hover {
+			background: #0f2540;
+		}
+
+		.btn-download {
+			display: inline-block;
+			color: #1a3a5c;
+			border: 1.5px solid #1a3a5c;
+			background: transparent;
+			border-radius: 8px;
+			padding: .45rem .9rem;
+			font-size: .8rem;
+			font-weight: 600;
+			text-decoration: none;
+			white-space: nowrap;
+			transition: background .15s, color .15s;
+		}
+
+		.btn-download:hover {
+			background: #1a3a5c;
+			color: #fff;
+		}
+
+		.btn-preview {
+			display: inline-flex;
+			align-items: center;
+			gap: .3rem;
+			color: #6366f1;
+			border: 1.5px solid #a5b4fc;
+			background: #eef2ff;
+			border-radius: 8px;
+			padding: .45rem .9rem;
+			font-size: .8rem;
+			font-weight: 600;
+			cursor: pointer;
+			white-space: nowrap;
+			transition: background .15s, color .15s, border-color .15s;
+		}
+
+		.btn-preview:hover {
+			background: #6366f1;
+			color: #fff;
+			border-color: #6366f1;
+		}
+
+		.hint-text {
+			font-size: .72rem;
+			color: #94a3b8;
+			margin-top: .55rem;
+			line-height: 1.45;
+		}
+
+		/* ── Tabs estándar ── */
+		.nav-tabs .nav-link {
+			font-size: .82rem;
+			font-weight: 600;
+			color: #64748b;
+			border-radius: 8px 8px 0 0;
+			padding: .45rem .9rem;
+		}
+
+		.nav-tabs .nav-link.active {
+			color: #1a3a5c;
+			border-color: #dee2e6 #dee2e6 #fff;
+		}
+
+		.tab-content {
+			padding-top: .9rem;
+		}
+
+		.tab-status {
+			display: inline-flex;
+			align-items: center;
+			gap: .3rem;
+			border-radius: 6px;
+			padding: .18rem .55rem;
+			font-size: .74rem;
+			font-weight: 700;
+			margin-bottom: .6rem;
+		}
+
+		.tab-status.review {
+			background: #eff6ff;
+			color: #1d4ed8;
+			border: 1px solid #93c5fd;
+		}
+
+		.tab-status.approved {
+			background: #f0fdf4;
+			color: #15803d;
+			border: 1px solid #86efac;
+		}
+
+		.tab-status.rejected {
+			background: #fef2f2;
+			color: #dc2626;
+			border: 1px solid #fca5a5;
+		}
+
+		.tab-obs {
+			font-size: .73rem;
+			color: #b91c1c;
+			background: #fef2f2;
+			border-radius: 5px;
+			padding: .25rem .5rem;
+			display: block;
+			margin-bottom: .6rem;
+			line-height: 1.35;
+		}
+
+		/* ── NUEVO: selector visual del bloque DNI ── */
+		.doc-switcher {
+			display: flex;
+			gap: .5rem;
+			padding: .9rem 1.3rem 0;
+			border-bottom: 1px solid #f1f5f9;
+			background: #fff;
+			flex-wrap: wrap;
+		}
+
+		.doc-switcher .btn {
+			border-radius: 10px;
+			padding: .5rem .85rem;
+			font-size: .78rem;
+			font-weight: 600;
+			box-shadow: none !important;
+		}
+
+		.doc-switcher .btn-primary {
+			background: #1a3a5c;
+			border-color: #1a3a5c;
+		}
+
+		.doc-switcher .btn-outline-primary {
+			color: #1a3a5c;
+			border-color: #cbd5e1;
+			background: #fff;
+		}
+
+		.doc-switcher .btn-outline-primary:hover {
+			background: #eff6ff;
+			border-color: #93c5fd;
+			color: #1a3a5c;
+		}
+
+		/* ── NUEVO: panel interno reutilizable ── */
+		.doc-option-pane {
+			padding-top: .9rem;
+		}
+
+		.option-helper {
+			font-size: .8rem;
+			color: #64748b;
+			margin-bottom: .75rem;
+			line-height: 1.45;
+		}
+
+		/* ── NUEVO: mini tarjetas internas para frontal / trasero ── */
+		.doc-subcard {
+			border: 1px solid #e2e8f0;
+			background: #f8fafc;
+			border-radius: 14px;
+			padding: .95rem;
+			margin-bottom: .9rem;
+		}
+
+		.doc-subcard:last-child {
+			margin-bottom: 0;
+		}
+
+		.doc-subcard-head {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: .75rem;
+			margin-bottom: .55rem;
+			flex-wrap: wrap;
+		}
+
+		.doc-subcard-title {
+			font-size: .84rem;
+			font-weight: 700;
+			color: #334155;
+			margin: 0;
+		}
+
+		.doc-subcard-desc {
+			font-size: .73rem;
+			color: #64748b;
+			margin: 0 0 .65rem;
+			line-height: 1.4;
+		}
+
+		.doc-subcard .doc-card-status {
+			padding: 0;
+			border-bottom: none;
+			background: transparent;
+			margin-bottom: .7rem;
+		}
+
+		.doc-subcard .doc-card-body {
+			padding: 0;
+			background: transparent;
+		}
+
+		/* ── Inputs ── */
+		.form-label-soft {
+			font-size: .78rem;
+			font-weight: 600;
+			color: #475569;
+			margin-bottom: .35rem;
+		}
+
+		.form-control.form-control-sm {
+			border-radius: 8px;
+			padding: .45rem .65rem;
+			font-size: .8rem;
+			border-color: #cbd5e1;
+		}
+
+		.form-control.form-control-sm:focus {
+			border-color: #93c5fd;
+			box-shadow: 0 0 0 .2rem rgba(59, 130, 246, .12);
+		}
+
+		/* ── Responsive ── */
+		@media (max-width: 767.98px) {
+			.doc-card {
+				height: auto;
+			}
+
+			.doc-switcher {
+				padding: .9rem 1rem 0;
+			}
+
+			.doc-card-head,
+			.doc-card-status,
+			.doc-card-body {
+				padding-left: 1rem;
+				padding-right: 1rem;
+			}
+		}
+	</style>
+</head>
+
+<body>
+	<div class="panel-header">
+		<div class="container">
+			<div class="ph-inner">
+				<div class="ph-left">
+					<a href="/panel" class="ph-back">← Volver al portal</a>
+					<h1 class="ph-title">📄 Mis Documentos</h1>
+					<p class="ph-desc">Sube y gestiona los documentos requeridos para tu proceso de matrícula.</p>
+				</div>
+				<div class="ph-actions">
+					<a href="https://wa.me/906556407" target="_blank" rel="noopener" class="ph-btn ph-btn--wa">
+						<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24"
+							fill="currentColor">
+							<path
+								d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+						</svg>
+						Hablar con asesor
+					</a>
+					<a href="/logout" class="ph-btn ph-btn--logout">Cerrar sesión</a>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<main class="container py-4" style="max-width:920px;">
+
+		<div th:if="${errorDoc != null}" class="alert alert-danger rounded-3 mb-3" th:text="${errorDoc}"></div>
+		<div th:if="${okDoc != null}" class="alert alert-success rounded-3 mb-3" th:text="${okDoc}"></div>
+
+		<div class="req-banner">
+			<div class="req-banner-title">📋 Documentos obligatorios para tu matrícula</div>
+			<p class="req-banner-body">
+				Para validar tu inscripción necesitamos tu <strong>DNI</strong> y además tu
+				<strong>boleta de pago</strong> con aporte a CONA o <strong>carnet de afiliado</strong> de CONA.
+			</p>
+		</div>
+
+		<div class="row g-4">
+
+			<!-- ── BLOQUE 1: DNI ── -->
+			<div class="col-12 col-md-6">
+				<div class="doc-card" th:with="dniAprob=${docDni != null and docDni.estadoRevision == 'APROBADO'},
+                             dniFAprob=${docDniF != null and docDniF.estadoRevision == 'APROBADO'},
+                             dniTAprob=${docDniT != null and docDniT.estadoRevision == 'APROBADO'},
+                             dniAny=${docDni != null or docDniF != null or docDniT != null},
+                             dniTodoRech=${dniAny
+                                and not dniAprob and not dniFAprob and not dniTAprob
+                                and (docDni == null or docDni.estadoRevision == 'RECHAZADO')
+                                and (docDniF == null or docDniF.estadoRevision == 'RECHAZADO')
+                                and (docDniT == null or docDniT.estadoRevision == 'RECHAZADO')}" th:classappend="${dniAprob or dniFAprob or dniTAprob ? 'is-loaded' :
+                                     (dniTodoRech ? 'is-rejected' :
+                                     (dniAny ? 'is-review' : ''))}">
+
+					<div class="doc-card-head">
+						<div class="doc-card-title">
+							Documento Nacional de Identidad (DNI)
+							<span class="req-tag">Obligatorio</span>
+						</div>
+						<p class="doc-card-desc mt-1">
+							Puedes cargar tu DNI de <strong>dos maneras</strong>: en un solo archivo o separando la cara frontal y la
+							trasera.
+						</p>
+					</div>
+
+					<!-- Estado general del bloque -->
+					<div class="doc-card-status">
+						<span class="status-pending" th:if="${!dniAny}">⚠ Ningún DNI cargado aún</span>
+						<span class="status-ok" th:if="${dniAprob or dniFAprob or dniTAprob}">✓ DNI cargado
+							correctamente</span>
+						<span class="status-rejected" th:if="${dniTodoRech}">✗ DNI rechazado</span>
+						<span class="status-review"
+							th:if="${dniAny and not dniAprob and not dniFAprob and not dniTAprob and not dniTodoRech}">🕐
+							En revisión</span>
+
+						<span class="status-date" th:if="${docDni != null}"
+							th:text="'Archivo único: ' + ${#temporals.format(docDni.dateCreate, 'dd/MM/yyyy')}"></span>
+						<span class="status-date" th:if="${docDniF != null}"
+							th:text="'Frontal: ' + ${#temporals.format(docDniF.dateCreate, 'dd/MM/yyyy')}"></span>
+						<span class="status-date" th:if="${docDniT != null}"
+							th:text="'Trasero: ' + ${#temporals.format(docDniT.dateCreate, 'dd/MM/yyyy')}"></span>
+					</div>
+
+					<!-- Selector visual -->
+					<div class="doc-switcher">
+						<button type="button" id="dni-tab-uno" class="btn btn-sm btn-primary"
+							onclick="dniModo('uno')">Un archivo</button>
+
+						<button type="button" id="dni-tab-dos" class="btn btn-sm btn-outline-primary"
+							onclick="dniModo('dos')">Dos archivos</button>
+					</div>
+
+					<div class="doc-card-body">
+
+						<!-- MODO A -->
+						<div id="dni-modo-uno" class="doc-option-pane">
+							<div th:if="${docDni != null}" class="mb-2">
+								<span class="tab-status review" th:if="${docDni.estadoRevision == 'SUBIDO'}">🕐 En
+									revisión</span>
+								<span class="tab-status approved" th:if="${docDni.estadoRevision == 'APROBADO'}">✓ DNI
+									aprobado</span>
+								<span class="tab-status rejected" th:if="${docDni.estadoRevision == 'RECHAZADO'}">✗ DNI
+									rechazado</span>
+								<span class="tab-status rejected" th:if="${docDni.estadoRevision == 'ELIMINADO'}"
+									style="background:#fff7ed;border-color:#fb923c;color:#c2410c;">🗑 Documento
+									eliminado</span>
+								<span class="tab-obs"
+									th:if="${(docDni.estadoRevision == 'RECHAZADO' or docDni.estadoRevision == 'ELIMINADO') and docDni.observacion != null}"
+									th:text="'Motivo: ' + ${docDni.observacion}"></span>
+							</div>
+
+							<div th:if="${tipoDni != null}">
+								<form th:action="@{/panel/usuario/subirDocumento}" method="post"
+									enctype="multipart/form-data">
+									<input type="hidden" name="tipoDocumentoId" th:value="${tipoDni.idTipoDocumento}" />
+
+									<div class="mb-2">
+										<label class="form-label form-label-soft"
+											th:text="${docDni != null and docDni.estadoRevision != 'ELIMINADO'} ? 'Reemplazar archivo:' : 'Seleccionar archivo:'">Archivo:</label>
+										<input type="file" name="archivo" accept=".pdf,.jpg,.jpeg,.png,.webp,.heic,.heif,.bmp" required
+											class="form-control form-control-sm" />
+									</div>
+
+									<div class="d-flex gap-2 flex-wrap">
+										<button type="submit" class="btn-upload"
+											th:text="${docDni != null and docDni.estadoRevision != 'ELIMINADO'} ? 'Actualizar DNI' : 'Subir DNI'">Subir</button>
+
+										<a th:if="${docDni != null and docDni.estadoRevision != 'ELIMINADO'}"
+											th:href="@{'/panel/documentos/descargar/' + ${docDni.idDocumento}}"
+											class="btn-download">⬇ Descargar</a>
+
+										<button th:if="${docDni != null and docDni.estadoRevision != 'ELIMINADO'}"
+											type="button" class="btn-preview" data-bs-toggle="modal"
+											data-bs-target="#previewModal"
+											th:attr="data-preview-url=@{'/panel/documentos/ver/' + ${docDni.idDocumento}},data-download-url=@{'/panel/documentos/descargar/' + ${docDni.idDocumento}},data-doc-name='DNI'">
+											👁 Ver
+										</button>
+									</div>
+								</form>
+							</div>
+
+							<p th:if="${tipoDni == null}" class="text-muted" style="font-size:.82rem;">No configurado.
+							</p>
+						</div>
+
+						<!-- MODO B -->
+						<div id="dni-modo-dos" class="doc-option-pane" style="display:none;">
+							<!-- Cara frontal -->
+							<div class="doc-subcard">
+								<div class="doc-subcard-head">
+									<h6 class="doc-subcard-title">📷 Cara frontal del DNI</h6>
+								</div>
+								<p class="doc-subcard-desc">Sube la imagen o PDF de la parte delantera de tu documento.
+								</p>
+
+								<div class="doc-card-status">
+									<span class="status-pending" th:if="${docDniF == null}">⚠ Pendiente</span>
+									<span class="status-review"
+										th:if="${docDniF != null and docDniF.estadoRevision == 'SUBIDO'}">🕐 En
+										revisión</span>
+									<span class="status-ok"
+										th:if="${docDniF != null and docDniF.estadoRevision == 'APROBADO'}">✓
+										Aprobado</span>
+									<span class="status-rejected"
+										th:if="${docDniF != null and docDniF.estadoRevision == 'RECHAZADO'}">✗
+										Rechazado</span>
+									<span class="status-rejected"
+										th:if="${docDniF != null and docDniF.estadoRevision == 'ELIMINADO'}"
+										style="background:#fff7ed;border-color:#fb923c;color:#c2410c;">🗑
+										Eliminado</span>
+
+									<span class="status-obs"
+										th:if="${docDniF != null and (docDniF.estadoRevision == 'RECHAZADO' or docDniF.estadoRevision == 'ELIMINADO') and docDniF.observacion != null}"
+										th:text="${docDniF.observacion}"></span>
+								</div>
+
+								<div class="doc-card-body" th:if="${tipoDniF != null}">
+									<form th:action="@{/panel/usuario/subirDocumento}" method="post"
+										enctype="multipart/form-data">
+										<input type="hidden" name="tipoDocumentoId"
+											th:value="${tipoDniF.idTipoDocumento}" />
+
+										<div class="mb-2">
+											<label class="form-label form-label-soft"
+												th:text="${docDniF != null and docDniF.estadoRevision != 'ELIMINADO'} ? 'Reemplazar frontal:' : 'Seleccionar frontal:'">Archivo:</label>
+											<input type="file" name="archivo" accept=".pdf,.jpg,.jpeg,.png,.webp,.heic,.heif,.bmp" required
+												class="form-control form-control-sm" />
+										</div>
+
+										<div class="d-flex gap-2 flex-wrap">
+											<button type="submit" class="btn-upload"
+												th:text="${docDniF != null and docDniF.estadoRevision != 'ELIMINADO'} ? 'Actualizar frontal' : 'Subir frontal'">Subir
+												frontal</button>
+
+											<a th:if="${docDniF != null and docDniF.estadoRevision != 'ELIMINADO'}"
+												th:href="@{'/panel/documentos/descargar/' + ${docDniF.idDocumento}}"
+												class="btn-download">⬇ Descargar</a>
+
+											<button th:if="${docDniF != null and docDniF.estadoRevision != 'ELIMINADO'}"
+												type="button" class="btn-preview" data-bs-toggle="modal"
+												data-bs-target="#previewModal"
+												th:attr="data-preview-url=@{'/panel/documentos/ver/' + ${docDniF.idDocumento}},data-download-url=@{'/panel/documentos/descargar/' + ${docDniF.idDocumento}},data-doc-name='DNI Frontal'">
+												👁 Ver
+											</button>
+										</div>
+									</form>
+								</div>
+							</div>
+
+							<!-- Cara trasera -->
+							<div class="doc-subcard">
+								<div class="doc-subcard-head">
+									<h6 class="doc-subcard-title">📷 Cara trasera del DNI</h6>
+								</div>
+								<p class="doc-subcard-desc">Sube la imagen o PDF de la parte posterior de tu documento.
+								</p>
+
+								<div class="doc-card-status">
+									<span class="status-pending" th:if="${docDniT == null}">⚠ Pendiente</span>
+									<span class="status-review"
+										th:if="${docDniT != null and docDniT.estadoRevision == 'SUBIDO'}">🕐 En
+										revisión</span>
+									<span class="status-ok"
+										th:if="${docDniT != null and docDniT.estadoRevision == 'APROBADO'}">✓
+										Aprobado</span>
+									<span class="status-rejected"
+										th:if="${docDniT != null and docDniT.estadoRevision == 'RECHAZADO'}">✗
+										Rechazado</span>
+									<span class="status-rejected"
+										th:if="${docDniT != null and docDniT.estadoRevision == 'ELIMINADO'}"
+										style="background:#fff7ed;border-color:#fb923c;color:#c2410c;">🗑
+										Eliminado</span>
+
+									<span class="status-obs"
+										th:if="${docDniT != null and (docDniT.estadoRevision == 'RECHAZADO' or docDniT.estadoRevision == 'ELIMINADO') and docDniT.observacion != null}"
+										th:text="${docDniT.observacion}"></span>
+								</div>
+
+								<div class="doc-card-body" th:if="${tipoDniT != null}">
+									<form th:action="@{/panel/usuario/subirDocumento}" method="post"
+										enctype="multipart/form-data">
+										<input type="hidden" name="tipoDocumentoId"
+											th:value="${tipoDniT.idTipoDocumento}" />
+
+										<div class="mb-2">
+											<label class="form-label form-label-soft"
+												th:text="${docDniT != null and docDniT.estadoRevision != 'ELIMINADO'} ? 'Reemplazar trasero:' : 'Seleccionar trasero:'">Archivo:</label>
+											<input type="file" name="archivo" accept=".pdf,.jpg,.jpeg,.png,.webp,.heic,.heif,.bmp" required
+												class="form-control form-control-sm" />
+										</div>
+
+										<div class="d-flex gap-2 flex-wrap">
+											<button type="submit" class="btn-upload"
+												th:text="${docDniT != null and docDniT.estadoRevision != 'ELIMINADO'} ? 'Actualizar trasero' : 'Subir trasero'">Subir
+												trasero</button>
+
+											<a th:if="${docDniT != null and docDniT.estadoRevision != 'ELIMINADO'}"
+												th:href="@{'/panel/documentos/descargar/' + ${docDniT.idDocumento}}"
+												class="btn-download">⬇ Descargar</a>
+
+											<button th:if="${docDniT != null and docDniT.estadoRevision != 'ELIMINADO'}"
+												type="button" class="btn-preview" data-bs-toggle="modal"
+												data-bs-target="#previewModal"
+												th:attr="data-preview-url=@{'/panel/documentos/ver/' + ${docDniT.idDocumento}},data-download-url=@{'/panel/documentos/descargar/' + ${docDniT.idDocumento}},data-doc-name='DNI Trasero'">
+												👁 Ver
+											</button>
+										</div>
+									</form>
+								</div>
+							</div>
+						</div>
+
+					</div>
+
+					<script th:inline="javascript">
+						function dniModo(modo) {
+							document.getElementById("dni-modo-uno").style.display = (modo === "uno") ? "" : "none";
+							document.getElementById("dni-modo-dos").style.display = (modo === "dos") ? "" : "none";
+							document.getElementById("dni-tab-uno").className = (modo === "uno") ? "btn btn-sm btn-primary" : "btn btn-sm btn-outline-primary";
+							document.getElementById("dni-tab-dos").className = (modo === "dos") ? "btn btn-sm btn-primary" : "btn btn-sm btn-outline-primary";
+						}
+
+						document.addEventListener("DOMContentLoaded", function () {
+							var tieneSeparado = /*[[${docDniF != null or docDniT != null}]]*/ false;
+							if (tieneSeparado) dniModo("dos");
+						});
+					</script>
+				</div>
+			</div>
+
+			<!-- ── BLOQUE 2: Boleta o Carnet ── -->
+			<div class="col-12 col-md-6">
+				<div class="doc-card" th:with="bAprob=${docBoleta != null and docBoleta.estadoRevision == 'APROBADO'},
+                               cAprob=${docCarnet != null and docCarnet.estadoRevision == 'APROBADO'},
+                               anyUp=${docBoleta != null or docCarnet != null},
+                               todoRechazado=${anyUp
+                                   and not bAprob and not cAprob
+                                   and (docBoleta == null or docBoleta.estadoRevision == 'RECHAZADO')
+                                   and (docCarnet == null or docCarnet.estadoRevision == 'RECHAZADO')}" th:classappend="${bAprob or cAprob ? 'is-loaded' :
+                                      (todoRechazado ? 'is-rejected' :
+                                      (anyUp ? 'is-review' : ''))}">
+
+					<div class="doc-card-head">
+						<div class="doc-card-title">
+							Acreditación de aportante CONAFOVICER
+							<span class="req-tag">Obligatorio (uno de los dos)</span>
+						</div>
+						<p class="doc-card-desc mt-1">
+							Sube <strong>cualquiera</strong> de estos dos documentos para acreditar
+							tu condición de aportante.
+						</p>
+					</div>
+
+					<div class="doc-card-status">
+						<span class="status-pending" th:if="${!anyUp}">⚠ Ningún documento cargado aún</span>
+						<span class="status-ok" th:if="${bAprob or cAprob}">✓ Acreditación aprobada</span>
+						<span class="status-rejected" th:if="${todoRechazado}">✗ Documentos rechazados</span>
+						<span class="status-review"
+							th:if="${anyUp and not bAprob and not cAprob and not todoRechazado}">🕐 En revisión</span>
+
+						<span class="status-date" th:if="${docBoleta != null}"
+							th:text="'Boleta: ' + ${#temporals.format(docBoleta.dateCreate, 'dd/MM/yyyy')}"></span>
+						<span class="status-date" th:if="${docCarnet != null}"
+							th:text="'Carnet: ' + ${#temporals.format(docCarnet.dateCreate, 'dd/MM/yyyy')}"></span>
+					</div>
+
+					<div class="doc-card-body">
+						<ul class="nav nav-tabs" id="tabAcreditacion" role="tablist">
+							<li class="nav-item" role="presentation">
+								<button class="nav-link active" id="tab-boleta" data-bs-toggle="tab"
+									data-bs-target="#pane-boleta" type="button" role="tab">
+									💰 Boleta de pago
+									<span th:if="${docBoleta != null and docBoleta.estadoRevision == 'APROBADO'}"
+										class="ms-1" style="color:#16a34a;">✓</span>
+									<span th:if="${docBoleta != null and docBoleta.estadoRevision == 'RECHAZADO'}"
+										class="ms-1" style="color:#dc2626;">✗</span>
+									<span th:if="${docBoleta != null and docBoleta.estadoRevision == 'SUBIDO'}"
+										class="ms-1" style="color:#2563eb;">⏳</span>
+								</button>
+							</li>
+							<li class="nav-item" role="presentation">
+								<button class="nav-link" id="tab-carnet" data-bs-toggle="tab"
+									data-bs-target="#pane-carnet" type="button" role="tab">
+									🎫 Carnet CONAFOVICER
+									<span th:if="${docCarnet != null and docCarnet.estadoRevision == 'APROBADO'}"
+										class="ms-1" style="color:#16a34a;">✓</span>
+									<span th:if="${docCarnet != null and docCarnet.estadoRevision == 'RECHAZADO'}"
+										class="ms-1" style="color:#dc2626;">✗</span>
+									<span th:if="${docCarnet != null and docCarnet.estadoRevision == 'SUBIDO'}"
+										class="ms-1" style="color:#2563eb;">⏳</span>
+								</button>
+							</li>
+						</ul>
+
+						<div class="tab-content" id="tabAcreditacionContent">
+
+							<div class="tab-pane fade show active" id="pane-boleta" role="tabpanel">
+								<p style="font-size:.8rem;color:#64748b;margin-bottom:.6rem;">
+									En la boleta debe figurar el aporte al Fondo CONAFOVICER.
+								</p>
+
+								<div th:if="${docBoleta != null}" class="mb-2">
+									<span class="tab-status review" th:if="${docBoleta.estadoRevision == 'SUBIDO'}">🕐
+										En revisión</span>
+									<span class="tab-status approved"
+										th:if="${docBoleta.estadoRevision == 'APROBADO'}">✓ Boleta aprobada</span>
+									<span class="tab-status rejected"
+										th:if="${docBoleta.estadoRevision == 'RECHAZADO'}">✗ Boleta rechazada</span>
+									<span class="tab-status rejected" th:if="${docBoleta.estadoRevision == 'ELIMINADO'}"
+										style="background:#fff7ed;border-color:#fb923c;color:#c2410c;">🗑 Boleta
+										eliminada</span>
+									<span class="tab-obs"
+										th:if="${(docBoleta.estadoRevision == 'RECHAZADO' or docBoleta.estadoRevision == 'ELIMINADO') and docBoleta.observacion != null}"
+										th:text="'Motivo: ' + ${docBoleta.observacion}"></span>
+								</div>
+
+								<div th:if="${tipoBoleta != null}">
+									<form th:action="@{/panel/usuario/subirDocumento}" method="post"
+										enctype="multipart/form-data">
+										<input type="hidden" name="tipoDocumentoId"
+											th:value="${tipoBoleta.idTipoDocumento}" />
+										<div class="mb-2">
+											<label class="form-label form-label-soft"
+												th:text="${docBoleta != null} ? 'Cargar nueva boleta:' : 'Seleccionar boleta:'">Archivo:</label>
+											<input type="file" name="archivo" accept=".pdf,.jpg,.jpeg,.png,.webp,.heic,.heif,.bmp" required
+												class="form-control form-control-sm" />
+										</div>
+										<div class="d-flex gap-2 flex-wrap">
+											<button type="submit" class="btn-upload"
+												th:text="${docBoleta != null and docBoleta.estadoRevision != 'ELIMINADO'} ? 'Subir nueva boleta' : 'Subir boleta'">Subir</button>
+											<a th:if="${docBoleta != null and docBoleta.estadoRevision != 'ELIMINADO'}"
+												th:href="@{'/panel/documentos/descargar/' + ${docBoleta.idDocumento}}"
+												class="btn-download">⬇ Descargar</a>
+											<button
+												th:if="${docBoleta != null and docBoleta.estadoRevision != 'ELIMINADO'}"
+												type="button" class="btn-preview" data-bs-toggle="modal"
+												data-bs-target="#previewModal"
+												th:attr="data-preview-url=@{'/panel/documentos/ver/' + ${docBoleta.idDocumento}},data-download-url=@{'/panel/documentos/descargar/' + ${docBoleta.idDocumento}},data-doc-name='Boleta de pago'">
+												👁 Ver
+											</button>
+										</div>
+									</form>
+								</div>
+
+								<p th:if="${tipoBoleta == null}" class="text-muted" style="font-size:.82rem;">No
+									configurado.</p>
+							</div>
+
+							<div class="tab-pane fade" id="pane-carnet" role="tabpanel">
+								<p style="font-size:.8rem;color:#64748b;margin-bottom:.6rem;">
+									Es una alternativa válida a la boleta de pago.
+								</p>
+
+								<div th:if="${docCarnet != null}" class="mb-2">
+									<span class="tab-status review" th:if="${docCarnet.estadoRevision == 'SUBIDO'}">🕐
+										En revisión</span>
+									<span class="tab-status approved"
+										th:if="${docCarnet.estadoRevision == 'APROBADO'}">✓ Carnet aprobado</span>
+									<span class="tab-status rejected"
+										th:if="${docCarnet.estadoRevision == 'RECHAZADO'}">✗ Carnet rechazado</span>
+									<span class="tab-status rejected" th:if="${docCarnet.estadoRevision == 'ELIMINADO'}"
+										style="background:#fff7ed;border-color:#fb923c;color:#c2410c;">🗑 Carnet
+										eliminado</span>
+									<span class="tab-obs"
+										th:if="${(docCarnet.estadoRevision == 'RECHAZADO' or docCarnet.estadoRevision == 'ELIMINADO') and docCarnet.observacion != null}"
+										th:text="'Motivo: ' + ${docCarnet.observacion}"></span>
+								</div>
+
+								<div th:if="${tipoCarnet != null}">
+									<form th:action="@{/panel/usuario/subirDocumento}" method="post"
+										enctype="multipart/form-data">
+										<input type="hidden" name="tipoDocumentoId"
+											th:value="${tipoCarnet.idTipoDocumento}" />
+										<div class="mb-2">
+											<label class="form-label form-label-soft"
+												th:text="${docCarnet != null} ? 'Reemplazar carnet:' : 'Seleccionar carnet:'">Archivo:</label>
+											<input type="file" name="archivo" accept=".pdf,.jpg,.jpeg,.png,.webp,.heic,.heif,.bmp" required
+												class="form-control form-control-sm" />
+										</div>
+										<div class="d-flex gap-2 flex-wrap">
+											<button type="submit" class="btn-upload"
+												th:text="${docCarnet != null and docCarnet.estadoRevision != 'ELIMINADO'} ? 'Actualizar carnet' : 'Subir carnet'">Subir</button>
+											<a th:if="${docCarnet != null and docCarnet.estadoRevision != 'ELIMINADO'}"
+												th:href="@{'/panel/documentos/descargar/' + ${docCarnet.idDocumento}}"
+												class="btn-download">⬇ Descargar</a>
+											<button
+												th:if="${docCarnet != null and docCarnet.estadoRevision != 'ELIMINADO'}"
+												type="button" class="btn-preview" data-bs-toggle="modal"
+												data-bs-target="#previewModal"
+												th:attr="data-preview-url=@{'/panel/documentos/ver/' + ${docCarnet.idDocumento}},data-download-url=@{'/panel/documentos/descargar/' + ${docCarnet.idDocumento}},data-doc-name='Carnet CONAFOVICER'">
+												👁 Ver
+											</button>
+										</div>
+									</form>
+								</div>
+
+								<p th:if="${tipoCarnet == null}" class="text-muted" style="font-size:.82rem;">No
+									configurado.</p>
+							</div>
+
+						</div>
+					</div>
+				</div>
+			</div>
+
+		</div>
+	</main>
+
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+	<div class="modal fade" id="previewModal" tabindex="-1" aria-labelledby="previewModalLabel" aria-hidden="true">
+		<div class="modal-dialog modal-xl modal-dialog-centered" style="max-width:900px;">
+			<div class="modal-content" style="height:88vh; display:flex; flex-direction:column;">
+				<div class="modal-header py-2">
+					<h6 class="modal-title" id="previewModalLabel">Vista previa del documento</h6>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+				</div>
+				<div class="modal-body p-0" style="flex:1; overflow:hidden; background:#525659;">
+					<iframe id="previewFrame" src="about:blank" style="width:100%; height:100%; border:none;"></iframe>
+				</div>
+				<div class="modal-footer py-2" style="font-size:.82rem;">
+					<a id="previewDownloadLink" href="#" class="btn btn-sm btn-outline-primary">⬇ Descargar</a>
+					<button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<script>
+		(function () {
+			var modal = document.getElementById('previewModal');
+			if (!modal) return;
+			modal.addEventListener('show.bs.modal', function (e) {
+				var btn = e.relatedTarget;
+				var previewUrl = btn.getAttribute('data-preview-url') || 'about:blank';
+				var downloadUrl = btn.getAttribute('data-download-url') || '#';
+				var name = btn.getAttribute('data-doc-name') || 'Documento';
+				document.getElementById('previewFrame').src = previewUrl;
+				document.getElementById('previewModalLabel').textContent = 'Vista previa — ' + name;
+				document.getElementById('previewDownloadLink').href = downloadUrl;
+			});
+			modal.addEventListener('hidden.bs.modal', function () {
+				document.getElementById('previewFrame').src = 'about:blank';
+			});
+		})();
+	</script>
+</body>
+
+</html>

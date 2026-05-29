@@ -1,0 +1,192 @@
+.matriculas-panel {
+	display: flex;
+	flex-direction: column;
+	gap: 1.25rem;
+}
+
+.matriculas-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+}
+
+.matriculas-title {
+	margin: 0;
+	font-size: 1.35rem;
+	font-weight: 700;
+	color: #182C5C;
+}
+
+.matriculas-subtitle {
+	color: #6c757d;
+	font-size: 0.95rem;
+}
+
+.matriculas-card {
+	background: #fff;
+	border: 1px solid #e9ecef;
+	border-radius: 16px;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+	overflow: hidden;
+}
+
+.matriculas-card__header {
+	padding: 1rem 1.25rem;
+	border-bottom: 1px solid #eef1f4;
+	background: #fafbfc;
+}
+
+.matriculas-card__body {
+	padding: 1.25rem;
+}
+
+.matriculas-section-title {
+	font-size: 1rem;
+	font-weight: 700;
+	color: #182C5C;
+}
+
+.matriculas-alert {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.75rem;
+	padding: 1rem 1rem;
+	margin-bottom: 1.25rem;
+	border-radius: 12px;
+	background: #f8f9ff;
+	border: 1px solid #dbe5ff;
+	color: #31456a;
+}
+
+.matriculas-alert i {
+	font-size: 1.1rem;
+	margin-top: 0.1rem;
+	color: #3559b7;
+}
+
+.matriculas-form .form-select,
+.matriculas-form .form-control {
+	min-height: 44px;
+	border-radius: 10px;
+}
+
+.matriculas-label {
+	font-weight: 600;
+	color: #24324a;
+}
+
+.matriculas-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	justify-content: flex-end;
+}
+
+.matriculas-empty {
+	min-height: 120px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	padding: 1.5rem;
+	border: 1px dashed #ced4da;
+	border-radius: 12px;
+	background: #fcfcfd;
+	color: #6c757d;
+}
+
+@media (max-width: 767.98px) {
+
+	.matriculas-card__body,
+	.matriculas-card__header {
+		padding: 1rem;
+	}
+
+	.matriculas-title {
+		font-size: 1.15rem;
+	}
+
+	.matriculas-actions {
+		justify-content: stretch;
+	}
+
+	.matriculas-actions .btn {
+		width: 100%;
+	}
+}
+
+
+
+.matriculas-kpi {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+	gap: 0.75rem;
+	margin-top: 1rem;
+}
+
+.matriculas-kpi__item {
+	border: 1px solid #e9ecef;
+	border-radius: 12px;
+	padding: 0.85rem 1rem;
+	background: #fff;
+}
+
+.matriculas-kpi__label {
+	font-size: 0.8rem;
+	color: #6c757d;
+	margin-bottom: 0.2rem;
+}
+
+.matriculas-kpi__value {
+	font-size: 1rem;
+	font-weight: 700;
+	color: #182C5C;
+}
+
+.matriculas-status {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	padding: 0.35rem 0.7rem;
+	border-radius: 999px;
+	font-size: 0.85rem;
+	font-weight: 600;
+}
+
+.matriculas-status--ok {
+	background: #eaf7ee;
+	color: #1f7a3d;
+	border: 1px solid #cfead7;
+}
+
+.matriculas-status--warn {
+	background: #fff8e6;
+	color: #9a6b00;
+	border: 1px solid #f3dfaa;
+}
+
+.matriculas-status--error {
+	background: #fdecec;
+	color: #b42318;
+	border: 1px solid #f5c7c7;
+}
+
+.matriculas-result-box {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+}
+
+.matriculas-result-box__title {
+	font-size: 1rem;
+	font-weight: 700;
+	color: #182C5C;
+	margin: 0;
+}
+
+.matriculas-detail-list {
+	margin: 0;
+	padding-left: 1rem;
+	color: #495057;
+}

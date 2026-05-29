@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+
+<body>
+	<th:block th:fragment="tablaCertificados(lista)">
+		<div class="table-responsive">
+			<table class="table cert-table align-middle">
+				<thead>
+					<tr>
+						<th>Certificado</th>
+						<th>Campaña / Curso</th>
+						<th>Fecha</th>
+						<th>Estado</th>
+						<th>Acciones</th>
+					</tr>
+				</thead>
+
+				<tbody>
+					<tr th:each="cert : ${lista}">
+						<td>
+							<span class="cert-name">
+								📄
+								<span th:text="${cert.archivo != null ? cert.archivo : 'Certificado'}">
+									certificado.pdf
+								</span>
+							</span>
+						</td>
+
+						<td>
+							<div th:if="${cert.campaniaTexto != null}" class="fw-semibold"
+								th:text="${cert.campaniaTexto}">
+								Curso
+							</div>
+
+							<div th:if="${cert.nombreCurso != null}" class="text-muted small mt-1"
+								th:text="${cert.nombreCurso}">
+								Nombre del curso
+							</div>
+
+							<div th:if="${cert.campaniaTexto == null and cert.nombreCurso == null}" class="text-muted">
+								—
+							</div>
+						</td>
+
+						<td
+							th:text="${cert.fechaCarga != null ? #temporals.format(cert.fechaCarga, 'dd/MM/yyyy') : '—'}">
+							01/01/2025
+						</td>
+
+						<td>
+							<span class="badge-ok"
+								th:text="${cert.estadoVisual != null ? cert.estadoVisual : 'Disponible'}">
+								Disponible
+							</span>
+						</td>
+
+						<td>
+							<div class="d-flex gap-2 flex-wrap">
+								<button type="button" class="btn-cert-preview" data-bs-toggle="modal"
+									data-bs-target="#previewModal" th:attr="data-preview-url=@{'/mis-certificados/ver/' + ${cert.origen} + '/' + ${cert.id}},
+												 data-download-url=@{'/mis-certificados/descargar/' + ${cert.origen} + '/' + ${cert.id}},
+												 data-doc-name=${cert.archivo != null ? cert.archivo : 'Certificado'}">
+									👁 Ver
+								</button>
+
+								<a th:href="@{'/mis-certificados/descargar/' + ${cert.origen} + '/' + ${cert.id}}"
+									class="btn-cert-download">
+									⬇ Descargar
+								</a>
+							</div>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</th:block>
+</body>
+
+</html>
